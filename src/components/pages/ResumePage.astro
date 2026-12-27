@@ -41,11 +41,6 @@ const resumeUrl = profile.resume[locale];
   <PageHero class="resume-hero" eyebrow={t.resume.eyebrow} title={t.resume.title}>
     <div class="resume-hero-details">
       <p class="page-lead">{t.resume.intro}</p>
-      <ul class="resume-hero-meta" aria-label={t.resume.contact}>
-        <li>{document.role}</li>
-        <li>{document.objective}</li>
-        <li>{profile.location}</li>
-      </ul>
       <div class="button-row resume-actions">
         <a class="button button--primary" href={resumeUrl} download>
           {t.resume.download}

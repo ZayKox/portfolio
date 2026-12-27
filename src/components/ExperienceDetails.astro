@@ -13,7 +13,7 @@ const { locale, details } = Astro.props;
   <summary>{getCopy(locale).resume.details}</summary>
   <div class="experience-details-list">
     {details.map((detail) => (
-      <article>
+      <article id={detail.id} tabindex="-1">
         <h4>{detail.title}</h4>
         <p>{detail.description}</p>
       </article>

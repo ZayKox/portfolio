@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import type { Locale } from "@/i18n/copy";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  locale: Locale;
+  featuredOnly?: boolean;
+}
+
+const { locale, featuredOnly = false } = Astro.props;
+const projects = (
+  await getCollection(
+    "projects",
+    ({ data }) =>
+      data.locale === locale && data.publication !== "draft" && (!featuredOnly || data.featured),
+  )
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+{projects.length > 0 && (
+  <div class="container project-list">
+    {projects.map((entry, index) => (
+      <ProjectCard {entry} {locale} lead={index === 0} compact={featuredOnly} />
+    ))}
+  </div>
+)}

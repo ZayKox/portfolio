@@ -13,7 +13,7 @@ export function getResume(locale: Locale) {
     }).format(new Date(`${value}-01T12:00:00Z`));
     return result.charAt(0).toUpperCase() + result.slice(1);
   };
-  const localize = (entry: (typeof resume.fr.experience)[number]) => {
+  const localize = <T extends { id: string }>(entry: T) => {
     const fact = resume.timeline[entry.id];
     if (!fact) throw new Error(`Missing resume timeline: ${entry.id}`);
     return {

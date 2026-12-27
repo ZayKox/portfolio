@@ -12,6 +12,7 @@ const reportDirectory = path.join(root, "lighthouse-reports");
 const routes = [
   { path: "/", name: "home" },
   { path: "/projets/", name: "projects" },
+  { path: "/projets/zaykohub/", name: "homelab" },
   { path: "/projets/palimia/", name: "palimia" },
   { path: "/projets/ludosaic/", name: "ludosaic" },
   { path: "/cv/", name: "resume-fr" },

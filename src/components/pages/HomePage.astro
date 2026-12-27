@@ -1,14 +1,12 @@
 ---
-import { getCollection } from "astro:content";
 import ContactBand from "@/components/layout/ContactBand.astro";
-import ProjectCard from "@/components/projects/ProjectCard.astro";
+import ProjectList from "@/components/projects/ProjectList.astro";
+import ExperienceDetails from "@/components/ExperienceDetails.astro";
+import Portrait from "@/components/Portrait.astro";
 import { profile } from "@/data/profile";
 import { getResume } from "@/data/resume";
 import { getCopy, routes, type Locale } from "@/i18n/copy";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Portrait from "@/components/Portrait.astro";
-import JobSearch from "@/components/JobSearch.astro";
-import ExperienceDetails from "@/components/ExperienceDetails.astro";
 
 interface Props {
   locale: Locale;
@@ -16,17 +14,9 @@ interface Props {
 }
 
 const { locale, alternatePath } = Astro.props;
-const t = getCopy(locale);
+const t = getCopy(locale).home;
 const localizedRoutes = routes[locale];
 const resume = getResume(locale);
-const experience = resume.experience;
-const [titleBefore, titleAfter] = t.home.title.split(t.home.titleEmphasis);
-const projects = (
-  await getCollection(
-    "projects",
-    ({ data }) => data.locale === locale && data.publication !== "draft" && data.featured,
-  )
-).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
@@ -35,164 +25,88 @@ const projects = (
   {alternatePath}
   schemaType="ProfilePage"
 >
-  <section class="hero section-grid">
+  <section class="hero">
     <div class="container hero-grid">
-      <div class="hero-copy reveal">
-        <p class="eyebrow hero-eyebrow">{t.home.eyebrow}</p>
-        <h1>
-          {titleBefore}
-          <span class="hero-title-emphasis">{t.home.titleEmphasis}</span>
-          {titleAfter}
-        </h1>
+      <div class="hero-copy">
+        <div class="hero-heading">
+          <p class="eyebrow hero-eyebrow">{t.eyebrow}</p>
+          <h1>{t.title}</h1>
+        </div>
+        <p class="hero-intro">{t.intro}</p>
         <p class="hero-objective">{resume.objective}</p>
-        <p class="hero-intro">{t.home.intro}</p>
         <div class="button-row">
           <a class="button button--primary" href={profile.resume[locale]} download>
-            {t.home.resumePdfCta}
+            {t.resumePdfCta}
           </a>
           <a class="button button--secondary" href={`mailto:${profile.email}`}>
-            {t.home.contactCta}
+            {t.contactCta}
           </a>
         </div>
-        <nav class="hero-quick-links" aria-label={t.home.quickLinksLabel}>
-          <a href="#experience">{t.home.experienceCta}</a>
-          <a href={localizedRoutes.projects}>{t.home.projectsCta}</a>
+        <nav class="hero-quick-links" aria-label={t.quickLinksLabel}>
+          <a href="#experience">{t.experienceCta}</a>
           <a href={profile.socials.github} rel="me">
-            {" "}
-            GitHub ↗{" "}
+            GitHub <span aria-hidden="true">↗</span>
           </a>
           <a href={profile.socials.linkedin} rel="me">
-            {" "}
-            LinkedIn ↗{" "}
+            LinkedIn <span aria-hidden="true">↗</span>
           </a>
         </nav>
-        <JobSearch {locale} />
       </div>
-
-      <aside class="hero-portrait reveal" aria-label={t.nav.about}>
+      <a class="hero-portrait" href={localizedRoutes.about} aria-label={t.aboutCta}>
         <Portrait {locale} compact />
-        <div>
-          <p class="portrait-name">{profile.name}</p>
-          <p class="portrait-location">{profile.location}</p>
-          <a class="text-link" href={localizedRoutes.about}>
-            {t.home.aboutCta} ↗
-          </a>
-        </div>
-      </aside>
+        <span class="portrait-name">{profile.name}</span>
+        <span class="portrait-location">{profile.location}</span>
+        <span class="portrait-link">{t.aboutCta} ↗</span>
+      </a>
     </div>
   </section>
 
-  <section id="experience" class="section experience-section section--bordered">
-    <div class="container section-heading section-heading--split reveal">
-      <div>
-        <p class="eyebrow">{t.home.experienceEyebrow}</p>
-        <h2>{t.home.experienceTitle}</h2>
-      </div>
-      <p>{t.home.experienceIntro}</p>
+  <section class="home-section projects-section">
+    <div class="container home-heading">
+      <h2>{t.selectedProjects}</h2>
+      <a class="text-link" href={localizedRoutes.projects}>
+        {t.allProjectsCta} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <ProjectList {locale} featuredOnly />
+  </section>
+
+  <section id="experience" class="home-section experience-section">
+    <div class="container home-heading">
+      <h2>{t.experienceTitle}</h2>
+      <a class="text-link" href={localizedRoutes.resume}>
+        {t.experienceMore} <span aria-hidden="true">↗</span>
+      </a>
     </div>
     <div class="container experience-list">
-      {experience.map((entry) => (
-        <article id={`experience-${entry.id}`} class="experience-card reveal">
+      {resume.experience.map((entry) => (
+        <article class="experience-card reveal">
           <div class="experience-card-heading">
-            <div>
-              <p class="eyebrow">{entry.organization}</p>
-              <h3>{entry.title}</h3>
-            </div>
+            <h3>{entry.organization}</h3>
+            <p>{entry.title}</p>
             <p class="experience-period">{entry.period}</p>
           </div>
-          <ul>
-            {entry.highlights?.map((highlight) => {
-              const separatorIndex = highlight.indexOf(" — ");
-              return (
-                <li>
-                  {separatorIndex < 0 ? (
-                    highlight
-                  ) : (
-                    <>
-                      <strong>{highlight.slice(0, separatorIndex)}</strong>
-                      {highlight.slice(separatorIndex)}
-                    </>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <p class="experience-overview">{entry.overview}</p>
           {entry.details && <ExperienceDetails {locale} details={entry.details} />}
         </article>
       ))}
     </div>
-    <div class="container experience-footer">
-      <a class="text-link" href={localizedRoutes.resume}>
-        {t.home.experienceMore}
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <div class="container education-preview">
-      <p class="eyebrow">{t.home.educationLabel}</p>
-      <ul>
-        {resume.education.map((entry) => (
-          <li>
-            <strong>{entry.title}</strong>
-            <span>
-              {entry.organization} · {entry.period}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
   </section>
 
-  <section class="section section--bordered fields-section">
-    <div class="container section-heading section-heading--split reveal">
-      <div>
-        <p class="eyebrow">{t.home.signalLabel}</p>
-        <h2>{t.home.fieldsTitle}</h2>
-      </div>
-      <p>{t.home.fieldsIntro}</p>
+  <section class="home-section fields-section">
+    <div class="container home-heading">
+      <h2>{t.fieldsTitle}</h2>
     </div>
     <div class="container field-grid">
-      {t.home.fields.map((field) => (
-        <article class="field-card reveal">
-          <span class="field-index">{field.index}</span>
-          <h3>{field.title}</h3>
-          <p>{field.text}</p>
-          <a class="text-link" href={field.href}>
-            {field.linkLabel}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section projects-section">
-    <div class="container section-heading section-heading--split reveal">
-      <div>
-        <p class="eyebrow">{t.projects.eyebrow}</p>
-        <h2>{t.home.selectedProjects}</h2>
-      </div>
-      <p>{t.home.selectedProjectsIntro}</p>
-    </div>
-    <div class="container project-list">
-      {projects.map((entry) => (
-        <ProjectCard {entry} {locale} />
-      ))}
-    </div>
-  </section>
-
-  <section class="section section--bordered">
-    <div class="container about-preview reveal">
-      <div>
-        <p class="eyebrow">{t.home.aboutEyebrow}</p>
-        <h2>{t.home.aboutTitle}</h2>
-      </div>
-      <div class="about-preview-copy">
-        <p class="body-large">{t.home.aboutText}</p>
-        <a class="text-link" href={localizedRoutes.about}>
-          {t.home.aboutCta}
-          <span aria-hidden="true">↗</span>
+      {t.fields.map((field) => (
+        <a class="field-card" href={`#${field.example}`}>
+          <strong>{field.title}</strong>
+          <span>{field.tools}</span>
+          <span class="field-example">
+            {field.linkLabel} <span aria-hidden="true">↗</span>
+          </span>
         </a>
-      </div>
+      ))}
     </div>
   </section>
 

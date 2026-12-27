@@ -2,7 +2,7 @@
 title: Palimia
 slug: palimia
 locale: en
-order: 1
+order: 2
 featured: true
 publication: published
 review:
@@ -18,15 +18,15 @@ review:
     note: Technical case study reviewed and approved by Ethan, without a public demo, public repository or published metrics.
 eyebrow: Backend & data
 kind: Full-stack web application
-summary: A personal cultural library with a catalog normalized on the server, separate private data and explainable recommendations.
-shortSummary: A normalized cultural catalog, separate personal data and explainable recommendations.
-cardDecision: Provider catalogs are normalized on the server and kept separate from personal data.
-currentStatus: In development; hosting planned on my homelab.
+summary: A private library for tracking movies, TV shows, and video games, with an explanation for every recommendation.
+shortSummary: How can I import a movie again without overwriting my rating?
+cardDecision: I store ratings and progress separately so catalog updates leave them intact.
+currentStatus: In development, not yet publicly available.
 flow:
-  - Provider catalogs
-  - Server-side validation and normalization
-  - Shared catalog
-  - Personal library and choices
+  - Provider data
+  - Server-side validation
+  - Shared catalog entry updated
+  - Ratings and progress preserved
 stack:
   - Next.js
   - TypeScript
@@ -45,18 +45,13 @@ import recommendationsCapture from "../../../assets/projects/palimia/recommendat
 
 ## My contribution
 
-I develop Palimia independently, using Next.js and strict TypeScript. My work includes:
+I used to track movies, TV shows, and video games across several apps. I started Palimia because I wanted one place to see what I’d finished, where I’d left off, and what I thought of each title.
 
-- modeling the catalog and personal library with PostgreSQL and Prisma;
-- validating and normalizing provider data on the server before import;
-- explainable recommendations, personal data export, and account deletion;
-- unit, component, PostgreSQL, and Playwright tests that support development.
-
-The technical choices and limitations below describe the work in progress.
+I’m building the app on my own, from importing titles to displaying recommendations. Designing the library meant working out which details belong to a movie and which belong to the person who watched it.
 
 ## Inside the application
 
-These screenshots show the application running locally in dark mode, with its French interface, 12 tracked movies, and 9 calculated suggestions. Titles and posters come from TMDB; ratings, favorites, and progress are demonstration data.
+These screenshots show the French interface running locally in dark mode. The demo library contains 12 movies, and Palimia generated 9 recommendations. The titles and posters come from TMDB. The ratings, favorites, and progress are fictional.
 
 <ProjectCapture
   src={libraryCapture}
@@ -78,36 +73,26 @@ These screenshots show the application running locally in dark mode, with its Fr
 
 <TmdbCredit locale="en" />
 
-## A personal cultural library
+## One movie, two libraries
 
-I started Palimia out of enthusiasm for technology and because my cultural tracking was scattered across several tools. I wanted to bring it into an application useful to me and others, building it myself.
+In the first screenshot, _Interstellar_ is marked as watched, rated 9/10, and saved as a favorite. Someone else might have the same movie in their library without having seen it yet. Both libraries point to the same catalog entry, but each tracks progress separately.
 
-Palimia brings movies, TV series, and video games together in one personal space. Its goal is to replace scattered lists with a private library where every work keeps its status, progress, rating out of ten, favorite state, and personal notes.
+I modeled that distinction in PostgreSQL using Prisma. The catalog stores information about each title and where that information came from. In their private library, people can track progress, rate titles out of ten, write personal notes, and view their statistics. They can also export their data or delete their account.
 
-The main journey starts with searching a catalog supplied by external providers, continues with adding a work to the library, and leads to personal tracking and statistics. The application is designed as a cultural profile that can expand over time without mixing catalog data with each user's private choices.
+## Updating the catalog
 
-## A deliberately gradual scope
+When I import _Interstellar_ again, the server needs to find the existing entry and preserve the demo account’s 9/10 rating. I designed the import process to prevent duplicates even when two imports of the same title overlap.
 
-The planned first beta focuses on movies, TV series, and video games. The data model and some integrations also anticipate anime, manga, and books, but these media remain outside the scope of this first beta.
+Providers describe titles in different formats. The server checks the data and converts it to a common format that preserves details specific to each type of media. I keep imports, the library, and recommendations in separate modules within one Next.js application written in strict TypeScript. Better Auth handles authentication.
 
-Developed social features — public profiles, reviews, lists, and relationships — also remain disabled. The product therefore stays centered on a private tracker. Recommendations are implemented: each suggestion includes understandable reasons explaining why it was selected.
+## What I plan to include in the first beta
 
-## Two choices that shape the project
+I want people to understand why Palimia suggests a particular title. The second screenshot shows the reasons that already accompany each recommendation.
 
-### Keep one coherent application
-
-The project is a modular monolith built with Next.js and strict TypeScript. PostgreSQL and Prisma support the catalog, provider references, and personal states, while Better Auth handles authentication. Provider calls remain server-side, and their data is validated and normalized before import.
-
-### Separate catalog data from personal data
-
-For example, repeating a provider import should find the same catalog work while preserving each person’s ratings and progress. Idempotent imports and the data separation address this requirement.
-
-This architecture gives each work a shared identity without flattening the characteristics of each media type. Imports are designed to be idempotent and safe under concurrency, while data provenance stays separate from the ratings, progress, and lists created by users.
-
-Users can also export their personal data or delete their account. These flows are part of the application's current implementation.
+I’m focusing the first beta on movies, TV shows, and video games. The data model leaves room for anime, manga, and books later. The social features I’ve built, including public profiles, reviews, lists, and connections, remain disabled.
 
 ## Validation and current limitations
 
-Palimia is in development, with no public launch. Free access is planned, with an optional support button. Hosting is planned on my future homelab; deployment and validation on that infrastructure remain to be completed.
+I test the application logic, components, and PostgreSQL integration locally. I use Playwright to check how the app works in a browser. The project also includes security and privacy checks.
 
-The repository includes unit, component, PostgreSQL, and Playwright tests, alongside security, privacy, and release checks. Its deployment architecture is prepared, but evidence from a target environment — configuration, migrations, backup and restore, monitoring, staging tests, and release checks — is still incomplete. These local checks describe the project's engineering state; they are neither a production release nor user metrics.
+Palimia isn’t publicly available yet. Before launch, I still need to check the configuration and migrations, restore a backup, and test monitoring in the target environment. I also need to finish testing in staging. I plan to make the app free, with an optional support button.

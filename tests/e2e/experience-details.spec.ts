@@ -53,3 +53,28 @@ for (const route of ["/", "/en/", "/cv/", "/en/resume/"]) {
     await expect(details).toBeHidden();
   });
 }
+
+for (const route of ["/", "/en/"]) {
+  test(`${route} opens the relevant contribution from each skill`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(route);
+    const links = page.locator(".field-grid a");
+    const targets = [
+      "property-valuation",
+      "medicine-data",
+      "retrieval-use-cases",
+      "workflow-integration",
+    ];
+    await expect(links).toHaveCount(targets.length);
+    for (const [index, id] of targets.entries()) {
+      const link = links.nth(index);
+      await expect(link).toHaveAttribute("href", `#${id}`);
+      await link.focus();
+      await page.keyboard.press("Enter");
+      const article = page.locator(`#${id}`);
+      await expect(article).toBeVisible();
+      await expect(article.locator("h4")).toBeInViewport();
+      await page.locator(".experience-details summary").click();
+    }
+  });
+}

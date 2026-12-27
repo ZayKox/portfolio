@@ -377,10 +377,7 @@ test("navigation and contact remain useful without JavaScript", async ({ browser
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  await page
-    .getByRole("navigation", { name: "Liens directs" })
-    .getByRole("link", { name: "Projets" })
-    .click();
+  await page.getByRole("link", { name: "Tous les projets" }).click();
   await expect(page).toHaveURL(/\/projets\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
@@ -409,7 +406,13 @@ test("representative pages stay within CLS and transfer budgets", async ({ page 
     }).observe({ type: "layout-shift", buffered: true });
   });
 
-  for (const route of ["/", "/projets/", "/projets/palimia/", "/projets/ludosaic/"] as const) {
+  for (const route of [
+    "/",
+    "/projets/",
+    "/projets/zaykohub/",
+    "/projets/palimia/",
+    "/projets/ludosaic/",
+  ] as const) {
     await page.goto(route);
     await page.waitForTimeout(250);
     const metrics = await page.evaluate(() => {

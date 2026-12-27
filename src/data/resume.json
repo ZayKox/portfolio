@@ -77,7 +77,8 @@
             "title": "Primotheus : relier le backend aux workflows n8n",
             "description": "Le backend Primotheus s’intègre à des workflows n8n pour traiter des événements et synchroniser des informations avec des outils métier. Ce contexte complète ma pratique de Python, FastAPI, des API REST et des traitements de données, avec des tests pytest et une livraison par Docker et CI/CD."
           }
-        ]
+        ],
+        "overview": "Pour Thésorimed, j’ai travaillé sur la mise à jour des notices, des prix et des remboursements de médicaments. Pour Primotheus, j’ai contribué à un outil qui permet de poser des questions sur ses propres biens et documents immobiliers."
       },
       {
         "title": "Développeur backend C++ — Alternance",
@@ -85,7 +86,8 @@
           "ID-Xplore — Implémentation C++ d’une méthode Monte-Carlo sur les paramètres d’entrée d’un outil d’exploration de circuits analogiques.",
           "Maintenance — Optimisation du code, tests unitaires et documentation ; travail autonome et implémentations en collaboration avec le CTO."
         ],
-        "id": "intento"
+        "id": "intento",
+        "overview": "J’ai implémenté en C++ une méthode de Monte-Carlo pour explorer les paramètres de circuits analogiques dans ID-Xplore. J’ai aussi optimisé le code, écrit des tests et documenté l’outil."
       }
     ],
     "education": [
@@ -143,22 +145,22 @@
         "title": "Projets personnels",
         "items": [
           {
+            "id": "zaykohub",
+            "slug": "zaykohub",
+            "title": "Homelab",
+            "description": "Matériel installé, configuration des services privés en cours. Automatisation avec Docker Compose et Ansible, contrôles en Python et tests locaux de restauration."
+          },
+          {
             "id": "palimia",
             "slug": "palimia",
             "title": "Palimia",
-            "description": "Rassembler films, séries et jeux dans une bibliothèque : catalogue séparé des données privées, recommandations explicables. Next.js, TypeScript, PostgreSQL ; développement autonome."
+            "description": "Bibliothèque de films, séries et jeux avec recommandations expliquées. Développement en autonomie avec Next.js, TypeScript et PostgreSQL."
           },
           {
             "id": "ludosaic",
             "slug": "ludosaic",
             "title": "Ludosaic",
-            "description": "Des mini-jeux rapides sans installation : règles rejouables, vérification serveur et reprise après interruption. Next.js, TypeScript, Colyseus ; MVP en développement."
-          },
-          {
-            "id": "zaykohub",
-            "slug": "zaykohub",
-            "title": "Homelab",
-            "description": "Services personnels et partagés, hébergement futur de mes projets : Docker Compose, Ansible et validations Python locales. Matériel prévu fin 2026 ; aucun service déployé."
+            "description": "Mini-jeux sans installation, scores vérifiés côté serveur et reprise après coupure. Développement en cours avec Next.js, TypeScript et Colyseus."
           }
         ]
       }
@@ -200,7 +202,8 @@
             "title": "Primotheus: connect the backend to n8n workflows",
             "description": "The Primotheus backend integrates with n8n workflows to process events and synchronize information with business tools. This provides context for my Python, FastAPI, REST API and data-processing work, alongside pytest tests and delivery through Docker and CI/CD."
           }
-        ]
+        ],
+        "overview": "For Thésorimed, I worked on keeping medicine leaflets, prices and reimbursement data up to date. For Primotheus, I helped build a tool that lets people ask questions about their own properties and real estate documents."
       },
       {
         "title": "C++ Backend Developer — Apprenticeship",
@@ -208,7 +211,8 @@
           "ID-Xplore — Implemented a Monte Carlo method in C++ on the input parameters of an analog circuit exploration tool.",
           "Maintenance — Code optimization, unit tests and documentation; independent work and implementations alongside the CTO."
         ],
-        "id": "intento"
+        "id": "intento",
+        "overview": "I implemented a Monte Carlo method in C++ to explore input parameters for analog circuits in ID-Xplore. I also optimized the code, wrote tests and documented the tool."
       }
     ],
     "education": [
@@ -266,22 +270,22 @@
         "title": "Personal projects",
         "items": [
           {
+            "id": "zaykohub",
+            "slug": "zaykohub",
+            "title": "Homelab",
+            "description": "Hardware installed, private services being configured. Automation with Docker Compose and Ansible, Python validation and local recovery tests."
+          },
+          {
             "id": "palimia",
             "slug": "palimia",
             "title": "Palimia",
-            "description": "Bring movies, series and games into one library: catalog separated from private data, explainable recommendations. Next.js, TypeScript, PostgreSQL; independently developed."
+            "description": "A personal library for movies, TV shows and games with explanations for recommendations. Built independently with Next.js, TypeScript and PostgreSQL."
           },
           {
             "id": "ludosaic",
             "slug": "ludosaic",
             "title": "Ludosaic",
-            "description": "Quick mini-games without installation: replayable rules, server verification and recovery after interruption. Next.js, TypeScript, Colyseus; MVP in development."
-          },
-          {
-            "id": "zaykohub",
-            "slug": "zaykohub",
-            "title": "Homelab",
-            "description": "Personal and shared services, future hosting for my projects: Docker Compose, Ansible and local Python validation. Hardware planned for late 2026; no deployed services."
+            "description": "Browser games with server-side score checks and recovery after connection loss. In development with Next.js, TypeScript and Colyseus."
           }
         ]
       }

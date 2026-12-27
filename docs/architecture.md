@@ -38,7 +38,9 @@ Supported publication states:
 - `teaser`: a short technical overview based only on validated facts;
 - `published`: a reviewed complete case study.
 
-Solo contribution is validated for the Palimia and Ludosaic case studies. Homelab (with the retained `zaykohub` route slug) is a personal infrastructure overview published as a `teaser`, with local preparation and tests and no deployed services. On October 14, Ethan approved a late-2026 target for hardware purchase and assembly and future hosting of his applications; this is a plan, not a deployment date. Other project dates and product metrics remain absent until explicitly validated. A `teaser` does not imply production readiness.
+The homepage and project index use `ProjectList.astro`. The homepage selects featured entries, and both views exclude drafts and sort by `order`. The first project spans the grid. The current order is Homelab, Palimia, Ludosaic. Each card uses its localized `shortSummary` as a question. The project page pairs that question with the answer in `cardDecision` and an expandable sequence of steps.
+
+Homelab retains the `zaykohub` slug and the `teaser` publication state. Its hardware is installed and private services are being configured. The diagram describes a target design, and the recovery tests are local. Palimia and Ludosaic are independently developed projects with reviewed case studies. Their deployment status is separate from editorial publication.
 
 `scripts/validate-content-parity.mjs` requires one French and one English entry for every slug. It checks publication state, order, featured state, stack, visual, metric values, and equivalent narrative depth. Titles, labels, summaries, and narratives remain naturally localizable.
 
@@ -124,7 +126,7 @@ Production mode checks canonical URLs, alternates, JSON-LD, social cards, and th
 
 ## Resume artifacts
 
-The HTML and PDF resumes share `src/data/resume.json`. Bilingual experience details also live in that source, with matching identifiers enforced by the schema. The homepage and HTML resume show them in native disclosure controls; print styles omit those longer descriptions to preserve the concise one-page PDF. The portfolio never reads employer repositories during its build. PDF generation uses Playwright's `tagged` and `outline` options to preserve language and navigation structure.
+The HTML and PDF resumes share `src/data/resume.json`. Each job has a short bilingual homepage overview. The detailed examples use matching identifiers in both languages so skill links can point to individual examples inside the disclosure. The homepage and HTML resume show them in native disclosure controls; print styles omit those longer descriptions to preserve the concise one-page PDF. The portfolio never reads employer repositories during its build. PDF generation uses Playwright's `tagged` and `outline` options to preserve language and navigation structure.
 
 `check:resume`, included in `verify`, compares each PDF with a conservative manifest covering relevant sources, Astro and TypeScript configuration, npm manifests, the lockfile, vendored dependency sources, and the generator. A source change may therefore require `npm run generate:resume-pdfs` even when the visible resume does not change. Freshness validation detects stale artifacts; it does not certify visual quality or PDF/UA compliance.
 

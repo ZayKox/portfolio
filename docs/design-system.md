@@ -40,7 +40,7 @@ This document describes the system actually rendered by the portfolio. The execu
 
 The system theme reuses dark values exactly when `prefers-color-scheme: dark` is active and no choices have been saved. The main text/background and purple/contrasting text pairs are checked at build with a threshold of `4.5:1`. Axe and browser tests complete this control over rendered components.
 
-Large compositions are no longer inverted to light in the dark theme: the hero's exploration panel as well as the contact strip remain on anthracite surfaces. The panel offers direct links to the online resume, projects and homelab. The validated employment objective stays beside the introduction and its CV and contact actions. Highly inverted contrasts are reserved for small controls and accents to limit luminance peaks.
+The dark theme uses anthracite surfaces for large areas such as project previews and the contact strip. Small controls and accents carry the strongest contrast.
 
 The header theme selector uses CSS-only screen, sun and moon icons inside a 44 px native select. Its menu keeps localized system/light/dark labels, keyboard interaction and a visible focus outline. It stays hidden without JavaScript.
 
@@ -56,33 +56,32 @@ Smooth scaling is defined by `--display`, `--h1`, `--h2`, `--h3` and `--body-lar
 
 ## Geometry and layout
 
-| Token                     | Value                         | Usage                                               |
-| ------------------------- | ----------------------------- | --------------------------------------------------- |
-| `--radius-control`        | `0.6rem`                      | Buttons and small controls                          |
-| `--radius-card`           | `1.25rem`                     | Cards and large panels                              |
-| `--container`             | `76rem`                       | Maximum content width                               |
-| `--gutter`                | `clamp(1.25rem, 4vw, 3rem)`   | Responsive page gutter                              |
-| `--space-1`               | `0.5rem`                      | Micro gap                                           |
-| `--space-2`               | `0.75rem`                     | Compact gap                                         |
-| `--space-3`               | `1rem`                        | Standard gap                                        |
-| `--space-4`               | `clamp(1.25rem, 2vw, 1.5rem)` | Internal card spacing                               |
-| `--space-5`               | `clamp(1.75rem, 3vw, 2.5rem)` | Gap between content groups                          |
-| `--space-6`               | `clamp(1.75rem, 3.5vw, 3rem)` | Major vertical rhythm                               |
-| `--section-space`         | `clamp(3.5rem, 7vw, 6.5rem)`  | Shared vertical rhythm of sections                  |
-| `--section-heading-space` | `var(--space-5)`              | Gap between introduction and content of a section   |
-| `--page-hero-top-space`   | `clamp(2.5rem, 5vw, 4.5rem)`  | Distance between the header and the start of a page |
+| Token                   | Value                         | Usage                                               |
+| ----------------------- | ----------------------------- | --------------------------------------------------- |
+| `--radius-control`      | `0.6rem`                      | Buttons and small controls                          |
+| `--radius-card`         | `1.25rem`                     | Cards and large panels                              |
+| `--container`           | `76rem`                       | Maximum content width                               |
+| `--gutter`              | `clamp(1.25rem, 4vw, 3rem)`   | Responsive page gutter                              |
+| `--space-1`             | `0.5rem`                      | Micro gap                                           |
+| `--space-2`             | `0.75rem`                     | Compact gap                                         |
+| `--space-3`             | `1rem`                        | Standard gap                                        |
+| `--space-4`             | `clamp(1.25rem, 2vw, 1.5rem)` | Internal card spacing                               |
+| `--space-5`             | `clamp(1.75rem, 3vw, 2.5rem)` | Gap between content groups                          |
+| `--space-6`             | `clamp(1.75rem, 3.5vw, 3rem)` | Major vertical rhythm                               |
+| `--section-space`       | `clamp(3.5rem, 7vw, 6.5rem)`  | Shared vertical rhythm of sections                  |
+| `--page-hero-top-space` | `clamp(1.75rem, 4.5vw, 4rem)` | Distance between the header and the start of a page |
 
 The composition uses an off-white background, white surfaces and discreet light dividers; the dark transposes this hierarchy on three anthracite levels. Shadows are diffuse, corners softened, and purple accents limited to cues, controls, and depth of visuals.
 
 Container is limited to 76rem. The desktop header measures at least 4.75rem; the controls keep their targets of 2.75rem and the native theme selector offers system, light and dark. On mobile, navigation remains visible and wraps onto as many lines as needed, including with increased text spacing. The sticky header reserves its measured height for anchors and keyboard focus; without JavaScript, or when it would occupy a third of the viewport, it stays in document flow. The footer separates navigation links from secondary information with a rule and a second row.
 
-The welcome presents the introduction and an unretouched, approved portrait, then professional experience, education, personal projects, capabilities, background and contact. The PDF download is the primary action; the secondary action opens an email. Experience and education reuse the structured resume, including existing RAG work. A compact portrait row replaces the exploration panel on tablet and mobile. The same responsive portrait appears on About. The full name and ZayKo signature remain visible in the header; the theme label is visible on desktop, with the accessible native control retained on smaller screens.
+The homepage opens with a professional example and the approved portrait, followed by projects, experience, skills and contact. A short violet rule marks the title. The introduction gives the work preference once. Full search criteria live on Contact, and the CV keeps the education history. The primary action downloads the CV and the secondary action opens an email. On mobile the portrait sits beside the title. The same responsive portrait appears on About.
 
-Project cards form two columns above 48rem and one column below. A sub-grid aligns their visuals and actions. Palimia and Ludosaic use approved local application captures as responsive previews, preserving the application theme. Their contribution appears before the factual release status. The Homelab teaser uses the CSS infrastructure composition, explicitly depicting the target architecture with no services deployed; an odd final teaser spans the desktop grid as a horizontal card. No extra project is invented to fill the grid.
+The leading Homelab card spans the grid with a CSS diagram of the target design. On small screens its title and question precede the diagram. Palimia and Ludosaic follow in two columns above 48rem and stack on smaller screens. Their previews use the approved local captures. Each card has one keyboard stop and a pointer target covering the card. Skill links open individual examples in the experience disclosure via fragment identifiers.
 
-Case studies keep approved local screenshots, useful alternatives, localized captions and native enlargement links. Previews crop visually from the top; the complete images remain available in the study. Optional native details expose a readable library entry or game board on mobile, using a CSS window over the same approved capture without altering or generating image content. Short architecture and contents disclosures reduce the mobile path to contributions. The contents sidebar opens by default on desktop with JavaScript and remains operable without JavaScript. The Homelab service catalogue is folded by default while completed local work precedes the target roadmap. TMDB attribution uses an official logo and an English-language notice on both language routes; this does not certify any third-party artwork rights.
+Case studies keep approved local screenshots, useful alternatives, localized captions and native enlargement links. Previews frame the movie library and game tiles. The studies retain the complete images. Optional native details expose a readable library entry or game board on mobile, using a CSS window over the same approved capture without altering or generating image content. Short architecture and contents disclosures reduce the mobile path to contributions. The contents sidebar opens by default on desktop with JavaScript and remains operable without JavaScript. TMDB attribution uses an official logo and an English-language notice on both language routes; this does not certify any third-party artwork rights.
 
-The sections use a rhythm of 3.5rem to 6.5rem. The home hero keeps `--space-5` below its content so the portrait clears the next section boundary. Project headings do not add a second inner divider. The contact band uses the full section spacing to give the final invitation more room. The interior pages share the `PageHero.astro` component, the same top gap, and the same heading alignments; project overviews also follow this grid. Projects and About use `--space-5` on both sides of the introduction/content boundary, bringing the main content forward without changing heading sizes or top alignment. Their lead paragraphs align vertically with the titles; About keeps a single boundary line. Resume and contact hero actions occupy their own row beneath the lead and metadata, avoiding a compressed text column on tablets. Case studies provide a native anchor-based contents list derived from their MDX headings: a sticky sidebar on desktop and normal-flow navigation below 64rem. Sticky sidebars use the measured header height. CV printing styles remain dedicated to paper and PDFs are regenerated after any source change.
+The homepage uses compact section spacing and thin dividers. Shared page headings use the same top gap, with less space on short screens. Resume and contact actions follow their introduction. Project details provide a contents list derived from the MDX headings, sticky on desktop and in normal flow below 64rem. Sticky sidebars use the measured header height. CV printing styles remain dedicated to paper and PDFs are regenerated after any source change.
 
 French and English home heroes also use `--h1` and a fixed top alignment. At 480px and below, hero markers reserve two lines, including when their text is short, to keep titles at the same height when the home label collapses. The alignment test covers all public routes, including both home pages.
 

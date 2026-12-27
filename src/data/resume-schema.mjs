@@ -35,7 +35,7 @@ const language = z
     role: text,
     objective: text,
     summary: text,
-    experience: z.array(entry).min(1),
+    experience: z.array(entry.extend({ overview: text })).min(1),
     education: z.array(entry).min(1),
     skillGroups: z.array(z.object({ id, category: text, items: text }).strict()),
     languages: z.array(z.object({ id: z.enum(["fr", "en"]), name: text, level: text }).strict()),

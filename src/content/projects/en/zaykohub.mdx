@@ -2,20 +2,20 @@
 title: Homelab
 slug: zaykohub
 locale: en
-order: 3
-featured: false
+order: 1
+featured: true
 publication: teaser
-eyebrow: Personal homelab
+eyebrow: Personal infrastructure
 kind: Infrastructure and automation
-summary: A homelab in preparation for files, media, home automation, and my projects, with a Proxmox architecture, separate access, and independent backups.
-shortSummary: Designing personal infrastructure, from virtualisation to recovery.
-cardDecision: Separate private and public uses, then validate access, capacity, and recovery before activation.
-currentStatus: Preparation and local testing, no deployed services; hardware planned for late 2026.
+summary: I’m setting up a home server to share files and media with family and friends. I automate service configuration and test data recovery.
+shortSummary: How can I share services with family and friends while keeping my data private?
+cardDecision: I separate private applications from public projects and give people access only to the services they need.
+currentStatus: Hardware installed · Private service setup in progress
 flow:
-  - Proxmox architecture
-  - Private services and public projects
-  - Monitoring and backups
-  - Validation before activation
+  - Define who needs access
+  - Isolate services
+  - Automate configuration
+  - Test access and recovery
 stack:
   - Proxmox VE
   - Docker Compose
@@ -24,70 +24,41 @@ stack:
   - Restic
 visual: infrastructure
 socialImage: /social-card.png
-socialImageAlt: Violet Field sharing card for Ethan Brosselard's portfolio, with his ZayKo signature.
+socialImageAlt: Violet Field sharing card for Ethan Brosselard’s portfolio, with his ZayKo signature.
 ---
 
-## A personal environment to build
+## A home server for family and friends
 
-I’m preparing a homelab to provide useful services for myself, family, and friends, practise system administration, and plan public hosting for my applications. I favor free tools to build a useful environment while limiting costs. Hardware purchase and assembly are planned for late 2026; this schedule remains a target. The repository describes the target architecture, configurations, dependencies, and recovery procedures. No service is currently deployed on the target infrastructure.
+This is the personal project I spend the most time on. The hardware is installed and I’m setting up the private services. I want family and friends to be able to exchange files or watch a movie without having to manage a server.
 
-The catalogue is a roadmap, not a claim that every service can run simultaneously. Activation will be gradual, based on available resources and tests on the actual hardware.
+For example, if I give a friend access to a movie library, they should be able to pick a title and watch it. My personal documents and administration tools should stay out of reach. And if I revoke that access, I want to be able to verify that the change took effect.
 
-## Work already completed in the repository
+## Keeping services separate on one server
 
-Inventories and architecture decisions are versioned. Compose stacks and Ansible roles have been prepared for some services, including identity, observability, file exchange, MQTT, music, and development tools.
+I designed the architecture around Proxmox VE. My plan separates three roles across Debian virtual machines.
 
-Python tools validate metadata, configurations, and execution prerequisites. Isolated rehearsals cover service startup, authentication, anonymous access refusal, permission revocation, and encrypted backup and recovery cycles. Continuous validation checks the artifacts without deploying the homelab. These are local technical results, not validation on the target server.
+- **Access** — manage identities and service names.
+- **Private applications** — group file sharing and media playback tools together.
+- **Public projects** — isolate internet-facing applications so they have no access to private files or credentials for other services.
 
-## Target architecture
+The default is to deny access. I then grant the permissions needed for each use. This separation limits the impact of an incident, but all three environments still depend on the same physical server.
 
-Proxmox VE is intended to host three Debian virtual machines running Docker: a foundation for DNS, identity, and access; an environment for private and shared applications; and a separate environment for public ingress and personal projects. Home Assistant OS and Proxmox Backup Server each have a dedicated virtual machine.
+## Automating configuration and testing access
 
-This separation aims to limit the consequences of failures or compromise. Public projects must not receive private application data, mounts, or credentials. The design uses one server and makes no claim of high availability or a Kubernetes cluster.
+I keep configurations and architecture decisions under version control. I describe services and their dependencies in Docker Compose and use Ansible roles to reproduce their configuration.
 
-Planned storage separates a 1 TB SSD for systems and application state from a ZFS mirror of two 4 TB hard drives for bulk data. The mirror targets roughly 4 TB usable before filesystem overhead, rather than 8 TB. Mirroring provides redundancy but does not replace independent backups. Hardware compatibility, USB passthrough, and possible graphics acceleration still need qualification.
+My Python tools check settings and startup requirements. I also run isolated local tests to see how each service behaves once it starts. I test that it rejects anonymous access, handles authentication and enforces permission changes when access is revoked.
 
-## Planned services and uses
+## Recovering data after a failure
 
-The following services are installation goals with documented requirements. Inclusion in the catalogue is not evidence that they are operational.
+A ZFS mirror stores the same data on two drives. If I accidentally delete a file, the deletion affects both drives. To recover the file, I need an earlier copy.
 
-<details class="service-catalog">
-<summary>View the planned service catalogue</summary>
+My backup plan calls for Proxmox Backup Server to restore virtual machines locally and Restic to keep independent, encrypted copies of important data. If the entire server fails, I also need to be able to retrieve the recovery keys and instructions elsewhere.
 
-| Area                            | Planned services and purpose                                                                                                                                                                              |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundation and administration   | Proxmox VE for virtualisation; Docker and Compose for services; Arcane for management; Homepage for navigation.                                                                                           |
-| Networking and access           | AdGuard Home for DNS; Tailscale for remote administration; Caddy for separate public and private HTTPS ingress; Authentik for homelab identity; CrowdSec for ingress detection and enforcement.           |
-| Files and photos                | Nextcloud for files, Immich for photos and videos, Syncthing for a separate exchange dataset, PairDrop for temporary transfers, and FileBrowser Quantum for authorised folders.                           |
-| Movies and television           | Jellyfin and its Streamyfin client for playback; Seerr for requests; Sonarr, Radarr, Bazarr, and Prowlarr for libraries, subtitles, and authorised sources. Sources and downloading remain to be defined. |
-| Music and reading               | Navidrome, Lidarr, and Maloja for music and listening history; Audiobookshelf for audiobooks and podcasts; Kavita for books and manga.                                                                    |
-| Documents and personal services | Paperless-ngx for archiving and OCR; Stirling PDF for PDF processing; Vaultwarden for passwords; BookStack and Memos for notes; Actual Budget for budgeting.                                              |
-| Home automation and workflows   | Home Assistant OS, ESPHome, Zigbee2MQTT, and Mosquitto for devices and MQTT messaging; n8n for workflows. The Zigbee coordinator still needs selection and testing.                                       |
-| Observability                   | Uptime Kuma for availability checks; Scrutiny for disks; Prometheus and Grafana for metrics; Loki and Alloy for logs; Alertmanager and ntfy for alerts.                                                   |
-| Development                     | Forgejo for Git; Ansible for configuration; Semaphore UI as an optional scheduler for reviewed Ansible jobs.                                                                                              |
-| Everyday tools                  | IT-Tools, CyberChef, PrivateBin, ChangeDetection.io, Speedtest Tracker, Homebox, ConvertX, and Zipline for utilities, sharing, monitoring changes, inventory, and conversion.                             |
-| Backups and projects            | Proxmox Backup Server for local recovery; Restic for independent encrypted copies; future Ludosaic and Palimia hosting, subject to their own release conditions.                                          |
+For an application that links files to database records, my recovery procedure has three steps.
 
-</details>
+1. Choose a backup where the files and database export reflect the same application state.
+2. Check the integrity of the backup, then restore the files and database together.
+3. Restart the service and verify that it can find the files before granting access again.
 
-## Access and data protection
-
-The access model uses default denial and permissions by use case. Administrative interfaces and sensitive applications stay private. Authentik manages homelab identity; Ludosaic and Palimia retain their own product authentication for public users.
-
-Infrastructure secrets are prepared with SOPS and age, then handed off to protected runtime files. Vaultwarden is a planned user service, not the infrastructure bootstrap secret store.
-
-## Backups and recovery
-
-Proxmox Backup Server provides local recovery for selected virtual machine disks. Restic is intended to keep encrypted copies of important data at an independent destination that has not yet been selected. A copy on the same server cannot protect against complete loss of that server.
-
-Procedures pair consistent database exports with their corresponding files. They include integrity checks, recovery of an exact snapshot, and verification of the recovered service before returning it to operation. Recovery keys and instructions must remain accessible without the homelab.
-
-## Remaining steps and limitations
-
-1. Receive and inspect hardware without changing disks, then qualify storage, peripherals, and the UPS.
-2. Install Proxmox, create virtual machines, and verify recovery access.
-3. Establish networking, identity, HTTPS ingress, monitoring, and an independent backup destination.
-4. Activate applications gradually, measure memory, storage, and heavy jobs, then test recovery on the target environment.
-5. Consider public projects after validating domains, capacity, and each application's release conditions.
-
-The initial profile targets 32 GiB of memory, with a planned move to 64 GiB for heavier workloads and both public projects. These budgets are planning assumptions. Capacity testing, connectivity, independent backups, and physical compatibility remain prerequisites for activation.
+I’ve tested encrypted backup and recovery locally. I still need to validate a full recovery after losing the server.

@@ -76,6 +76,12 @@ This file records approved publication decisions that are not already fully repr
 
 - Ethan approved these work arrangement preferences for the public portfolio and its bilingual resumes, in order: fully remote, hybrid in Lille, then hybrid in Paris. Occasional in-person attendance applies to fully remote roles. This updates the work arrangement preference recorded on October 14.
 
+## Validated update — December 27, 2026
+
+- Ethan identified Homelab as the personal project he spends the most time on and requested that it come first, followed by Palimia and Ludosaic. The site and bilingual resumes follow this order.
+- Ethan confirmed for the site and CV that the hardware is installed and private services are being set up. This supersedes the hardware purchase target and the previous statement about the absence of deployed services. Homelab remains a technical overview. The public diagram shows design principles only. No live topology, private identifiers, service inventory or public deployment claim is authorized.
+- The application case studies retain their existing development status. They omit the earlier hosting assumption while the deployment target remains unconfirmed for publication. The existing public portrait stays unretouched.
+
 ## Publication rules
 
 - Only facts already present in a canonical tracked source or explicitly approved by Ethan as public may be published.
