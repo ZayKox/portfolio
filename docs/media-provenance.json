@@ -10,31 +10,41 @@
       "path": "public/favicon.png",
       "kind": "generated-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and a letter-free geometric mark, without third-party media input.",
+      "provenance": "White and violet double slash on a rounded tile, generated locally from CSS without third-party media.",
       "width": 64,
       "height": 64,
       "maxBytes": 8192,
-      "sha256": "7a332ccea6a6759158627c50bdaf519dd3303457e7e3c7fbb1ca74ef884b41a0"
+      "sha256": "19aa072049045e99d72ed37b7f7426980897c569158d1e105da67be4451a8faa"
     },
     {
       "path": "public/apple-touch-icon.png",
       "kind": "generated-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and a letter-free geometric mark, without third-party media input.",
+      "provenance": "White and violet double slash on an opaque tile, generated locally from CSS without third-party media.",
       "width": 180,
       "height": 180,
       "maxBytes": 32768,
-      "sha256": "666927652d63f6aba6081dcce9fa7444292fd8376929a3dce26d92c74dcf09a4"
+      "sha256": "252418cc8afd10cd5654818a5abab47f88c679cd2541fba03d38910e4c318c04"
     },
     {
       "path": "public/social-card.png",
       "kind": "generated-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and the public ZayKo signature, without third-party media input.",
+      "provenance": "Generated locally from the Violet Field double slash, public name and French homepage heading and specialties.",
       "width": 1200,
       "height": 630,
       "maxBytes": 204800,
-      "sha256": "33b986a55db556975aa487b09e1c3642ec5070e7e9df1af32bcda80c1ad0de02"
+      "sha256": "b46eae8d5f924aacbeffeb18cb0fb9319aa0e362e90945b1be95b1619d55d9a4"
+    },
+    {
+      "path": "public/en-social-card.png",
+      "kind": "generated-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "Generated locally from the Violet Field double slash, public name and English homepage heading and specialties.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "2b4065675e2d66f5e78e380ab7186322bf2c0349cca156de11cdcb73a1d32fb2"
     },
     {
       "path": "public/palimia-social-card.png",

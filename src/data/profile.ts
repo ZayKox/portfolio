@@ -23,6 +23,10 @@ export const profile = {
     github: "https://github.com/ZayKox",
     linkedin: "https://www.linkedin.com/in/ethan-brosselard/",
   },
+  socialCards: {
+    fr: "/social-card.png?v=2",
+    en: "/en-social-card.png?v=2",
+  },
   resume: {
     fr: "/cv/ethan-brosselard-cv-fr.pdf",
     en: "/cv/ethan-brosselard-resume-en.pdf",

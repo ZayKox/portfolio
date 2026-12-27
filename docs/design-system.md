@@ -103,7 +103,7 @@ Keyboard focus uses secondary purple with an outline of `0.19rem` and an offset 
 
 ## Brand and media
 
-The public signature is `ZayKo` when it provides a useful reference. No abbreviated monogram is used. The favicon is based on a geometric sign without letters; the Apple touch icon and social cards are generated deterministically from the same tokens. They use a neutral dark base and reserve purple for signal and depth details.
+The header’s two inclined bars become a white and violet double slash on a dark tile for the browser and Apple icons. The portfolio sharing cards use a larger, shaded version of the same mark. The localized role is the largest text, with Ethan’s name above and the three homepage specialties below. The public signature `ZayKo` remains in the header.
 
 Future project media must be approved, cleaned of any private data, explicitly sized and optimized before integration. Images never replace essential textual information.
 

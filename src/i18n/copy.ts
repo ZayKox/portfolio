@@ -1,8 +1,8 @@
-import resume from "../data/resume.json";
+import resume from "../data/resume.json" with { type: "json" };
 
 export type Locale = "fr" | "en";
 
-export { default as routes } from "../data/routes.json";
+export { default as routes } from "../data/routes.json" with { type: "json" };
 
 export const copy = {
   fr: {
@@ -26,8 +26,6 @@ export const copy = {
       title: "Ethan Brosselard — Développeur backend",
       description:
         "Mon travail sur les API Python et les données en santé et dans l’immobilier, mon homelab et mes applications Palimia et Ludosaic.",
-      socialImageAlt:
-        "Carte de partage Violet Field du portfolio d’Ethan Brosselard, avec sa signature ZayKo.",
     },
     home: {
       eyebrow: "Python · API · Données",
@@ -295,8 +293,6 @@ export const copy = {
       title: "Ethan Brosselard — Backend developer",
       description:
         "My work on Python APIs and data in healthcare and real estate, my homelab and my two apps, Palimia and Ludosaic.",
-      socialImageAlt:
-        "Violet Field sharing card for Ethan Brosselard’s portfolio, featuring his ZayKo signature.",
     },
     home: {
       eyebrow: "Python · APIs · Data",

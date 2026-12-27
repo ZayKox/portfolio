@@ -52,7 +52,7 @@ Brand assets are deterministic PNG files generated from the Violet Field visual 
 npm run generate:brand-assets
 ```
 
-The generated favicon, Apple touch icon, general social card, and project social cards remain versioned in `public/`. Their source, dimensions, byte budgets, and SHA-256 hashes are recorded in [`docs/media-provenance.json`](docs/media-provenance.json).
+Use `npm run generate:brand-assets -- --portfolio-only` to regenerate the favicon, Apple touch icon and French and English portfolio cards without refreshing the dedicated project cards. The generated images remain versioned in `public/`. Their source, dimensions, byte budgets and SHA-256 hashes are recorded in [`docs/media-provenance.json`](docs/media-provenance.json).
 
 The HTML and PDF resumes share one structured source. Regenerate both PDFs after a relevant source change:
 

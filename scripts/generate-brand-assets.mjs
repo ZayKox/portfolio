@@ -3,6 +3,9 @@ import path from "node:path";
 import process from "node:process";
 
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
+import { profile } from "../src/data/profile.ts";
+import { getCopy } from "../src/i18n/copy.ts";
 
 const outputDirectory = path.join(process.cwd(), "public");
 const globalStyles = await readFile(
@@ -30,9 +33,9 @@ const brandVariables = `
   --brand-accent-strong: ${token(lightTokenBlock, "accent")};
 `;
 
-function document(content, styles) {
+function document(content, styles, locale) {
   return `<!doctype html>
-<html lang="en">
+<html lang="${locale}">
   <head>
     <meta charset="utf-8">
     <style>
@@ -45,190 +48,181 @@ function document(content, styles) {
 </html>`;
 }
 
-function iconMarkup() {
-  return `<div class="mark"><span class="dot"></span><span class="signal"></span></div>`;
-}
-
-const iconStyles = `
-  ${brandVariables}
-  display: grid;
-  place-items: center;
-  background: var(--brand-bg);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+// The mark uses the same proportions in the browser tab and the card byline.
+const mark = '<span class="mark"></span>';
+const markStyles = `
+  --violet: #a98dff;
   .mark {
+    display: block;
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 76%;
-    aspect-ratio: 1;
-    border: max(1px, 1.5vw) solid color-mix(in srgb, var(--brand-accent) 55%, transparent);
-    border-radius: 24%;
-    color: var(--brand-text);
-    background: linear-gradient(145deg, var(--brand-soft), var(--brand-surface) 68%);
+    width: 1em;
+    height: 1em;
   }
-  .mark::before {
-    position: absolute;
-    inset: 12%;
-    border: max(1px, 0.9vw) solid color-mix(in srgb, var(--brand-accent) 20%, transparent);
-    border-radius: 20%;
+  .mark::before, .mark::after {
     content: "";
-  }
-  .dot {
     position: absolute;
-    top: 11%;
-    right: 11%;
-    width: 11%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--brand-accent);
+    transform: skewX(-21deg);
+    width: 24%;
+    height: 65%;
+    border-radius: 0.044em;
+    background: #faf9ff;
+    left: 23%;
+    top: 12%;
   }
-  .signal {
-    position: relative;
-    width: 18%;
-    height: 52%;
-    border-radius: 999px;
-    background: var(--brand-text);
+  .mark::after {
+    top: 23%;
+    left: 54%;
+    background: var(--violet);
   }
 `;
 
-const socialMarkup = `
-  <div class="grid"></div>
-  <div class="glow glow-one"></div>
-  <div class="glow glow-two"></div>
-  <main>
-    <div class="identity">
-      <p class="kicker">PORTFOLIO / VIOLET FIELD</p>
-      <h1>ETHAN<br>BROSSELARD</h1>
-      <p class="fields">BACKEND <span>·</span> DATA <span>·</span> CLOUD <span>·</span> APPLIED AI</p>
-    </div>
-    <div class="field" aria-hidden="true">
-      <div class="orbit orbit-outer"></div>
-      <div class="orbit orbit-inner"></div>
-      <div class="core">ZayKo</div>
-      <span class="node node-one">BUILD</span>
-      <span class="node node-two">LEARN</span>
-      <span class="node node-three">EVOLVE</span>
-    </div>
-  </main>`;
+const iconStyles = `
+  ${markStyles}
+  font-size: 100vw;
+  .mark { background: #19162a; }
+`;
+
+function socialMarkup(locale) {
+  const { title, eyebrow } = getCopy(locale).home;
+  return `
+    <div class="grid"></div>
+    <div class="traces"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="identity">${mark}${profile.name}</div>
+    <h1>${title[0]}<br><em>${title[1]}</em><span>.</span></h1>
+    <div class="fields">${eyebrow}</div>
+    <div class="emblem"><i></i><i></i></div>`;
+}
 
 const socialStyles = `
   ${brandVariables}
   position: relative;
-  color: var(--brand-text);
-  background: var(--brand-bg);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  .grid {
+  color: #faf9fe;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 52% 85% at 87% 45%, #3b285f, #201937 48%, transparent 100%),
+    linear-gradient(112deg, #15151d, #101016 68%);
+  ${markStyles}
+  .grid, .traces {
     position: absolute;
     inset: 0;
-    opacity: 0.5;
+  }
+  .grid {
     background-image:
-      linear-gradient(var(--brand-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--brand-grid) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, var(--brand-grid) 2px, transparent 2px),
+      linear-gradient(to bottom, var(--brand-grid) 2px, transparent 2px);
+    background-size: 5.2vw 5.2vw;
+    background-position: center;
+    mask-image: linear-gradient(90deg, transparent 29%, black 78%);
   }
-  .glow {
+  .identity {
     position: absolute;
-    border-radius: 50%;
-    filter: blur(2px);
-  }
-  .glow-one {
-    top: -260px;
-    right: -140px;
-    width: 720px;
-    height: 720px;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--brand-accent-strong) 16%, transparent),
-      transparent 68%
-    );
-  }
-  .glow-two {
-    bottom: -360px;
-    left: -180px;
-    width: 760px;
-    height: 760px;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--brand-accent) 8%, transparent),
-      transparent 70%
-    );
-  }
-  main {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    top: 11.5%;
+    left: 6.5%;
+    display: flex;
     align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 72px 82px;
-  }
-  .kicker, .fields, .node {
-    font-family: "SFMono-Regular", Consolas, monospace;
-    letter-spacing: 0.13em;
-  }
-  .kicker {
-    margin: 0 0 28px;
-    color: var(--brand-accent);
-    font-size: 18px;
-    font-weight: 700;
-  }
-  h1 {
-    margin: 0;
-    font-size: 82px;
-    font-weight: 720;
-    letter-spacing: -0.07em;
-    line-height: 0.88;
-  }
-  .fields {
-    margin: 38px 0 0;
-    color: var(--brand-muted);
-    font-size: 15px;
-    font-weight: 650;
-  }
-  .fields span { color: var(--brand-accent); }
-  .field {
-    position: relative;
-    display: grid;
-    place-items: center;
-    justify-self: end;
-    width: 420px;
-    aspect-ratio: 1;
-  }
-  .orbit {
-    position: absolute;
-    border: 2px solid color-mix(in srgb, var(--brand-accent) 34%, transparent);
-    border-radius: 50%;
-  }
-  .orbit-outer { width: 94%; aspect-ratio: 1; }
-  .orbit-inner { width: 58%; aspect-ratio: 1; }
-  .core {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 174px;
-    aspect-ratio: 1;
-    border: 2px solid color-mix(in srgb, var(--brand-accent) 72%, transparent);
-    border-radius: 50%;
-    color: var(--brand-accent);
-    background: var(--brand-surface);
-    font-size: 30px;
-    font-weight: 760;
+    gap: 1.6vw;
+    font-size: 3.47vw;
+    font-weight: 600;
     letter-spacing: -0.04em;
-    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.35);
+    line-height: 1;
   }
-  .node {
+  .identity .mark { font-size: 5.4vw; margin-left: -0.07em; }
+  h1 {
     position: absolute;
-    padding: 9px 13px;
-    border: 1px solid var(--brand-border);
-    border-radius: 8px;
-    color: var(--brand-muted);
-    background: var(--brand-surface);
-    font-size: 11px;
-    font-weight: 700;
+    left: 6.4%;
+    top: 31%;
+    margin: 0;
+    font-size: 8.6vw;
+    line-height: 1.09;
+    letter-spacing: -0.055em;
   }
-  .node-one { top: 38px; left: 178px; }
-  .node-two { right: -5px; bottom: 110px; }
-  .node-three { bottom: 22px; left: 70px; }
+  h1 em {
+    font: italic 400 1.14em/0.9 Georgia, "Times New Roman", serif;
+    letter-spacing: -0.043em;
+  }
+  h1 span { color: var(--violet); }
+  .fields {
+    position: absolute;
+    bottom: 11.8%;
+    left: 6.8%;
+    font-size: 3.28vw;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: #d4cbef;
+  }
+  .traces {
+    mask-image: linear-gradient(to right, transparent 50%, black 70%);
+    opacity: 0.88;
+  }
+  .traces i {
+    position: absolute;
+    background: linear-gradient(90deg, #9370ec, #cabaff);
+    height: 2px;
+    width: 29%;
+    left: 59%;
+    top: 22%;
+    opacity: 0.48;
+  }
+  .traces i::before {
+    content: "";
+    position: absolute;
+    left: -0.54vw;
+    top: calc(50% - 0.59vw);
+    width: 1.18vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #d5c9ff;
+    background: #4b3489;
+  }
+  .traces i:nth-child(2) { left: 63%; top: 37%; opacity: 0.83; }
+  .traces i:nth-child(3) { left: 85%; top: 51%; width: 34%; }
+  .traces i:nth-child(4) { left: 51%; top: 64%; width: 35%; }
+  .traces i:nth-child(5) { left: 58%; top: 79%; width: 44%; opacity: 0.73; }
+  .traces i:nth-child(2)::before, .traces i:nth-child(5)::before {
+    box-shadow: 0 0 0 0.8vw #a58aff27, 0 0 2vw 0.15vw #9a65ff;
+    background: #e8e2ff;
+  }
+  .emblem {
+    position: absolute;
+    right: 4%;
+    top: 18%;
+    width: 1em;
+    height: 1em;
+    font-size: 33vw;
+    filter: drop-shadow(0.02em 0.08em 0.06em #0c081c90);
+  }
+  .emblem i {
+    position: absolute;
+    top: 8%;
+    left: 19%;
+    width: 23%;
+    height: 72%;
+    transform: skewX(-21deg);
+    border-radius: 0.04em;
+    background: linear-gradient(140deg, #fff 3%, #d1c1ff 37%, #aa87ef 69%, #e0dbff);
+    box-shadow:
+      inset 0 0 0 0.007em #f0eeff, inset 0.013em 0.012em 0.026em #fff,
+      0.005em 0.006em #9574ea, 0.013em 0.012em #8666de, 0.022em 0.020em #785ac2,
+      0.031em 0.026em #6645aa, 0.040em 0.033em #7656c4, 0.049em 0.04em #4b357e,
+      0.053em 0.042em 0.003em #ab8eff, 0.02em 0.03em 0.15em #9367ff80;
+  }
+  .emblem i + i {
+    top: 19%;
+    left: 50%;
+    background: linear-gradient(145deg, #deceff -3%, var(--violet) 36%, #6741d6 78%, #a895ff);
+    box-shadow:
+      inset 0 0 0 0.007em #e2d4ff, inset 0.013em 0.012em 0.03em #e3cfff99,
+      0.006em 0.006em #714de2, 0.013em 0.012em #5535c1, 0.022em 0.020em #4d2daa,
+      0.031em 0.026em #3d2488, 0.040em 0.033em #4e30a4, 0.049em 0.04em #341e75,
+      0.053em 0.042em 0.003em #9267f3, 0.02em 0.03em 0.2em #9c75ff50;
+  }
+  .emblem i::before {
+    content: "";
+    position: absolute;
+    inset: 10% 0 auto;
+    height: 50%;
+    background: linear-gradient(152deg, transparent 28%, #fff5 29%, #ffffff05 51%, transparent 52%);
+  }
 `;
 
 const projectSocialCards = [
@@ -440,10 +434,22 @@ const projectSocialStyles = `
   }
 `;
 
-async function capture(page, { width, height, content, styles, filename }) {
+async function capture(
+  page,
+  { width, height, content, styles, filename, locale = "en", palette = false },
+) {
   await page.setViewportSize({ width, height });
-  await page.setContent(document(content, styles), { waitUntil: "load" });
-  await page.screenshot({ path: path.join(outputDirectory, filename), type: "png" });
+  await page.setContent(document(content, styles, locale), { waitUntil: "load" });
+  const output = path.join(outputDirectory, filename);
+  if (palette) {
+    // Keep the violet gradients within the sharing card's 200 KiB budget.
+    const png = await page.screenshot();
+    await sharp(png)
+      .png({ palette: true, compressionLevel: 9, dither: 0.3, effort: 10 })
+      .toFile(output);
+  } else {
+    await page.screenshot({ path: output, type: "png", omitBackground: true });
+  }
 }
 
 await mkdir(outputDirectory, { recursive: true });
@@ -454,25 +460,30 @@ try {
   await capture(page, {
     width: 64,
     height: 64,
-    content: iconMarkup(),
-    styles: iconStyles,
+    content: mark,
+    styles: `${iconStyles} .mark { border-radius: 24%; }`,
     filename: "favicon.png",
   });
   await capture(page, {
     width: 180,
     height: 180,
-    content: iconMarkup(),
+    content: mark,
     styles: iconStyles,
     filename: "apple-touch-icon.png",
   });
-  await capture(page, {
-    width: 1200,
-    height: 630,
-    content: socialMarkup,
-    styles: socialStyles,
-    filename: "social-card.png",
-  });
-  for (const card of projectSocialCards) {
+  for (const [locale, url] of Object.entries(profile.socialCards)) {
+    await capture(page, {
+      width: 1200,
+      height: 630,
+      content: socialMarkup(locale),
+      styles: socialStyles,
+      filename: new URL(url, profile.siteUrl).pathname.slice(1),
+      locale,
+      palette: true,
+    });
+  }
+  const projects = process.argv.includes("--portfolio-only") ? [] : projectSocialCards;
+  for (const card of projects) {
     await capture(page, {
       width: 1200,
       height: 630,
@@ -485,6 +496,4 @@ try {
   await browser.close();
 }
 
-console.log(
-  "Generated favicon.png, apple-touch-icon.png, social-card.png, and two project social cards.",
-);
+console.log("Generated the requested brand assets.");

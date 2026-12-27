@@ -14,9 +14,7 @@ const internalReferences = new Set();
 
 const expectedRoutes = [...publicRoutes.map((entry) => entry.path), "/404.html"];
 const expectedRouteSet = new Set(expectedRoutes);
-const routeSocialImages = new Map(
-  publicRoutes.filter((entry) => entry.socialImage).map((entry) => [entry.path, entry.socialImage]),
-);
+const routeSocialImages = new Map(publicRoutes.map((entry) => [entry.path, entry.socialImage]));
 const expectedPerson = {
   "@type": "Person",
   name: profile.name,
@@ -492,10 +490,7 @@ function validateDocument(html, relativePath, route) {
     if (attribute(sitemapTag ?? "", "href") !== expectedSitemapUrl) {
       errors.push(`${relativePath}: sitemap link does not match ${expectedSitemapUrl}`);
     }
-    const expectedSocialImageUrl = new URL(
-      (routeSocialImages.get(route) ?? "/social-card.png").slice(1),
-      process.env.SITE_URL,
-    ).href;
+    const expectedSocialImageUrl = new URL(routeSocialImages.get(route), process.env.SITE_URL).href;
     for (const [attributeName, name, expectedContent] of [
       ["property", "og:image", expectedSocialImageUrl],
       ["property", "og:image:width", "1200"],
@@ -726,9 +721,12 @@ const documents = new Map();
 for (const [filename, expectedWidth, expectedHeight, maximumBytes] of [
   ["favicon.png", 64, 64, 32 * 1024],
   ["apple-touch-icon.png", 180, 180, 64 * 1024],
-  ["social-card.png", 1200, 630, 300 * 1024],
-  ["palimia-social-card.png", 1200, 630, 300 * 1024],
-  ["ludosaic-social-card.png", 1200, 630, 300 * 1024],
+  ...Array.from(new Set(routeSocialImages.values()), (url) => [
+    new URL(url, profile.siteUrl).pathname.slice(1),
+    1200,
+    630,
+    300 * 1024,
+  ]),
 ]) {
   const assetPath = path.join(outputDirectory, filename);
   const contents = await readFile(assetPath).catch(() => undefined);
