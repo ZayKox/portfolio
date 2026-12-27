@@ -25,7 +25,7 @@ const contacts = [
   {
     label: t.resume.portfolio,
     value: new URL(profile.siteUrl).hostname,
-    href: new URL(routes[locale].home, profile.siteUrl).href,
+    href: routes[locale].home,
   },
 ];
 const resumeUrl = profile.resume[locale];
@@ -134,14 +134,7 @@ const resumeUrl = profile.resume[locale];
                 <article>
                   <h4>
                     {project.slug ? (
-                      <a
-                        href={
-                          new URL(`${routes[locale].projects}${project.slug}/`, profile.siteUrl)
-                            .href
-                        }
-                      >
-                        {project.title}
-                      </a>
+                      <a href={`${routes[locale].projects}${project.slug}/`}>{project.title}</a>
                     ) : (
                       project.title
                     )}

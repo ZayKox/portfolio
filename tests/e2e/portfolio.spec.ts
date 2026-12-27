@@ -154,6 +154,22 @@ test("the homepage, resume and contact page share the same employment objective"
   }
 });
 
+test("resume links stay on the current site and in the selected language", async ({ page }) => {
+  for (const locale of ["fr", "en"] as const) {
+    const { home, resume: cv, projects } = routes[locale];
+    await page.goto(cv);
+    await expect(page.locator(`.resume-contact-list a[href="${home}"]`)).toHaveCount(1);
+    const links = await page
+      .locator(".resume-project-list a")
+      .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
+    expect(links).toEqual(
+      resume[locale].projectGroups.flatMap(({ items }) =>
+        items.filter(({ slug }) => slug).map(({ slug }) => `${projects}${slug}/`),
+      ),
+    );
+  }
+});
+
 test("primary links expose the expected destinations", async ({ page }) => {
   for (const route of ["/", "/en/"]) {
     await page.goto(route);

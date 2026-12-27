@@ -2,10 +2,13 @@ import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
-export const jobs = [
-  { route: "/cv/", filename: "ethan-brosselard-cv-fr.pdf" },
-  { route: "/en/resume/", filename: "ethan-brosselard-resume-en.pdf" },
-];
+import { profile } from "../src/data/profile.ts";
+import routes from "../src/data/routes.json" with { type: "json" };
+
+export const jobs = profile.languages.map((locale) => ({
+  route: routes[locale].resume,
+  filename: path.basename(profile.resume[locale]),
+}));
 export const manifestPath = "docs/resume-artifacts.json";
 const hash = (contents) => createHash("sha256").update(contents).digest("hex");
 
@@ -22,16 +25,43 @@ async function walk(root, directory) {
   ).flat();
 }
 
+// Project summaries in the resume come from resume.json. Keep hashing all shared
+// styles, routes and unknown sources, including new files in project directories.
+const projectViews = new Set([
+  "src/components/pages/ProjectPage.astro",
+  "src/components/pages/ProjectsPage.astro",
+  "src/components/projects/Infrastructure.astro",
+  "src/components/projects/ProjectCapture.astro",
+  "src/components/projects/ProjectCard.astro",
+  "src/components/projects/ProjectList.astro",
+  "src/components/projects/ProjectPreview.astro",
+  "src/components/projects/TmdbCredit.astro",
+  "src/data/project-previews.ts",
+  "src/lib/project-paths.ts",
+  "src/pages/projets/[slug].astro",
+  "src/pages/projets/index.astro",
+  "src/pages/en/projects/[slug].astro",
+  "src/pages/en/projects/index.astro",
+]);
+
+function affectsResume(file) {
+  return (
+    !projectViews.has(file) &&
+    !/^src\/content\/projects\/(fr|en)\/[^/]+\.mdx$/.test(file) &&
+    !/^src\/assets\/projects\/[^/]+\/[^/]+\.webp$/.test(file)
+  );
+}
+
 export async function sourceFingerprint(root) {
-  // Conservative dependency closure: new imports, styles and assets invalidate the PDFs too.
   const files = [
-    ...(await walk(root, "src")),
+    ...(await walk(root, "src")).filter(affectsResume),
     ...(await walk(root, "vendor")),
     "astro.config.mjs",
     "tsconfig.json",
     "package.json",
     "package-lock.json",
     "scripts/generate-resume-pdfs.mjs",
+    "scripts/print-resume.mjs",
     "scripts/resume-artifacts.mjs",
   ];
   const inputs = await Promise.all(
