@@ -6,7 +6,6 @@ export { default as routes } from "../data/routes.json" with { type: "json" };
 
 export const copy = {
   fr: {
-    localeName: "Français",
     alternateLocale: "EN",
     skipLink: "Aller au contenu",
     themeLabel: "Thème",
@@ -136,7 +135,6 @@ export const copy = {
       title: "Parlons de votre équipe.",
       intro:
         "Je recherche un poste backend dans une équipe francophone. Mon expérience principale est en Python et je reste ouvert à d’autres langages.",
-      searchLabel: "Recherche actuelle",
       emailLabel: "Email",
       copyEmail: "Copier l’adresse",
       copiedEmail: "Adresse copiée",
@@ -233,13 +231,6 @@ export const copy = {
           },
         ],
       },
-      library: {
-        profile: "UN SEUL PROFIL",
-        library: "BIBLIOTHÈQUE CULTURELLE",
-        worlds: "TOUS VOS UNIVERS",
-        media: ["FILM", "SÉRIES", "JEU"],
-        actions: ["SUIVRE", "NOTER", "ORGANISER"],
-      },
     },
     project: {
       next: "Poursuivre la découverte",
@@ -273,7 +264,6 @@ export const copy = {
     },
   },
   en: {
-    localeName: "English",
     alternateLocale: "FR",
     skipLink: "Skip to content",
     themeLabel: "Theme",
@@ -402,7 +392,6 @@ export const copy = {
       title: "Let’s talk about your team.",
       intro:
         "I’m looking for a backend role with a French-speaking team. My experience is primarily in Python, and I’m open to other languages.",
-      searchLabel: "Current job search",
       emailLabel: "Email",
       copyEmail: "Copy address",
       copiedEmail: "Address copied",
@@ -495,13 +484,6 @@ export const copy = {
             description: "Internet-facing applications must stay separate from my private data.",
           },
         ],
-      },
-      library: {
-        profile: "ONE PROFILE",
-        library: "CULTURAL LIBRARY",
-        worlds: "ALL YOUR WORLDS",
-        media: ["FILM", "SERIES", "GAME"],
-        actions: ["TRACK", "RATE", "ORGANIZE"],
       },
     },
     project: {

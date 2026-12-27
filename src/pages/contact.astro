@@ -1,5 +1,6 @@
 ---
 import ContactPage from "@/components/pages/ContactPage.astro";
+import { routes } from "@/i18n/copy";
 ---
 
-<ContactPage locale="fr" alternatePath="/en/contact/" />
+<ContactPage locale="fr" alternatePath={routes.en.contact} />

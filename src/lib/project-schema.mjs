@@ -25,8 +25,7 @@ export const projectSchema = z
     currentStatus: text,
     flow: z.array(text).min(3).max(5),
     stack: z.array(text).min(1),
-    visual: z.enum(["cultural-library", "game-tiles", "infrastructure", "typographic"]),
-    visualItems: z.array(text).min(1).max(4).optional(),
+    visual: z.enum(["infrastructure", "typographic"]),
     socialImage: z
       .string()
       .regex(/^\/[a-z0-9-]+\.png$/)
@@ -76,13 +75,6 @@ export const projectSchema = z
         path: ["review"],
         message:
           "Published case studies need explicit factual, translation, media and evidence review",
-      });
-    }
-    if (project.visual === "game-tiles" && !project.visualItems) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["visualItems"],
-        message: "Game tiles require their own approved labels",
       });
     }
     const ids = project.metrics?.map((metric) => metric.id) ?? [];

@@ -1,0 +1,283 @@
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.project-card--lead {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-rows: auto;
+}
+
+.project-card-content {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+
+.project-card--lead .project-card-content {
+  grid-area: 1 / 1;
+  padding: var(--space-5);
+  justify-content: center;
+}
+
+.project-card .eyebrow {
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.1em;
+}
+
+.project-card-content :is(h2, h3) {
+  margin-bottom: var(--space-2);
+  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+}
+
+.project-card--lead :is(h2, h3) {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.project-card-visual {
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.project-card--lead .project-card-visual {
+  grid-column: 2;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+
+.project-card .project-visual {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.project-summary {
+  margin-bottom: var(--space-3);
+  font-size: var(--body-large);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.project-description {
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.project-status {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-top: auto;
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  text-wrap: pretty;
+}
+
+.project-status::before {
+  flex: none;
+  align-self: flex-start;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: 0.58em;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.project-card .text-link {
+  justify-content: space-between;
+  min-height: 3rem;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+/* Keep the card link above application images and below the interactive diagram. */
+.project-card .text-link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--radius-card);
+  content: "";
+}
+
+.project-card .text-link span {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  transition:
+    color var(--duration-base),
+    background-color var(--duration-base);
+}
+
+.project-card:focus-within {
+  border-color: var(--accent);
+}
+.project-card .text-link:is(:hover, :focus-visible) span {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    box-shadow: 0 0.8rem 2rem var(--shadow);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card:is(:hover, :focus-within) .project-preview,
+    .project-card:is(:hover, :focus-within) .project-window::before {
+      transform: translateY(-0.4rem);
+    }
+  }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 0.35rem 0.58rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+
+.project-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  isolation: isolate;
+}
+
+.project-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  opacity: 0.35;
+  content: "";
+}
+
+.project-visual--typographic {
+  padding: var(--space-5);
+  background: var(--surface-subtle);
+}
+.project-visual-title {
+  font-family: var(--font-display);
+  font-size: var(--h2);
+  overflow-wrap: anywhere;
+}
+
+.project-window {
+  --frame-bg: #20192d;
+  --frame-light: #7354a5;
+  position: relative;
+  padding: 7% 7% 0;
+  background:
+    linear-gradient(110deg, transparent 30%, #ffffff12, transparent 65%),
+    radial-gradient(ellipse at 70% 0, var(--frame-light), transparent 80%), var(--frame-bg);
+  overflow: hidden;
+}
+.project-window[data-focus="games"] {
+  --frame-bg: #121b2c;
+  --frame-light: #415e99;
+}
+.project-window::before {
+  display: block;
+  content: "";
+  height: 1.5rem;
+  border-radius: 0.65rem 0.65rem 0 0;
+  border: 1px solid #ffffff47;
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 0.94rem 50%, #ededf6 2px, transparent 2.5px),
+    radial-gradient(circle at 1.55rem 50%, #bbbacc 2px, transparent 2.5px),
+    radial-gradient(circle at 2.16rem 50%, #91909f 2px, transparent 2.5px),
+    linear-gradient(#33343e, #25262e);
+}
+.project-preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-inline: 1px solid #ffffff47;
+  background: #14151a;
+}
+.project-window::before,
+.project-preview {
+  transition: transform var(--duration-reveal) var(--ease-out);
+  box-shadow: 0 0.3rem 1.8rem #0005;
+}
+/* Frame the library entries and playable tiles, leaving the full captures in each study. */
+[data-focus="library"] .project-preview {
+  object-position: bottom;
+}
+[data-focus="games"] .project-preview {
+  object-position: center 70%;
+}
+.case-hero-visual .project-window {
+  border-radius: var(--radius-card);
+}
+
+@media (max-width: 48rem) {
+  .project-list,
+  .project-card--lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-card--lead .project-card-content {
+    padding: var(--space-4);
+  }
+  .project-card--lead .project-card-visual {
+    grid-area: 2 / 1;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+  }
+
+  .case-hero-visual .project-preview {
+    max-height: 18rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .project-card-content {
+    padding: var(--space-4);
+  }
+}

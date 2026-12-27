@@ -1,15 +1,16 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import ProjectVisual from "./ProjectVisual.astro";
-import Infrastructure from "./Infrastructure.astro";
 import { Image } from "astro:assets";
+import Infrastructure from "./Infrastructure.astro";
 import { projectPreviews } from "@/data/project-previews";
 import type { Locale } from "@/i18n/copy";
+
 interface Props {
   data: CollectionEntry<"projects">["data"];
   locale: Locale;
   eager?: boolean;
 }
+
 const { data, locale, eager = false } = Astro.props;
 const preview = projectPreviews.get(data.slug);
 ---
@@ -34,10 +35,7 @@ const preview = projectPreviews.get(data.slug);
     />
   </div>
 ) : (
-  <ProjectVisual
-    visual={data.visual}
-    title={data.title}
-    items={data.visualItems ?? data.stack}
-    {locale}
-  />
+  <div class="project-visual project-visual--typographic" aria-hidden="true">
+    <strong class="project-visual-title">{data.title}</strong>
+  </div>
 )}

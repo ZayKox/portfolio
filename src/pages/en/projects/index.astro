@@ -1,5 +1,6 @@
 ---
 import ProjectsPage from "@/components/pages/ProjectsPage.astro";
+import { routes } from "@/i18n/copy";
 ---
 
-<ProjectsPage locale="en" alternatePath="/projets/" />
+<ProjectsPage locale="en" alternatePath={routes.fr.projects} />

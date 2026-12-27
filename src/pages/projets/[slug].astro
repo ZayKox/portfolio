@@ -1,24 +1,13 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
 import ProjectPage from "@/components/pages/ProjectPage.astro";
+import { getProjectPaths } from "@/lib/project-paths";
 
-export async function getStaticPaths() {
-  const entries = await getCollection(
-    "projects",
-    ({ data }) => data.locale === "fr" && data.publication !== "draft",
-  );
-
-  return entries.map((entry) => ({
-    params: { slug: entry.data.slug },
-    props: { entry },
-  }));
+export function getStaticPaths() {
+  return getProjectPaths("fr");
 }
 
-interface Props {
-  entry: CollectionEntry<"projects">;
-}
-
-const { entry } = Astro.props;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 ---
 
-<ProjectPage locale="fr" alternatePath={`/en/projects/${entry.data.slug}/`} {entry} />
+<ProjectPage {...Astro.props} />

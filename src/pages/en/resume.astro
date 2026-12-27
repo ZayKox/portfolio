@@ -1,5 +1,6 @@
 ---
 import ResumePage from "@/components/pages/ResumePage.astro";
+import { routes } from "@/i18n/copy";
 ---
 
-<ResumePage locale="en" alternatePath="/cv/" />
+<ResumePage locale="en" alternatePath={routes.fr.resume} />

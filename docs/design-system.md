@@ -1,6 +1,6 @@
 # Violet Field visual system — editorial edition
 
-This document describes the system actually rendered by the portfolio. The executable source remains `src/styles/global.css`: any evolution of a value must modify the CSS and this reference in the same change.
+This document describes the system actually rendered by the portfolio. The theme tokens live in `src/styles/global.css`. It imports the base rules, navigation, page sections, resume and print styles from the same directory. Update each token and its documented value together.
 
 ## Principles
 

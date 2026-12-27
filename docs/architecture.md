@@ -8,7 +8,7 @@
 4. Hide incomplete fields and never invent personal information.
 5. Add client-side JavaScript only for useful progressive enhancement.
 
-The implemented visual system is documented in [`docs/design-system.md`](design-system.md). `src/styles/global.css` remains the executable source for its tokens.
+The implemented visual system is documented in [`docs/design-system.md`](design-system.md). `src/styles/global.css` defines the theme tokens and imports the shared foundation, navigation, page, project and print stylesheets in cascade order.
 
 ## Content flow
 
@@ -110,7 +110,7 @@ Workers uses revalidation for HTML and long-lived immutable browser caching only
 
 The coverage gate targets deterministic library code for deployment artifacts, external links, media provenance, project parsing, resume fingerprints, and route generation. Build-time Astro components and browser scripts use behavior-level coverage instead: every public route is built and inspected, then exercised through the browser matrix. This avoids presenting a source-instrumentation percentage as proof that generated HTML, CSS, accessibility, or browser behavior is correct.
 
-`scripts/validate-build.mjs` checks routes, internal reachability, French/English pairs, titles, descriptions, Open Graph locales, sitemap, robots directives, CSP hashes, JSON-LD, document languages, heading hierarchy, main landmarks, current-page state, control names, external-resource restrictions, tracking restrictions, required Violet Field tokens, theme parity, primary contrast ratios, HTML/CSS/JavaScript budgets, placeholders, and common secret patterns.
+`scripts/validate-build.mjs` reads each output document once and coordinates the checks in `scripts/build-checks/`. These cover routes, internal reachability, French/English pairs, titles, descriptions, Open Graph locales, sitemap, robots directives, CSP hashes, JSON-LD, document languages, heading hierarchy, main landmarks, current-page state, control names, external-resource restrictions, tracking restrictions, required Violet Field tokens, theme parity, primary contrast ratios, HTML/CSS/JavaScript budgets, placeholders, and common secret patterns.
 
 ## Browser validation
 
@@ -149,7 +149,7 @@ The content model can add future AI work, tools, articles, and projects from oth
 ## Audit remediation contracts — September 2026
 
 - `src/data/routes.json` holds the static FR/EN routes used by interface copy. `scripts/route-catalog.mjs` derives project routes, language pairs and metadata types from schema-validated paired content. Build, deployment and browser checks share that catalogue, while retaining independent assertions for public identity, privacy, reciprocal alternates and document metadata.
-- `visual` selects a presentation (`cultural-library`, `game-tiles`, `infrastructure`, or neutral `typographic`), not a project identity. Titles, short summaries and game labels come from each project. A third project requires paired content and any approved media; it does not require another manual route list.
+- `visual` selects the interactive `infrastructure` diagram or a `typographic` fallback for projects without a registered capture. Approved captures in `src/data/project-previews.ts` take priority over the text fallback. The two dynamic project routes use `src/lib/project-paths.ts` for publication filtering and equivalent URLs.
 - A `published` project requires a dated `review` with factual and translation approval by Ethan and an explicit media/evidence disposition (`included`, `not-applicable`, or `withheld`, each explained). This records a real review; it is never a replacement for obtaining that review. Metrics require unique IDs, their nature, measurement date, context, source and explicit approval; these facts must match across languages and are displayed with the value.
 - `src/data/resume.json` separates shared timeline facts from localized descriptions. `resume-schema.mjs` validates IDs, paired entries, dates, organizations and project links. `resume.ts` formats periods for each language; a null end means an explicitly confirmed ongoing position. Contact values and the canonical portfolio URL come from `profile.ts` and are shared by HTML and PDF.
 - Media provenance accepts generated brand assets, explicitly approved captures and portraits, and reviewed official attribution marks. Reviewed media requires dated publication approval, source version, rights and FR/EN alternatives, without claiming a generator. Capture safety is `demo-data-only`, portraits use `approved-public-identity` and attribution marks use `third-party-attribution`; all reject embedded metadata. PNG, JPEG and WebP dimensions and byte hashes are verified; other formats are rejected until a suitable validation path exists. Ethan explicitly authorized application captures with demonstration data on October 2, 2026.

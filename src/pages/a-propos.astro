@@ -1,5 +1,6 @@
 ---
 import AboutPage from "@/components/pages/AboutPage.astro";
+import { routes } from "@/i18n/copy";
 ---
 
-<AboutPage locale="fr" alternatePath="/en/about/" />
+<AboutPage locale="fr" alternatePath={routes.en.about} />

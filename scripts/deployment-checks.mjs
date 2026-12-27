@@ -1,7 +1,12 @@
 import { profile } from "../src/data/profile.ts";
 import { jobs as resumeJobs } from "./resume-artifacts.mjs";
 import { validatePdfResponse, validateRemoteArtifact } from "./deployment-artifacts.mjs";
-import { publicRoutes, languagePairs, expectedSchemaTypes } from "./route-catalog.mjs";
+import {
+  publicRoutes,
+  languagePairs,
+  expectedSchemaTypes,
+  routeSocialImages,
+} from "./route-catalog.mjs";
 
 const expectedPerson = {
   "@type": "Person",
@@ -11,8 +16,6 @@ const expectedPerson = {
 };
 
 const forbiddenPlaceholders = ["TODO", "TBD", "À REMPLIR", "coming soon"];
-
-const routeSocialImages = new Map(publicRoutes.map(({ path, socialImage }) => [path, socialImage]));
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);

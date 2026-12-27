@@ -54,7 +54,6 @@ export function assertProjectParity(projects) {
       "publication",
       "stack",
       "visual",
-      "visualItems",
       "socialImage",
     ]) {
       if (JSON.stringify(fr.data[field]) !== JSON.stringify(en.data[field]))

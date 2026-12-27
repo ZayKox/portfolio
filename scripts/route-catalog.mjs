@@ -40,9 +40,9 @@ export function createRouteCatalog(projects) {
   return {
     publicRoutes,
     languagePairs,
+    routeSocialImages: new Map(publicRoutes.map(({ path, socialImage }) => [path, socialImage])),
     expectedSchemaTypes: new Map(publicRoutes.map((entry) => [entry.path, entry.schemaType])),
   };
 }
-export const { publicRoutes, languagePairs, expectedSchemaTypes } = createRouteCatalog(
-  loadProjects(contentRoot),
-);
+export const { publicRoutes, languagePairs, expectedSchemaTypes, routeSocialImages } =
+  createRouteCatalog(loadProjects(contentRoot));
