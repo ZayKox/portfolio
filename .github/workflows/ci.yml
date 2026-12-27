@@ -44,7 +44,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify installed cache security patch
+      - name: Verify installed cache policy
         run: npm run test:cache-security
 
       - name: Audit installed dependencies

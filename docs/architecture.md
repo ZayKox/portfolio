@@ -159,12 +159,8 @@ The content model can add future AI work, tools, articles, and projects from oth
 
 ### Dependency baseline
 
-The September 2026 toolchain baseline uses Node.js 24 LTS, npm 11, Astro 7.3.3, TypeScript 6, Playwright 1.63 and Wrangler 4.135. TypeScript 6 is the latest major accepted by `@astrojs/check` 0.9.10; TypeScript 7 remains deferred until that peer range supports it. The dependency graph resolves patched devalue, smol-toml, Sharp and SVGO releases without npm overrides. `npm ci`, `npm audit --audit-level=high`, builds, PDF generation, browser tests, media tests and Wrangler's local dry run validate this baseline.
-
-Primary references: [Astro AVIF advisory](https://github.com/withastro/astro/security/advisories/GHSA-26w7-cxv4-gfx2), [Sharp advisory](https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c), [devalue advisory](https://github.com/advisories/GHSA-9rgm-9g3h-6x36), and [smol-toml advisory](https://github.com/advisories/GHSA-7w5x-hrqm-74c2). The direct `js-yaml` and Sharp development dependencies expose libraries already used by the build, so repository validators do not rely on undeclared transitive imports.
+Use Node.js 24 LTS and npm 11. The dependency versions are pinned in `package.json` and `package-lock.json`. TypeScript 6 remains the supported major until the Astro checker accepts TypeScript 7.
 
 The portrait URLs, dimensions and localized alternatives are shared in `profile.ts`. Two metadata-free WebP files are served locally; `Portrait.astro` selects the suitable resolution. `project-previews.ts` maps the two reviewed applications to their existing capture assets; no sibling repository or runtime service is needed. Build/deployment Person checks and PDF social links now read approved facts from `profile.ts`, while independently enforcing schema shape, privacy and PDF/document behavior. Node 24 runs this data-only TypeScript module with native type stripping.
 
-The October 2026 patch updates use Astro 7.3.5 and MDX 8.0.2. Merge validation on October 13 updates Wrangler to 4.150.0, Sharp to 0.35.5 and the resolved source-map-js dependency to 1.2.2. The historical baseline above is not a current audit clearance: see [the dependency security gate](dependency-security.md) for the applied fixes, remaining upstream advisory and release requirements.
-
-The temporary local `http-cache-semantics` security fork is installed through a root dependency and npm override. Its security regressions run before the unchanged CI audit and within `verify`; provenance and replacement instructions are in [dependency security](dependency-security.md).
+The [dependency security gate](dependency-security.md) covers the scoped SVGO dependency overrides and local cache policy adapter. CI runs its cache regression tests before the npm audit. The same tests are part of `verify`.

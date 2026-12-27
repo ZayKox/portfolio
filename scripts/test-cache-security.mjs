@@ -25,9 +25,9 @@ const policyFor = (headers, requestHeaders = {}, options = {}) => {
   return policy;
 };
 
-test("Astro resolves the reviewed local security fork", () => {
+test("Astro resolves the local cache policy", () => {
   assert.equal(installed.name, "@portfolio/http-cache-semantics");
-  assert.equal(installed.version, "4.2.0-portfolio.1");
+  assert.equal(installed.version, "4.3.0-portfolio.1");
 });
 
 const restricted = [
@@ -38,6 +38,7 @@ const restricted = [
   ["private shared response", { "cache-control": "private" }],
   ["must-revalidate", { "cache-control": "must-revalidate" }],
   ["wildcard vary", { vary: "*" }],
+  ["wildcard among varied headers", { vary: "Accept, *" }],
   ["authenticated shared response", {}, { authorization: "Bearer synthetic" }],
   ["request no-store", {}, { "cache-control": "no-store" }],
 ];
@@ -110,4 +111,7 @@ test("remote-image ETag revalidation still refreshes a public cache entry", () =
   assert.equal(result.modified, false);
   assert.equal(result.matches, true);
   assert.equal(result.policy.maxAge(), 120);
+  assert(result.policy instanceof CachePolicy);
+  assert.equal(result.policy.status(), 200);
+  assert.equal(result.policy.evaluateRequest(request).response.status, 200);
 });
