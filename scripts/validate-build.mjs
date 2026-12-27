@@ -884,6 +884,7 @@ const requiredThemeTokens = [
 ];
 const requiredSharedTokens = [
   "font-display",
+  "font-editorial",
   "font-body",
   "font-mono",
   "display",

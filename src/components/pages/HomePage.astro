@@ -17,6 +17,12 @@ const { locale, alternatePath } = Astro.props;
 const t = getCopy(locale).home;
 const localizedRoutes = routes[locale];
 const resume = getResume(locale);
+const fieldMarks = {
+  "property-valuation": "{ }",
+  "medicine-data": "▤",
+  "retrieval-use-cases": "✳︎",
+  "workflow-integration": "⇄",
+};
 ---
 
 <BaseLayout
@@ -30,20 +36,28 @@ const resume = getResume(locale);
       <div class="hero-copy">
         <div class="hero-heading">
           <p class="eyebrow hero-eyebrow">{t.eyebrow}</p>
-          <h1>{t.title}</h1>
+          <!-- Keep punctuation attached to the last word when the heading wraps. -->
+          <!-- prettier-ignore -->
+          <h1>{t.title[0]} <span>{t.title[1]}<b>.</b></span></h1>
         </div>
         <p class="hero-intro">{t.intro}</p>
         <p class="hero-objective">{resume.objective}</p>
         <div class="button-row">
           <a class="button button--primary" href={profile.resume[locale]} download>
+            <span class="download-mark" aria-hidden="true">
+              ↓
+            </span>
             {t.resumePdfCta}
           </a>
           <a class="button button--secondary" href={`mailto:${profile.email}`}>
+            <span class="mail-mark" aria-hidden="true"></span>
             {t.contactCta}
           </a>
         </div>
         <nav class="hero-quick-links" aria-label={t.quickLinksLabel}>
-          <a href="#experience">{t.experienceCta}</a>
+          <a href="#experience">
+            {t.experienceCta} <span aria-hidden="true">↓</span>
+          </a>
           <a href={profile.socials.github} rel="me">
             GitHub <span aria-hidden="true">↗</span>
           </a>
@@ -52,12 +66,31 @@ const resume = getResume(locale);
           </a>
         </nav>
       </div>
-      <a class="hero-portrait" href={localizedRoutes.about} aria-label={t.aboutCta}>
-        <Portrait {locale} compact />
-        <span class="portrait-name">{profile.name}</span>
-        <span class="portrait-location">{profile.location}</span>
-        <span class="portrait-link">{t.aboutCta} ↗</span>
-      </a>
+      <div class="hero-profile">
+        <div class="circuit" aria-hidden="true">
+          {["left", "right"].map((side) => (
+            <div class={`circuit-traces circuit-traces--${side}`}>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          ))}
+        </div>
+        <a
+          class="hero-portrait"
+          href={localizedRoutes.about}
+          aria-label={`${t.aboutCta} — ${profile.name}`}
+        >
+          <Portrait {locale} compact />
+          <span class="portrait-caption">
+            <strong>{profile.name}</strong>
+            <span>{profile.location}</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -100,6 +133,9 @@ const resume = getResume(locale);
     <div class="container field-grid">
       {t.fields.map((field) => (
         <a class="field-card" href={`#${field.example}`}>
+          <span class="field-mark" aria-hidden="true">
+            {fieldMarks[field.example]}
+          </span>
           <strong>{field.title}</strong>
           <span>{field.tools}</span>
           <span class="field-example">

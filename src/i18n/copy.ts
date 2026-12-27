@@ -31,7 +31,7 @@ export const copy = {
     },
     home: {
       eyebrow: "Python · API · Données",
-      title: "Développeur backend.",
+      title: ["Développeur", "backend"],
       intro:
         "Chez Studio Beyowi, j’ai développé la majeure partie du backend Python de Thésorimed, qui traite les notices de médicaments. Avec le CTO, j’ai travaillé sur l’estimation immobilière à partir de ventes comparables.",
       allProjectsCta: "Tous les projets",
@@ -69,9 +69,9 @@ export const copy = {
       ],
       selectedProjects: "Projets personnels",
       aboutCta: "À propos de moi",
-      contactTitle: "Parlons de votre équipe.",
+      contactTitle: "Sur quoi travaillez-vous ?",
       contactText:
-        "Je recherche un poste backend en équipe francophone. Je travaille surtout en Python et reste ouvert à d’autres langages.",
+        "Je cherche un poste backend en équipe francophone, en Python ou dans un autre langage. Parlez-moi de votre projet et du rôle que vous imaginez pour moi.",
       contactCta: "M’écrire",
     },
     jobSearch: {
@@ -213,12 +213,27 @@ export const copy = {
         heading: "Architecture cible",
         host: "Proxmox VE",
         hostDetail: "Serveur personnel",
+        instruction: "Choisir un rôle",
         nodes: [
-          { name: "Accès", detail: "Identités et droits" },
-          { name: "Espace privé", detail: "Fichiers et médias" },
-          { name: "Espace public", detail: "Projets isolés" },
+          {
+            name: "Accès",
+            detail: "Identités et droits",
+            description:
+              "Je limite les droits de chacun aux services dont il a besoin et je teste leur révocation.",
+          },
+          {
+            name: "Espace privé",
+            detail: "Fichiers et médias",
+            description:
+              "Mes proches doivent pouvoir regarder un film sans avoir accès à mes documents personnels.",
+          },
+          {
+            name: "Espace public",
+            detail: "Projets isolés",
+            description:
+              "Les applications accessibles depuis Internet doivent rester isolées de mes données privées.",
+          },
         ],
-        backup: "Restic · Sauvegarde indépendante",
       },
       library: {
         profile: "UN SEUL PROFIL",
@@ -285,7 +300,7 @@ export const copy = {
     },
     home: {
       eyebrow: "Python · APIs · Data",
-      title: "Backend developer.",
+      title: ["Backend", "developer"],
       intro:
         "At Studio Beyowi, I built most of the Python backend for Thésorimed, which processes medicine leaflets. I also worked with the CTO on estimating property values using comparable sales.",
       allProjectsCta: "All projects",
@@ -323,9 +338,9 @@ export const copy = {
       ],
       selectedProjects: "Personal projects",
       aboutCta: "About me",
-      contactTitle: "Let’s talk about your team.",
+      contactTitle: "What are you building?",
       contactText:
-        "I’m looking for a backend role on a French-speaking team. I mainly work in Python and am open to other languages.",
+        "I’m looking for a backend role on a French-speaking team, in Python or another language. Tell me about your project and where you see me fitting in.",
       contactCta: "Get in touch",
     },
     jobSearch: {
@@ -464,12 +479,26 @@ export const copy = {
         heading: "Target architecture",
         host: "Proxmox VE",
         hostDetail: "Home server",
+        instruction: "Select a role",
         nodes: [
-          { name: "Access", detail: "Identity and roles" },
-          { name: "Private space", detail: "Files and media" },
-          { name: "Public space", detail: "Isolated projects" },
+          {
+            name: "Access",
+            detail: "Identity and roles",
+            description:
+              "I grant access only to the services each person needs and test that I can revoke it.",
+          },
+          {
+            name: "Private space",
+            detail: "Files and media",
+            description:
+              "Family and friends should be able to watch a movie without access to my personal files.",
+          },
+          {
+            name: "Public space",
+            detail: "Isolated projects",
+            description: "Internet-facing applications must stay separate from my private data.",
+          },
         ],
-        backup: "Restic · Independent backup",
       },
       library: {
         profile: "ONE PROFILE",

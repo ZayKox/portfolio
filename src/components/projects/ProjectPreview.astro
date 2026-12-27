@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import ProjectVisual from "./ProjectVisual.astro";
+import Infrastructure from "./Infrastructure.astro";
 import { Image } from "astro:assets";
 import { projectPreviews } from "@/data/project-previews";
 import type { Locale } from "@/i18n/copy";
@@ -13,23 +14,25 @@ const { data, locale, eager = false } = Astro.props;
 const preview = projectPreviews.get(data.slug);
 ---
 
-{preview ? (
-  <Image
-    class="project-preview"
-    data-focus={preview.focus}
-    src={preview.image}
-    alt={preview.alt[locale]}
-    widths={[320, 640, 960]}
-    sizes={
-      eager
-        ? "(max-width: 64rem) 92vw, (max-width: 80rem) 52vw, 676px"
-        : "(max-width: 48rem) calc(100vw - 2.5rem), (max-width: 80rem) 45vw, 594px"
-    }
-    format="webp"
-    quality={82}
-    loading={eager ? "eager" : "lazy"}
-    decoding="async"
-  />
+{data.visual === "infrastructure" ? (
+  <Infrastructure {locale} slug={data.slug} />
+) : preview ? (
+  <div class="project-window" data-focus={preview.focus}>
+    <Image
+      class="project-preview"
+      src={preview.image}
+      alt={preview.alt[locale]}
+      widths={[320, 640, 960]}
+      sizes={
+        eager
+          ? "(max-width: 64rem) 80vw, (max-width: 80rem) 45vw, 582px"
+          : "(max-width: 48rem) calc(86vw - 2.15rem), (max-width: 80rem) 39vw, 512px"
+      }
+      format="webp"
+      quality={82}
+      priority={eager}
+    />
+  </div>
 ) : (
   <ProjectVisual
     visual={data.visual}

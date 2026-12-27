@@ -7,10 +7,38 @@ test("home keeps the resume and contact actions in the first mobile viewport", a
   for (const route of ["/", "/en/"]) {
     await page.goto(route);
     const hero = page.locator(".hero-copy");
+    const heading = hero.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveText(route === "/" ? "Développeur backend." : "Backend developer.");
+    // At 320px each word must fit on its own line next to the portrait.
+    const firstWord = await heading.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element.firstChild!);
+      return range.getClientRects().length;
+    });
+    expect(firstWord).toBe(1);
     await expect(hero.getByRole("link", { name: /PDF/ })).toBeInViewport({ ratio: 1 });
     await expect(
       hero.getByRole("link", { name: route === "/" ? "M’écrire" : "Get in touch" }),
     ).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test("clicking an application preview opens its case study", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [route, destination] of [
+    ["/", "/projets/palimia/"],
+    ["/en/projects/", "/en/projects/ludosaic/"],
+  ] as const) {
+    await page.goto(route);
+    const preview = page
+      .locator(".project-card")
+      .filter({ has: page.locator(`a[href="${destination}"]`) })
+      .locator(".project-preview");
+    await preview.evaluate((image) => image.scrollIntoView({ block: "center" }));
+    const box = await preview.boundingBox();
+    if (!box) throw new Error(`Missing preview for ${destination}`);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(destination);
   }
 });
 

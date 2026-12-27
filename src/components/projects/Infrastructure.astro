@@ -1,0 +1,57 @@
+---
+import { getCopy, type Locale } from "@/i18n/copy";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = getCopy(locale).visual.infrastructure;
+const group = `${slug}-role`;
+---
+
+<div class="project-visual project-visual--infrastructure">
+  <fieldset class="infrastructure-blueprint">
+    <legend>
+      <span>{t.heading}</span>
+      <span>{t.instruction}</span>
+    </legend>
+    <div class="infrastructure-map">
+      <div class="infrastructure-host">
+        <div class="server" aria-hidden="true">
+          {[0, 1, 2].map(() => (
+            <div class="server-unit">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          ))}
+        </div>
+        <strong>{t.host}</strong>
+        <span>{t.hostDetail}</span>
+      </div>
+      {t.nodes.map((node, index) => (
+        <label class="infrastructure-node">
+          <input
+            type="radio"
+            name={group}
+            checked={index === 0}
+            aria-describedby={`${group}-${index}`}
+          />
+          <span>
+            <strong>{node.name}</strong>
+            <span>{node.detail}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+    <div class="infrastructure-notes">
+      {t.nodes.map((node, index) => (
+        <p class="infrastructure-description" id={`${group}-${index}`}>
+          {node.description}
+        </p>
+      ))}
+    </div>
+  </fieldset>
+</div>

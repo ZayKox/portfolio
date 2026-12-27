@@ -46,11 +46,12 @@ The header theme selector uses CSS-only screen, sun and moon icons inside a 44 p
 
 ## Typography
 
-Fonts remain local to the system, without third-party requests:
+All typefaces come from the visitor’s system.
 
-- `--font-display`: Avenir Next or Segoe UI if present, then Helvetica or Arial;
-- `--font-body`: Inter if present, then a system interface stack;
-- `--font-mono`: JetBrains Mono if present, then a monospace system stack.
+- `--font-display` uses Avenir Next, Segoe UI or the system interface font for headings. Print keeps the previous Helvetica and Arial fallbacks for its one-page layout.
+- `--font-editorial` uses Iowan Old Style, Palatino Linotype, Georgia or Times New Roman. Italic type distinguishes the second word of the homepage title and the closing question.
+- `--font-body` uses Inter if present, then a system interface stack.
+- `--font-mono` uses JetBrains Mono if present, then a monospace system stack.
 
 Smooth scaling is defined by `--display`, `--h1`, `--h2`, `--h3` and `--body-large`. Headings use restrained letter spacing, tight line height, and balanced wrapping, with the same level `--h1` for the welcome and page titles, then distinct levels for sections and cards. The body remains at `1rem` with a line height of `1.65`; `--text-small` and `--text-meta` standardize secondary texts and editorial marks.
 
@@ -59,7 +60,7 @@ Smooth scaling is defined by `--display`, `--h1`, `--h2`, `--h3` and `--body-lar
 | Token                   | Value                         | Usage                                               |
 | ----------------------- | ----------------------------- | --------------------------------------------------- |
 | `--radius-control`      | `0.6rem`                      | Buttons and small controls                          |
-| `--radius-card`         | `1.25rem`                     | Cards and large panels                              |
+| `--radius-card`         | `1.125rem`                    | Cards and large panels                              |
 | `--container`           | `76rem`                       | Maximum content width                               |
 | `--gutter`              | `clamp(1.25rem, 4vw, 3rem)`   | Responsive page gutter                              |
 | `--space-1`             | `0.5rem`                      | Micro gap                                           |
@@ -69,21 +70,23 @@ Smooth scaling is defined by `--display`, `--h1`, `--h2`, `--h3` and `--body-lar
 | `--space-5`             | `clamp(1.75rem, 3vw, 2.5rem)` | Gap between content groups                          |
 | `--space-6`             | `clamp(1.75rem, 3.5vw, 3rem)` | Major vertical rhythm                               |
 | `--section-space`       | `clamp(3.5rem, 7vw, 6.5rem)`  | Shared vertical rhythm of sections                  |
-| `--page-hero-top-space` | `clamp(1.75rem, 4.5vw, 4rem)` | Distance between the header and the start of a page |
+| `--page-hero-top-space` | `clamp(1.75rem, 4vw, 3.5rem)` | Distance between the header and the start of a page |
 
 The composition uses an off-white background, white surfaces and discreet light dividers; the dark transposes this hierarchy on three anthracite levels. Shadows are diffuse, corners softened, and purple accents limited to cues, controls, and depth of visuals.
 
 Container is limited to 76rem. The desktop header measures at least 4.75rem; the controls keep their targets of 2.75rem and the native theme selector offers system, light and dark. On mobile, navigation remains visible and wraps onto as many lines as needed, including with increased text spacing. The sticky header reserves its measured height for anchors and keyboard focus; without JavaScript, or when it would occupy a third of the viewport, it stays in document flow. The footer separates navigation links from secondary information with a rule and a second row.
 
-The homepage opens with a professional example and the approved portrait, followed by projects, experience, skills and contact. A short violet rule marks the title. The introduction gives the work preference once. Full search criteria live on Contact, and the CV keeps the education history. The primary action downloads the CV and the secondary action opens an email. On mobile the portrait sits beside the title. The same responsive portrait appears on About.
+The homepage opens with a professional example and the approved portrait. Fine circuit traces frame the portrait on desktop. On mobile the portrait sits beside the title. The double slash in the header reappears as a single stroke beside section headings. A project selection, experience timeline, linked skill examples and a contact invitation follow. The introduction gives the work preference once. Full search criteria live on Contact, and the CV keeps the education history. The primary action downloads the CV and the secondary action opens an email.
 
-The leading Homelab card spans the grid with a CSS diagram of the target design. On small screens its title and question precede the diagram. Palimia and Ludosaic follow in two columns above 48rem and stack on smaller screens. Their previews use the approved local captures. Each card has one keyboard stop and a pointer target covering the card. Skill links open individual examples in the experience disclosure via fragment identifiers.
+The leading Homelab card spans the grid. Its title, question and page link precede an interactive diagram of the target architecture. The diagram keeps a dark background in both themes. A CSS projection of a server connects to three labeled roles. The selected role has a filled radio control, a highlighted connection and an explanation. The group has one Tab stop, supports arrow keys and works without JavaScript. The project link extends across the card outside the diagram.
+
+Palimia and Ludosaic follow in two columns above 48rem and stack on smaller screens. Their approved local captures sit in window frames with distinct muted backgrounds. Skill links open individual examples in the experience disclosure via fragment identifiers.
 
 Case studies keep approved local screenshots, useful alternatives, localized captions and native enlargement links. Previews frame the movie library and game tiles. The studies retain the complete images. Optional native details expose a readable library entry or game board on mobile, using a CSS window over the same approved capture without altering or generating image content. Short architecture and contents disclosures reduce the mobile path to contributions. The contents sidebar opens by default on desktop with JavaScript and remains operable without JavaScript. TMDB attribution uses an official logo and an English-language notice on both language routes; this does not certify any third-party artwork rights.
 
 The homepage uses compact section spacing and thin dividers. Shared page headings use the same top gap, with less space on short screens. Resume and contact actions follow their introduction. Project details provide a contents list derived from the MDX headings, sticky on desktop and in normal flow below 64rem. Sticky sidebars use the measured header height. CV printing styles remain dedicated to paper and PDFs are regenerated after any source change.
 
-French and English home heroes also use `--h1` and a fixed top alignment. At 480px and below, hero markers reserve two lines, including when their text is short, to keep titles at the same height when the home label collapses. The alignment test covers all public routes, including both home pages.
+French and English home heroes also use `--h1` and a fixed top alignment. Titles scale from `clamp(1.95rem, 10.1vw, 2.75rem)` on narrow screens to `clamp(2.75rem, 5.65vw, 5.35rem)` above 30rem. The alignment test covers all public routes, including both home pages.
 
 ## Movement and interaction
 
@@ -113,4 +116,4 @@ Future project media must be approved, cleaned of any private data, explicitly s
 5. Check contrast, focus, reduced motion, 320 px and both languages for any visible components.
 6. Update this document and build validation when a required token changes.
 
-At 480px and below, the five primary navigation links share equal-width columns; text may wrap with increased visitor spacing. The exploration panel remains readable in one column with its three links. Cross-document transitions are enabled only when reduced motion is not requested.
+At 480px and below, the five primary navigation links use a grid with a minimum 44px per column. Text may wrap with increased visitor spacing. Cross-document transitions are enabled only when reduced motion is not requested.

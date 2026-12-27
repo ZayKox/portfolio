@@ -23,9 +23,6 @@ const action = data.publication === "teaser" ? t.projects.teaser : t.projects.vi
 ---
 
 <article class:list={["project-card", { "project-card--lead": lead }]}>
-  <div class="project-card-visual">
-    <ProjectPreview {data} {locale} />
-  </div>
   <div class="project-card-content">
     <p class="eyebrow">{lead ? t.projects.spotlight : data.eyebrow}</p>
     <Heading>{data.title}</Heading>
@@ -43,5 +40,8 @@ const action = data.publication === "teaser" ? t.projects.teaser : t.projects.vi
       {action}
       <span aria-hidden="true">↗</span>
     </a>
+  </div>
+  <div class="project-card-visual">
+    <ProjectPreview {data} {locale} />
   </div>
 </article>

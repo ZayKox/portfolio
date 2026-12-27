@@ -42,6 +42,8 @@ The homepage and project index use `ProjectList.astro`. The homepage selects fea
 
 Homelab retains the `zaykohub` slug and the `teaser` publication state. Its hardware is installed and private services are being configured. The diagram describes a target design, and the recovery tests are local. Palimia and Ludosaic are independently developed projects with reviewed case studies. Their deployment status is separate from editorial publication.
 
+`ProjectPreview.astro` renders the same media on cards and project pages. For infrastructure entries, `Infrastructure.astro` groups native radio controls by project slug and associates each control with a localized explanation from `copy.ts`. CSS reflects the selection locally. The diagram makes no network requests and reads no infrastructure state. Application previews use the local image registry with priority loading on detail pages and lazy loading on cards.
+
 `scripts/validate-content-parity.mjs` requires one French and one English entry for every slug. It checks publication state, order, featured state, stack, visual, metric values, and equivalent narrative depth. Titles, labels, summaries, and narratives remain naturally localizable.
 
 ## Domain, indexing, and social metadata

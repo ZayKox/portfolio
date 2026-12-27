@@ -267,7 +267,8 @@ test("keyboard focus follows DOM order and stays visible in both themes", async 
   const focusableSelector = [
     "a[href]",
     "button:not([disabled])",
-    "input:not([disabled]):not([type='hidden'])",
+    // A native radio group has one Tab stop. Arrow keys move between its options.
+    "input:not([disabled], [type=hidden], [type=radio]:not(:checked))",
     "select:not([disabled])",
     "textarea:not([disabled])",
     "details > summary:first-of-type",
