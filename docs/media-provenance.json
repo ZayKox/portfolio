@@ -47,24 +47,64 @@
       "sha256": "2b4065675e2d66f5e78e380ab7186322bf2c0349cca156de11cdcb73a1d32fb2"
     },
     {
+      "path": "public/zaykohub-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "French Violet Field project card with the double slash, project metadata and a CSS server stack.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "5a3cb430338787166962fc4ebe782f9adcd0d0badebe5dcfe9353e5caded90d9"
+    },
+    {
+      "path": "public/en-zaykohub-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "English Violet Field project card with the double slash, project metadata and a CSS server stack.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "1fef1fb99201934213723bba036425ef2104fa069ce7d1f6c2c0a7634a028a52"
+    },
+    {
       "path": "public/palimia-social-card.png",
       "kind": "generated-project-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and the existing code-native Palimia project composition, without third-party media input.",
+      "provenance": "French Violet Field project card with the double slash, project metadata and CSS film cards and a rating star without third-party artwork.",
       "width": 1200,
       "height": 630,
-      "maxBytes": 307200,
-      "sha256": "d7dab7dcb6c85719325da60d1cd5db767e207c1c1a3e4f62be06ce3c47a9097e"
+      "maxBytes": 204800,
+      "sha256": "6a7039f04cec8f9b8ab99010ba68b32afaa9ff3eca2ec6300b6200b86938b02b"
+    },
+    {
+      "path": "public/en-palimia-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "English Violet Field project card with the double slash, project metadata and CSS film cards and a rating star without third-party artwork.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "af3d6f45ccd69c0630416256d5afe650a11f548d3dd47fbe721532dae964b0ae"
     },
     {
       "path": "public/ludosaic-social-card.png",
       "kind": "generated-project-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and the existing code-native Ludosaic project composition, without third-party media input.",
+      "provenance": "French Violet Field project card with the double slash, project metadata and a crop of the Grid Duel board from the approved local demo capture.",
       "width": 1200,
       "height": 630,
-      "maxBytes": 307200,
-      "sha256": "2ad83b40cb8e508fe0c4e1743dd78225924b0f26af4b05a38b879271762e84b8"
+      "maxBytes": 204800,
+      "sha256": "7e9204161636308ded3ab5f6b6dd2b2bf9cc32cd6429c4eb98d1670d346ba650"
+    },
+    {
+      "path": "public/en-ludosaic-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "English Violet Field project card with the double slash, project metadata and a crop of the Grid Duel board from the approved local demo capture.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "89c70f5664499f30c85db1cdd5e14f95b371b8961644de3f430bdc62b9874d7e"
     },
     {
       "path": "src/assets/projects/palimia/library.webp",

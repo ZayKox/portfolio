@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import { getCopy, routes, type Locale } from "@/i18n/copy";
+import { projectSocialCard } from "@/data/profile";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ProjectPreview from "@/components/projects/ProjectPreview.astro";
 
@@ -22,7 +23,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
   {alternatePath}
   title={`${entry.data.title} — ${entry.data.kind}`}
   description={entry.data.summary}
-  socialImage={entry.data.socialImage}
+  socialImage={projectSocialCard(locale, entry.data.socialImage)}
   socialImageAlt={entry.data.socialImageAlt}
 >
   <article class="case-study">

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { profile } from "../src/data/profile.ts";
+import { profile, projectSocialCard } from "../src/data/profile.ts";
 import { loadProjects } from "./project-content.mjs";
 
 const contentRoot = process.env.PORTFOLIO_CONTENT_ROOT || process.cwd();
@@ -29,7 +29,7 @@ export function createRouteCatalog(projects) {
       path: `${routes[data.locale].projects}${data.slug}/`,
       locale: data.locale,
       schemaType: "WebPage",
-      socialImage: data.socialImage ?? profile.socialCards[data.locale],
+      socialImage: projectSocialCard(data.locale, data.socialImage),
     });
     if (data.locale === "fr")
       languagePairs.push({

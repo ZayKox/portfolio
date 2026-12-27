@@ -44,3 +44,10 @@ export const profile = {
 } as const;
 
 export type Profile = typeof profile;
+
+// Both translations declare one base filename. The generator and the site share this convention.
+export function projectSocialCard(locale: Profile["languages"][number], image?: string) {
+  if (!image) return profile.socialCards[locale];
+  const filename = locale === "en" ? `/en-${image.slice(1)}` : image;
+  return `${filename}?v=2`;
+}
