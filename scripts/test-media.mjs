@@ -4,8 +4,17 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { svgoOptimizer } from "astro/config";
 import sharp from "sharp";
 import { validateMediaAsset } from "./media-provenance.mjs";
+
+test("Astro's SVG optimizer still matches CSS selectors with the patched parser versions", async () => {
+  const optimizer = svgoOptimizer({ plugins: ["inlineStyles"] });
+  const source =
+    '<svg xmlns="http://www.w3.org/2000/svg"><style>g > text:first-child {fill:purple}</style><g><text>First</text><text>Second</text></g></svg>';
+  const result = await optimizer.optimize(source, "selector-test.svg");
+  assert.match(result, /<text style="fill:purple">First<\/text><text>Second<\/text>/);
+});
 
 for (const format of ["png", "jpeg", "webp"]) {
   for (const [kind, contentSafety] of Object.entries({

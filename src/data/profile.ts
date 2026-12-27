@@ -23,6 +23,10 @@ export const profile = {
     github: "https://github.com/ZayKox",
     linkedin: "https://www.linkedin.com/in/ethan-brosselard/",
   },
+  socialCards: {
+    fr: "/social-card.png?v=2",
+    en: "/en-social-card.png?v=2",
+  },
   resume: {
     fr: "/cv/ethan-brosselard-cv-fr.pdf",
     en: "/cv/ethan-brosselard-resume-en.pdf",
@@ -40,3 +44,10 @@ export const profile = {
 } as const;
 
 export type Profile = typeof profile;
+
+// Both translations declare one base filename. The generator and the site share this convention.
+export function projectSocialCard(locale: Profile["languages"][number], image?: string) {
+  if (!image) return profile.socialCards[locale];
+  const filename = locale === "en" ? `/en-${image.slice(1)}` : image;
+  return `${filename}?v=2`;
+}

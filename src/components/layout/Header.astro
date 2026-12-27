@@ -28,7 +28,7 @@ const isActive = (href: string) =>
     <a
       class="brand"
       href={localizedRoutes.home}
-      aria-label={`${profile.brand} — ${profile.name} — ${t.nav.home}`}
+      aria-label={`${profile.name} ${profile.brand} — ${t.nav.home}`}
     >
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-identity">
@@ -51,7 +51,7 @@ const isActive = (href: string) =>
         href={alternatePath}
         lang={locale === "fr" ? "en" : "fr"}
         hreflang={locale === "fr" ? "en" : "fr"}
-        aria-label={t.languageSwitchLabel}
+        aria-label={`${t.alternateLocale} — ${t.languageSwitchLabel}`}
       >
         {t.alternateLocale}
       </a>

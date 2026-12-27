@@ -1,5 +1,6 @@
 ---
 import HomePage from "@/components/pages/HomePage.astro";
+import { routes } from "@/i18n/copy";
 ---
 
-<HomePage locale="en" alternatePath="/" />
+<HomePage locale="en" alternatePath={routes.fr.home} />

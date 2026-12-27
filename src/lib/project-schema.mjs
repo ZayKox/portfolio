@@ -25,10 +25,12 @@ export const projectSchema = z
     currentStatus: text,
     flow: z.array(text).min(3).max(5),
     stack: z.array(text).min(1),
-    visual: z.enum(["cultural-library", "game-tiles", "infrastructure", "typographic"]),
-    visualItems: z.array(text).min(1).max(4).optional(),
-    socialImage: z.string().regex(/^\/[a-z0-9-]+\.png$/),
-    socialImageAlt: text,
+    visual: z.enum(["infrastructure", "typographic"]),
+    socialImage: z
+      .string()
+      .regex(/^\/[a-z0-9-]+\.png$/)
+      .optional(),
+    socialImageAlt: text.optional(),
     review: z
       .object({
         reviewedOn: date,
@@ -60,19 +62,19 @@ export const projectSchema = z
   })
   .strict()
   .superRefine((project, ctx) => {
+    if (Boolean(project.socialImage) !== Boolean(project.socialImageAlt)) {
+      ctx.addIssue({
+        code: "custom",
+        path: [project.socialImage ? "socialImageAlt" : "socialImage"],
+        message: "A custom sharing card needs both an image path and localized alt text",
+      });
+    }
     if (project.publication === "published" && !project.review) {
       ctx.addIssue({
         code: "custom",
         path: ["review"],
         message:
           "Published case studies need explicit factual, translation, media and evidence review",
-      });
-    }
-    if (project.visual === "game-tiles" && !project.visualItems) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["visualItems"],
-        message: "Game tiles require their own approved labels",
       });
     }
     const ids = project.metrics?.map((metric) => metric.id) ?? [];

@@ -1,7 +1,12 @@
 import { profile } from "../src/data/profile.ts";
 import { jobs as resumeJobs } from "./resume-artifacts.mjs";
 import { validatePdfResponse, validateRemoteArtifact } from "./deployment-artifacts.mjs";
-import { publicRoutes, languagePairs, expectedSchemaTypes } from "./route-catalog.mjs";
+import {
+  publicRoutes,
+  languagePairs,
+  expectedSchemaTypes,
+  routeSocialImages,
+} from "./route-catalog.mjs";
 
 const expectedPerson = {
   "@type": "Person",
@@ -11,10 +16,6 @@ const expectedPerson = {
 };
 
 const forbiddenPlaceholders = ["TODO", "TBD", "À REMPLIR", "coming soon"];
-
-function socialImageForRoute(pathname) {
-  return publicRoutes.find(({ path }) => path === pathname)?.socialImage ?? "/social-card.png";
-}
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -257,8 +258,7 @@ function validateProductionMetadata(html, pathname, locale, expectedSiteOrigin) 
     attribute(meta(html, "property", "og:url") ?? "", "content") === expectedUrl,
     `${pathname}: og:url does not match ${expectedUrl}`,
   );
-  const expectedSocialImage = new URL(socialImageForRoute(pathname).slice(1), expectedSiteOrigin)
-    .href;
+  const expectedSocialImage = new URL(routeSocialImages.get(pathname), expectedSiteOrigin).href;
   for (const [attributeName, name, expected] of [
     ["property", "og:image", expectedSocialImage],
     ["property", "og:image:width", "1200"],
@@ -565,7 +565,7 @@ export async function validateDeployment({
       "sitemap routes do not exactly match the public route set",
     );
 
-    const socialImages = new Set(publicRoutes.map(({ path }) => socialImageForRoute(path)));
+    const socialImages = new Set(routeSocialImages.values());
     for (const socialImagePath of socialImages) {
       const socialCard = await request(socialImagePath);
       assert(

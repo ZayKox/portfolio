@@ -91,9 +91,10 @@ for (const mediaPath of manifestPaths) {
     errors.push(`${mediaPath}: manifest entry is not published`);
 }
 
-const globalStyles = await readFile(path.join(root, "src", "styles", "global.css"), "utf8");
-if (/@font-face\b/i.test(globalStyles)) {
-  errors.push("src/styles/global.css: bundled fonts conflict with the system-only policy");
+for (const file of await walk(path.join(root, "src", "styles"))) {
+  if (file.endsWith(".css") && /@font-face\b/i.test(await readFile(file, "utf8"))) {
+    errors.push(`${path.relative(root, file)}: bundled fonts conflict with the system-only policy`);
+  }
 }
 
 if (errors.length > 0) {

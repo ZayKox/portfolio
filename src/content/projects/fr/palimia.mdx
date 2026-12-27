@@ -2,7 +2,7 @@
 title: Palimia
 slug: palimia
 locale: fr
-order: 1
+order: 2
 featured: true
 publication: published
 review:
@@ -18,24 +18,24 @@ review:
     note: Étude technique relue et validée par Ethan, sans démonstration publique, dépôt public ni métriques publiées.
 eyebrow: Backend & données
 kind: Application web full-stack
-summary: Une bibliothèque culturelle personnelle avec un catalogue normalisé côté serveur, des données privées séparées et des recommandations explicables.
-shortSummary: Un catalogue culturel normalisé, des données personnelles séparées et des recommandations explicables.
-cardDecision: Catalogue externe normalisé côté serveur, séparé des données personnelles.
-currentStatus: Développement en cours ; hébergement prévu sur mon homelab.
+summary: Une bibliothèque privée pour suivre ses films, séries et jeux vidéo, avec une explication pour chaque recommandation.
+shortSummary: Comment réimporter un film sans écraser ma note ?
+cardDecision: Je stocke les notes et la progression à part pour les préserver quand le catalogue est mis à jour.
+currentStatus: En développement, sans lancement public.
 flow:
-  - Catalogues fournisseurs
-  - Validation et normalisation côté serveur
-  - Catalogue commun
-  - Bibliothèque et choix personnels
+  - Données du fournisseur
+  - Vérification côté serveur
+  - Mise à jour de la fiche commune
+  - Notes et progression préservées
 stack:
   - Next.js
   - TypeScript
   - PostgreSQL
   - Prisma
   - Better Auth
-visual: cultural-library
+visual: typographic
 socialImage: /palimia-social-card.png
-socialImageAlt: Carte de partage Violet Field de Palimia, avec les domaines culturels organisés autour du monogramme PA.
+socialImageAlt: Palimia, bibliothèque privée d’Ethan Brosselard. Trois fiches de films et une étoile de notation.
 ---
 
 import TmdbCredit from "../../../components/projects/TmdbCredit.astro";
@@ -45,18 +45,13 @@ import recommendationsCapture from "../../../assets/projects/palimia/recommendat
 
 ## Ma contribution
 
-Je développe seul Palimia, une application Next.js en TypeScript strict. Mon travail comprend notamment :
+J’utilisais plusieurs outils pour suivre mes films, mes séries et mes jeux vidéo. J’ai commencé Palimia pour pouvoir retrouver au même endroit ce que j’ai terminé, où j’en suis et ce que j’en ai pensé.
 
-- la modélisation du catalogue et de la bibliothèque personnelle avec PostgreSQL et Prisma ;
-- la validation et la normalisation des données fournisseurs côté serveur avant import ;
-- les recommandations explicables, l’export des données personnelles et la suppression du compte ;
-- les tests unitaires, composants, PostgreSQL et Playwright qui accompagnent le développement.
-
-Les choix techniques et les limites présentés ci-dessous décrivent le travail en cours.
+Je développe seul l’application, de l’import des œuvres jusqu’à l’affichage des recommandations. Pour concevoir la bibliothèque, j’ai dû distinguer ce qui appartient à la fiche d’un film de ce qui appartient à la personne qui l’a vu.
 
 ## L’application en images
 
-Ces captures proviennent de l’application exécutée localement en mode sombre, avec une bibliothèque de 12 films suivis et 9 suggestions calculées. Les titres et affiches proviennent de TMDB ; les notes, favoris et progressions sont des données de démonstration.
+Ces captures montrent l’application en local, en mode sombre. La bibliothèque de démonstration compte 12 films et Palimia a calculé 9 recommandations. Les titres et les affiches proviennent de TMDB. Les notes, les favoris et les progressions sont fictifs.
 
 <ProjectCapture
   src={libraryCapture}
@@ -78,36 +73,26 @@ Ces captures proviennent de l’application exécutée localement en mode sombre
 
 <TmdbCredit locale="fr" />
 
-## Une bibliothèque culturelle personnelle
+## Un film, deux bibliothèques
 
-J’ai commencé Palimia par passion pour la technologie et parce que mes suivis culturels étaient dispersés entre plusieurs outils. Je voulais les réunir dans une application utile pour moi et pour d’autres, en la développant moi-même.
+Dans la première capture, _Interstellar_ est marqué comme terminé, noté 9/10 et ajouté aux favoris. Une autre personne peut avoir le même film dans sa bibliothèque sans l’avoir encore vu. Les deux bibliothèques renvoient à une seule fiche du catalogue, chacune avec ses propres données de suivi.
 
-Palimia rassemble films, séries et jeux vidéo dans un même espace personnel. L’objectif est de remplacer les listes dispersées par une bibliothèque privée où chaque œuvre conserve son état, sa progression, sa note sur dix, son statut de favori et ses notes personnelles.
+J’ai modélisé cette distinction dans PostgreSQL avec Prisma. Le catalogue conserve les informations sur l’œuvre et leur provenance. Dans sa bibliothèque privée, chaque personne peut indiquer sa progression, donner une note sur dix, ajouter un commentaire personnel et consulter ses statistiques. Elle peut aussi exporter ses données ou supprimer son compte.
 
-Le parcours principal va de la recherche dans un catalogue alimenté par des fournisseurs externes à l’ajout dans la bibliothèque, puis au suivi et aux statistiques personnelles. L’application est pensée comme un profil culturel qui pourra s’enrichir progressivement sans mélanger les données du catalogue avec les choix privés de l’utilisateur.
+## Mettre à jour le catalogue
 
-## Un périmètre volontairement progressif
+Quand je relance l’import d’_Interstellar_, le serveur doit retrouver la fiche existante et conserver le 9/10 du compte de démonstration. J’ai conçu les imports pour éviter de créer un doublon, même si deux imports de la même œuvre se chevauchent.
 
-La première bêta prévue se concentre sur les films, les séries et les jeux vidéo. Les modèles de données et certaines intégrations anticipent aussi les anime, les manga et les livres, mais ces médias restent hors du périmètre de cette première bêta.
+Les fournisseurs décrivent les œuvres dans des formats différents. Le serveur vérifie les données et les convertit dans un format commun qui conserve les particularités de chaque média. Je regroupe l’import, la bibliothèque et les recommandations dans des modules d’une même application Next.js en TypeScript strict. Better Auth gère l’authentification.
 
-Les fonctions sociales développées — profils publics, avis, listes et relations — restent elles aussi désactivées. Le cœur du produit demeure donc un outil privé. Les recommandations sont implémentées : chaque suggestion est accompagnée de raisons compréhensibles pour expliquer sa sélection.
+## Ce que je prévois pour la première bêta
 
-## Deux choix qui structurent le projet
+Je veux que chacun puisse comprendre pourquoi Palimia lui suggère une œuvre. La deuxième capture montre les raisons qui accompagnent déjà chaque recommandation.
 
-### Garder une application cohérente
-
-Le projet utilise un monolithe modulaire construit avec Next.js et TypeScript strict. PostgreSQL et Prisma portent le catalogue, les références vers les fournisseurs et les états personnels, tandis que Better Auth gère l’authentification. Les appels aux fournisseurs restent côté serveur et leurs données sont validées puis normalisées avant import.
-
-### Séparer le catalogue et les données personnelles
-
-Par exemple, relancer un import fournisseur doit retrouver la même œuvre dans le catalogue, tout en conservant les notes et la progression propres à chaque personne. C’est le rôle de l’import idempotent et de la séparation des données.
-
-Cette architecture conserve une identité commune pour chaque œuvre sans effacer les particularités de chaque média. Les imports sont conçus pour être idempotents et résistants à la concurrence, et la provenance des données reste séparée des notes, progressions et listes créées par l’utilisateur.
-
-L’utilisateur peut également exporter ses données personnelles ou supprimer son compte. Ces parcours font partie du fonctionnement actuel de l’application.
+Je concentre la première bêta sur les films, les séries et les jeux vidéo. Le modèle de données prévoit aussi les animés, les mangas et les livres pour plus tard. Les fonctions sociales déjà développées, dont les profils publics, les avis, les listes et les relations, restent désactivées.
 
 ## Validation et limites actuelles
 
-Palimia est en développement, sans lancement public. Le projet est préparé pour un accès gratuit, avec un bouton de soutien facultatif prévu. L’hébergement est envisagé sur mon futur homelab ; le déploiement et la validation sur cette infrastructure restent à réaliser.
+En local, je teste la logique de l’application, les composants et les échanges avec PostgreSQL. J’utilise Playwright pour vérifier les parcours dans le navigateur. Le projet comprend aussi des contrôles de sécurité et de confidentialité.
 
-Le dépôt comprend des tests unitaires, composants, PostgreSQL et Playwright, ainsi que des contrôles de sécurité, de confidentialité et de release. L’architecture de déploiement est préparée, mais les preuves sur un environnement cible — configuration, migrations, sauvegarde et restauration, supervision, tests de staging et contrôles de release — restent à compléter. Ces validations locales décrivent l’état technique du projet ; elles ne constituent ni une mise en production ni des métriques d’utilisateurs.
+Palimia n’est pas encore accessible au public. Avant le lancement, je dois notamment vérifier la configuration et les migrations, restaurer une sauvegarde et tester la supervision sur l’environnement cible. Les essais en préproduction restent à compléter. Je prévois un accès gratuit et un bouton de soutien facultatif.

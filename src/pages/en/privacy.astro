@@ -1,5 +1,6 @@
 ---
 import LegalPage from "@/components/pages/LegalPage.astro";
+import { routes } from "@/i18n/copy";
 ---
 
-<LegalPage locale="en" alternatePath="/confidentialite/" kind="privacy" />
+<LegalPage locale="en" alternatePath={routes.fr.privacy} kind="privacy" />

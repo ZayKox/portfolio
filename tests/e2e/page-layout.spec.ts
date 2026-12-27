@@ -7,10 +7,38 @@ test("home keeps the resume and contact actions in the first mobile viewport", a
   for (const route of ["/", "/en/"]) {
     await page.goto(route);
     const hero = page.locator(".hero-copy");
+    const heading = hero.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveText(route === "/" ? "Développeur backend." : "Backend developer.");
+    // At 320px each word must fit on its own line next to the portrait.
+    const firstWord = await heading.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element.firstChild!);
+      return range.getClientRects().length;
+    });
+    expect(firstWord).toBe(1);
     await expect(hero.getByRole("link", { name: /PDF/ })).toBeInViewport({ ratio: 1 });
     await expect(
       hero.getByRole("link", { name: route === "/" ? "M’écrire" : "Get in touch" }),
     ).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test("clicking an application preview opens its case study", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [route, destination] of [
+    ["/", "/projets/palimia/"],
+    ["/en/projects/", "/en/projects/ludosaic/"],
+  ] as const) {
+    await page.goto(route);
+    const preview = page
+      .locator(".project-card")
+      .filter({ has: page.locator(`a[href="${destination}"]`) })
+      .locator(".project-preview");
+    await preview.evaluate((image) => image.scrollIntoView({ block: "center" }));
+    const box = await preview.boundingBox();
+    if (!box) throw new Error(`Missing preview for ${destination}`);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(destination);
   }
 });
 
@@ -212,7 +240,22 @@ test("page headings including both homepages share alignment and typography acro
   }
 });
 
-test("project cards align their visuals and actions while preserving mobile reading order", async ({
+test("home introduces Homelab in the first mobile viewport without repeating job criteria", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of ["/", "/en/"]) {
+    await page.goto(route);
+    await expect(page.locator(".hero-objective")).toHaveCount(1);
+    await expect(page.locator(".job-search")).toHaveCount(0);
+    const lead = page.locator(".project-card").first();
+    await expect(lead.getByRole("heading", { name: "Homelab" })).toBeVisible();
+    await expect(lead).toBeInViewport();
+  }
+});
+
+test("Homelab spans the project grid above the aligned Palimia and Ludosaic cards", async ({
   page,
 }, testInfo) => {
   const widths =
@@ -224,57 +267,54 @@ test("project cards align their visuals and actions while preserving mobile read
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/", "/en/", "/projets/", "/en/projects/"]) {
       await page.goto(route);
+      const label = `${route} at ${width}px`;
+      const base = route.startsWith("/en/") ? "/en/projects/" : "/projets/";
       const cards = await page.locator(".project-card").evaluateAll((elements) =>
         elements.map((element) => {
           const card = element.getBoundingClientRect();
           const visual = element.querySelector(".project-card-visual")!.getBoundingClientRect();
           const content = element.querySelector(".project-card-content")!.getBoundingClientRect();
-          const action = element
-            .querySelector(".project-card-content > .text-link")!
-            .getBoundingClientRect();
+          const action = element.querySelector(".project-card-content a.text-link")!;
           return {
-            x: card.x,
+            href: action.getAttribute("href"),
+            left: card.left,
+            right: card.right,
             top: card.top,
             bottom: card.bottom,
             visualBottom: visual.bottom,
-            visualRight: visual.right,
-            contentLeft: content.left,
-            followsVisual: Boolean(
-              element
-                .querySelector(".project-card-visual")!
-                .compareDocumentPosition(element.querySelector(".project-card-content")!) &
-              Node.DOCUMENT_POSITION_FOLLOWING,
-            ),
-            contentTop: content.top,
-            actionBottom: action.bottom,
+            actionBottom: action.getBoundingClientRect().bottom,
+            visualSize: Math.min(visual.width, visual.height),
+            separated:
+              visual.right <= content.left + 1 ||
+              content.right <= visual.left + 1 ||
+              visual.bottom <= content.top + 1 ||
+              content.bottom <= visual.top + 1,
           };
         }),
       );
-      expect(cards.length).toBeGreaterThan(0);
-      const [first, second] = cards;
+      expect(
+        cards.map((card) => card.href),
+        label,
+      ).toEqual([`${base}zaykohub/`, `${base}palimia/`, `${base}ludosaic/`]);
+      const [homelab, palimia, ludosaic] = cards;
+      if (!homelab || !palimia || !ludosaic) throw new Error(`${label}: missing project card`);
 
       for (const card of cards) {
-        expect(card.followsVisual, `${route}: visual precedes content in reading order`).toBe(true);
-        if (width > 768 && card.contentLeft >= card.visualRight - 1) {
-          expect(card.contentTop).toBeGreaterThanOrEqual(card.top);
-        } else {
-          expect(
-            card.contentTop,
-            `${route} at ${width}px: vertical card reading order`,
-          ).toBeGreaterThanOrEqual(card.visualBottom - 1);
-        }
-        expect(card.actionBottom).toBeLessThanOrEqual(card.bottom);
+        const project = `${label} — ${card.href}`;
+        expect(card.visualSize, project).toBeGreaterThan(0);
+        expect(card.separated, `${project}: visual and content must not overlap`).toBe(true);
+        expect(card.actionBottom, project).toBeLessThanOrEqual(card.bottom);
       }
-      if (first && second && width > 768) {
-        expect(second.x).toBeGreaterThan(first.x);
+      expect(palimia.top, label).toBeGreaterThan(homelab.bottom);
+      expect(Math.abs(homelab.left - palimia.left), label).toBeLessThanOrEqual(1);
+      expect(Math.abs(homelab.right - ludosaic.right), label).toBeLessThanOrEqual(1);
+      if (width > 768) {
+        expect(ludosaic.left, label).toBeGreaterThan(palimia.right);
         for (const key of ["top", "bottom", "visualBottom", "actionBottom"] as const) {
-          expect(
-            Math.abs(first[key] - second[key]),
-            `${route} at ${width}px: ${key}`,
-          ).toBeLessThanOrEqual(1);
+          expect(Math.abs(palimia[key] - ludosaic[key]), `${label}: ${key}`).toBeLessThanOrEqual(1);
         }
-      } else if (first && second) {
-        expect(second.top).toBeGreaterThan(first.bottom);
+      } else {
+        expect(ludosaic.top, label).toBeGreaterThan(palimia.bottom);
       }
     }
   }

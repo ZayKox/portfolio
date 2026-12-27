@@ -1,50 +1,21 @@
-import { createServer } from "node:http";
 import { readFile, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { printResume, withResumePreview } from "../scripts/print-resume.mjs";
+import { profile } from "../src/data/profile.ts";
+import routes from "../src/data/routes.json" with { type: "json" };
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(root, "package.json"));
-const { chromium } = require("playwright");
-const { getDocument } = await import(
-  pathToFileURL(require.resolve("pdfjs-dist/legacy/build/pdf.mjs")).href
-);
 const resume = JSON.parse(await readFile(path.join(root, "src/data/resume.json"), "utf8"));
 const variants = JSON.parse(await readFile(path.join(output, "variantes.json"), "utf8"));
-const dist = path.join(root, "dist");
-const server = createServer(async (request, response) => {
-  try {
-    const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const resolved = path.resolve(
-      dist,
-      "." + (pathname.endsWith("/") ? pathname + "index.html" : pathname),
-    );
-    if (!resolved.startsWith(dist + path.sep)) throw new Error("Invalid path");
-    const types = {
-      ".html": "text/html; charset=utf-8",
-      ".css": "text/css",
-      ".js": "text/javascript",
-    };
-    response.setHeader("content-type", types[path.extname(resolved)] ?? "application/octet-stream");
-    response.end(await readFile(resolved));
-  } catch {
-    response.writeHead(404).end();
-  }
-});
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch();
-const report = [];
-try {
+await withResumePreview(async (openResume) => {
+  const report = [];
   for (const variant of variants)
-    for (const locale of ["fr", "en"]) {
-      const page = await browser.newPage({ viewport: { width: 794, height: 1123 } });
-      await page.goto(origin + (locale === "fr" ? "/cv/" : "/en/resume/"), {
-        waitUntil: "networkidle",
-      });
+    for (const locale of profile.languages) {
+      const page = await openResume(routes[locale].resume);
       assert.equal(
         await page.locator(".resume-summary").innerText(),
         resume[locale].summary,
@@ -79,16 +50,8 @@ try {
         },
         { variant, locale, source: resume[locale] },
       );
-      await page.emulateMedia({ media: "print" });
       const stem = `ethan-brosselard-${variant.id}-${locale}`;
-      await page.pdf({
-        path: path.join(output, `${stem}.pdf`),
-        format: "A4",
-        printBackground: true,
-        preferCSSPageSize: true,
-        tagged: true,
-        outline: true,
-      });
+      await printResume(page, path.join(output, `${stem}.pdf`));
       const styles = await page.evaluate(() =>
         [...document.styleSheets]
           .map((sheet) => [...sheet.cssRules].map((rule) => rule.cssText).join("\n"))
@@ -115,7 +78,24 @@ try {
       const info = await pdf.getMetadata();
       assert.equal(info.info.Language, locale);
       assert.equal(info.hasStructTree, true);
-      const content = (await (await pdf.getPage(1)).getTextContent()).items
+      const pdfPage = await pdf.getPage(1);
+      const projectLinks = resume[locale].projectGroups.flatMap(({ items }) =>
+        items.filter(({ slug }) => slug).map(({ slug }) => `${routes[locale].projects}${slug}/`),
+      );
+      const expectedLinks = new Set([
+        `mailto:${profile.email}`,
+        ...Object.values(profile.socials),
+        ...[routes[locale].home, ...projectLinks].map(
+          (href) => new URL(href, profile.siteUrl).href,
+        ),
+      ]);
+      const htmlLinks = await page
+        .locator(".resume-document a[href]")
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+      const pdfLinks = (await pdfPage.getAnnotations()).map(({ url }) => url).filter(Boolean);
+      assert.deepEqual(new Set(htmlLinks), expectedLinks, `${stem}: invalid offline HTML links`);
+      assert.deepEqual(new Set(pdfLinks), expectedLinks, `${stem}: invalid PDF links`);
+      const content = (await pdfPage.getTextContent()).items
         .map((item) => item.str)
         .join(" ")
         .replace(/\s+/g, " ");
@@ -137,7 +117,4 @@ try {
     path.join(output, "validation.json"),
     JSON.stringify({ generatedAt: new Date().toISOString(), variants: report }, null, 2) + "\n",
   );
-} finally {
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-}
+});

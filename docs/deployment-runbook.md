@@ -207,7 +207,7 @@ Both CI deployment workflows supply these artifact options. The report records S
 Playwright's test server uses Astro's programmatic preview API to stay in the test process group even in agent environments. If the host is missing WebKit's system libraries, the matching browser image can run the suite without changing the host:
 
 ```sh
-docker run --rm --init --ipc=host --user 1000:1000 --volume "$PWD:/work" --workdir /work mcr.microsoft.com/playwright:v1.63.0-noble@sha256:bc6ab0d6d44ff4826e4cb8c1e6d801e185bfc42bb0753f8e2a30efc70db054c7 node node_modules/@playwright/test/cli.js test --project=webkit --project=mobile-webkit --workers=4
+docker run --rm --init --ipc=host --user 1000:1000 --volume "$PWD:/work" --workdir /work mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 node node_modules/@playwright/test/cli.js test --project=webkit --project=mobile-webkit --workers=4
 ```
 
 Use the image matching the pinned Playwright version and the local user's UID. This is a test environment, not a deployment container. Run after native browser tests, since both suites own the same preview port and reports.
@@ -216,4 +216,4 @@ Review every `inconclusive` entry in the CI external-link report in a normal bro
 
 The preview deploy job reads the requested revision's MDX, route JSON, CSS tokens and design documentation from a separate sparse checkout (`PORTFOLIO_CONTENT_ROOT`). Trusted validation scripts and schemas still execute from `main`. This lets a preview add a bilingual project without comparing its route catalog against an older `main`; no preview JavaScript is executed with deployment credentials.
 
-Dependency release checks include `npm run test:cache-security` and the unchanged `npm audit --audit-level=high`. The temporary local cache-policy fork and its replacement procedure are documented in [dependency security](dependency-security.md). Ethan confirmed the canonical LinkedIn profile on October 3, 2026; automated HTTP 999 responses still remain inconclusive.
+Dependency release checks include `npm run test:cache-security` and the unchanged `npm audit --audit-level=high`. The local cache policy adapter and its replacement procedure are documented in [dependency security](dependency-security.md). Ethan confirmed the canonical LinkedIn profile on October 3, 2026; automated HTTP 999 responses still remain inconclusive.

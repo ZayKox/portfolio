@@ -1,6 +1,5 @@
 ---
 import { profile } from "@/data/profile";
-import { getResume } from "@/data/resume";
 import PageHero from "@/components/layout/PageHero.astro";
 import { getCopy, routes, type Locale } from "@/i18n/copy";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -13,7 +12,6 @@ interface Props {
 
 const { locale, alternatePath } = Astro.props;
 const t = getCopy(locale);
-const resume = getResume(locale);
 const [emailLocalPart, emailDomain] = profile.email.split("@");
 ---
 
@@ -29,10 +27,6 @@ const [emailLocalPart, emailDomain] = profile.email.split("@");
   <PageHero class="contact-hero" eyebrow={t.contact.eyebrow} title={t.contact.title}>
     <div class="contact-hero-details">
       <p class="page-lead">{t.contact.intro}</p>
-      <ul class="contact-hero-meta">
-        <li>{resume.objective}</li>
-        <li>{profile.location}</li>
-      </ul>
       <div class="button-row contact-hero-actions">
         <a class="button button--primary" href={`mailto:${profile.email}`}>
           {t.home.contactCta}

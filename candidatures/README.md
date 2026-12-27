@@ -10,7 +10,7 @@ Trois bases existent en français et en anglais, au format PDF d’une page et H
 
 Ces fichiers sont versionnés dans le projet et ne sont pas servis par le portfolio : seul le CV général FR/EN reste proposé sur le site. Le dossier local d’origine est conservé.
 
-Avant chaque candidature, choisir la base la plus proche de l’offre et adapter ses mots-clés et son emphase sans ajouter de compétence ou de réalisation non validée. Les critères de télétravail, de français comme langue de travail et de contrat restent identiques dans les deux langues. Aucune candidature n’est envoyée par ces outils.
+Avant chaque candidature, choisir la base la plus proche de l’offre et adapter ses mots-clés et son emphase sans ajouter de compétence ou de réalisation non validée. Le contrat, les villes recherchées, les modalités de travail et la langue de travail restent identiques dans les deux versions linguistiques. Aucune candidature n’est envoyée par ces outils.
 
 ## Régénérer les variantes
 

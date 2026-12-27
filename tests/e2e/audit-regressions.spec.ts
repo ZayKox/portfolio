@@ -9,7 +9,7 @@ for (const route of ["/", "/en/", "/cv/", "/en/resume/", "/contact/", "/en/conta
       const count = await page.evaluate(() => {
         const controls = [
           ...document.querySelectorAll<HTMLElement>(
-            "a[href], button:not([disabled]), select:not([disabled]), details > summary:first-of-type",
+            "a[href], button:not([disabled]), input[type=radio]:checked, select:not([disabled]), details > summary:first-of-type",
           ),
         ].filter((element) => element.getClientRects().length);
         controls.forEach((element, index) => (element.dataset.auditOrder = String(index)));
@@ -124,7 +124,7 @@ for (const route of ["/", "/en/"]) {
     });
     await page.goto(route);
     await page
-      .locator(`.hero-quick-links a[href="${route === "/" ? "/projets/" : "/en/projects/"}"]`)
+      .locator(`.projects-section a[href="${route === "/" ? "/projets/" : "/en/projects/"}"]`)
       .click();
     await expect(page).toHaveURL(route === "/" ? /\/projets\/$/ : /\/en\/projects\/$/);
     await expect(page.locator("html")).toHaveAttribute("data-had-view-transition", "false");

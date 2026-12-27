@@ -1,10 +1,11 @@
+import resume from "../data/resume.json" with { type: "json" };
+
 export type Locale = "fr" | "en";
 
-export { default as routes } from "../data/routes.json";
+export { default as routes } from "../data/routes.json" with { type: "json" };
 
 export const copy = {
   fr: {
-    localeName: "Français",
     alternateLocale: "EN",
     skipLink: "Aller au contenu",
     themeLabel: "Thème",
@@ -23,76 +24,51 @@ export const copy = {
     meta: {
       title: "Ethan Brosselard — Développeur backend",
       description:
-        "Développeur backend Python, API, données et IA appliquée. Télétravail intégral en priorité, puis hybride à Lille, puis à Paris. CDI privilégié ou CDD de plus de 6 mois.",
-      socialImageAlt:
-        "Carte de partage Violet Field du portfolio d’Ethan Brosselard, avec sa signature ZayKo.",
+        "Mon travail sur les API Python et les données en santé et dans l’immobilier, mon homelab et mes applications Palimia et Ludosaic.",
     },
     home: {
-      eyebrow: "Ethan Brosselard · ZayKo",
-      title: "Développeur backend.",
-      titleEmphasis: "Développeur backend.",
+      eyebrow: "Python · API · Données",
+      title: ["Développeur", "backend"],
       intro:
-        "Depuis 2022, mes alternances m’ont mené du C++ au backend Python en santé et dans l’immobilier. Diplômé d’un master en ingénierie de l’IA, je crée mes applications et reste ouvert à d’autres langages backend.",
-      exploreLabel: "Pour aller plus loin",
-      exploreTitle: "Du parcours aux projets.",
-      allProjectsCta: "Découvrir tous les projets",
-      homelabCta: "Aperçu du homelab",
-      resumeOnlineCta: "Lire mon CV en ligne",
-      educationLabel: "Formation",
+        "Chez Studio Beyowi, j’ai développé la majeure partie du backend Python de Thésorimed, qui traite les notices de médicaments. Avec le CTO, j’ai travaillé sur l’estimation immobilière à partir de ventes comparables.",
+      allProjectsCta: "Tous les projets",
       experienceCta: "Voir mon expérience",
       resumePdfCta: "Télécharger mon CV (PDF)",
-      projectsCta: "Projets",
       quickLinksLabel: "Liens directs",
-      experienceEyebrow: "Parcours professionnel",
-      experienceTitle: "Une expérience concrète, en équipe.",
-      experienceIntro:
-        "Des API aux pipelines de données et à l’IA appliquée, avec une pratique des algorithmes et des tests en C++.",
+      experienceTitle: "Mon parcours",
       experienceMore: "Voir le CV complet",
-      signalLabel: "Compétences",
-      fieldsTitle: "Construire et fiabiliser le backend.",
-      fieldsIntro:
-        "Chaque domaine s’appuie sur une expérience professionnelle ou un projet détaillé.",
+      fieldsTitle: "Mes compétences en pratique",
       fields: [
         {
-          index: "01",
-          title: "Backend & API",
-          text: "Majeure partie du backend d’une plateforme interne de santé en Python ; backend immobilier développé avec le CTO chez Studio Beyowi.",
-          linkLabel: "Expérience backend",
-          href: "#experience-beyowi",
+          title: "Backend et API",
+          tools: "Python, FastAPI, PostgreSQL",
+          linkLabel: "Estimer un bien immobilier",
+          example: "property-valuation",
         },
         {
-          index: "02",
+          title: "Données",
+          tools: "Flask, Pandas, AWS S3",
+          linkLabel: "Traiter les notices de médicaments",
+          example: "medicine-data",
+        },
+        {
           title: "IA appliquée",
-          text: "RAG pour interroger des notices/RCP de médicaments et les biens ou documents immobiliers fournis par l’utilisateur, avec extraction OCR.",
-          linkLabel: "Intégration de l’IA",
-          href: "#experience-beyowi",
+          tools: "RAG, OCR, recherche vectorielle",
+          linkLabel: "Interroger des documents",
+          example: "retrieval-use-cases",
         },
         {
-          index: "03",
-          title: "Données & SQL",
-          text: "Transactions DVF nettoyées dans PostgreSQL pour l’estimation immobilière ; ETL de données médicament avec Pandas chez Thésorimed.",
-          linkLabel: "Traitements de données",
-          href: "#experience-beyowi",
-        },
-        {
-          index: "04",
-          title: "Cloud & automatisation",
-          text: "Workflows n8n chez Primotheus, stockage des documents sur AWS S3 chez Thésorimed, livraison avec Docker et CI/CD.",
-          linkLabel: "Compétences et expérience",
-          href: "/cv/",
+          title: "Automatisation",
+          tools: "n8n, API REST, Docker",
+          linkLabel: "Synchroniser des outils métier",
+          example: "workflow-integration",
         },
       ],
-      selectedProjects: "Le backend à travers mes projets.",
-      selectedProjectsIntro:
-        "Deux applications développées en autonomie, avec leurs choix de logique serveur, de modèles de données et de validation.",
-      aboutEyebrow: "À propos",
-      aboutTitle: "Un socle backend, plusieurs langages.",
-      aboutText:
-        "API, règles métier, données et tests structurent mon travail. Mon expérience en Python et C++ et mes projets TypeScript nourrissent une approche du backend ouverte à différents langages, complétée par un master en ingénierie de l’IA.",
-      aboutCta: "En savoir plus",
-      contactTitle: "Échangeons sur votre équipe ou votre projet.",
+      selectedProjects: "Projets personnels",
+      aboutCta: "À propos de moi",
+      contactTitle: "Sur quoi travaillez-vous ?",
       contactText:
-        "Je recherche un poste en développement backend, avec un intérêt pour l’IA appliquée, les données et le cloud, et une ouverture à différents langages. Vous pouvez m’écrire directement.",
+        "Je cherche un poste backend en équipe francophone, en Python ou dans un autre langage. Parlez-moi de votre projet et du rôle que vous imaginez pour moi.",
       contactCta: "M’écrire",
     },
     jobSearch: {
@@ -108,39 +84,39 @@ export const copy = {
     },
     projects: {
       eyebrow: "Projets",
-      title: "De l’idée aux choix techniques.",
+      title: "Ce que je construis.",
       intro:
-        "Deux applications développées en autonomie et un homelab en préparation : logique serveur, données, tests et automatisation, avec leurs limites actuelles.",
+        "Le Homelab est le projet personnel auquel je consacre le plus de temps. Je développe aussi Palimia pour suivre mes films, séries et jeux, et Ludosaic pour jouer sans installation.",
+      spotlight: "Mon projet principal",
       viewProject: "Lire l’étude de projet",
       teaser: "Aperçu technique",
     },
     about: {
       description:
-        "Parcours backend d’Ethan Brosselard : API Python, données et RAG chez Studio Beyowi, C++ chez Intento Design, projets TypeScript et master en IA.",
+        "Du C++ au backend Python, mon parcours en alternance, mon master en IA et les raisons qui me poussent à construire un homelab et mes propres applications.",
       eyebrow: "À propos",
-      title: "Mon parcours et ma façon de travailler.",
-      lead: "Je suis Ethan Brosselard, développeur backend basé à Paris.",
+      title: "Pourquoi je développe.",
+      lead: "Je suis Ethan Brosselard, développeur backend basé à Paris. Mes projets partent souvent d’un besoin que je rencontre moi-même.",
       paragraphs: [
-        "Mon parcours en alternance depuis 2022 associe le backend Python chez Studio Beyowi à une première expérience C++ chez Intento Design. J’ai réalisé la majeure partie du backend interne Thésorimed, notamment les traitements de notices/RCP et de données médicament. Avec le CTO, j’ai travaillé sur le backend Primotheus et l’estimation de biens à partir de transactions DVF nettoyées. Mes contributions RAG permettent d’interroger des documents médicament ou les informations immobilières fournies par l’utilisateur, avec extraction OCR. J’ai obtenu mon master en ingénierie de l’intelligence artificielle en 2026.",
-        "Je recherche un poste backend, avec Python comme expérience principale et une ouverture à d’autres langages et environnements. Je préfère comprendre le besoin avant de choisir une technologie, puis avancer par étapes vérifiables. En équipe comme en autonomie, j’accorde de l’importance à la communication, aux tests, à l’accessibilité, à la sécurité et à la performance.",
-        "Je développe mes projets par passion et pour répondre à des besoins concrets. Palimia rassemble mes suivis culturels dans un même outil ; Ludosaic propose des jeux rapides sans installation. Construire ces applications moi-même me permet d’en travailler toutes les couches. Mon homelab doit accueillir des services utiles à mes proches et héberger mes projets publics, avec une préférence pour des outils gratuits.",
+        "Je veux pouvoir partager des fichiers et des films avec mes proches tout en gardant la maîtrise des accès. C’est ce qui me motive à construire mon homelab. J’y consacre aujourd’hui le plus de temps, de la configuration des services aux essais de restauration.",
+        "Mes films, mes séries et mes jeux étaient éparpillés entre plusieurs outils. J’ai commencé Palimia pour tout retrouver au même endroit. Ludosaic est né de mon goût pour les parties rapides, sans installation. J’aime pouvoir construire moi-même ces applications, des règles métier à l’interface.",
+        "En alternance, j’ai commencé par les algorithmes en C++ chez Intento Design en 2022. Chez Studio Beyowi, je suis passé au backend Python, avec des projets en santé et dans l’immobilier. J’ai obtenu mon master en ingénierie de l’intelligence artificielle en 2026.",
       ],
-      nowLabel: "Maintenant",
+      nowLabel: "Ma façon de travailler",
       nowText:
-        "Je privilégie les postes backend Python et API, puis l’IA appliquée / RAG et les données / intégration. Je recherche une équipe travaillant en français, avec une préférence pour le CDI ou un CDD de plus de six mois. Je privilégie le télétravail intégral, puis les postes hybrides à Lille, puis à Paris.",
-      resumeCta: "Découvrir mon parcours et mon CV",
-      projectsCta: "Voir les projets et leurs choix techniques",
-      proofLabel: "Ce que montre ce portfolio",
+        "Je commence par comprendre le besoin avec l’équipe, puis j’avance par étapes que l’on peut tester.",
+      resumeCta: "Voir mon CV",
+      projectsCta: "Explorer mes projets",
+      proofLabel: "Mes projets personnels",
       proofText:
-        "Des projets, un parcours et des choix techniques expliqués avec leurs validations et leurs limites connues.",
+        "J’explique mes choix, les problèmes rencontrés et les tests que j’ai réalisés en local.",
     },
     resume: {
-      description:
-        "CV d’Ethan Brosselard, développeur backend Python, API et données. Télétravail intégral en priorité, puis hybride à Lille, puis à Paris. CDI privilégié ou CDD de plus de 6 mois.",
+      description: `CV d’Ethan Brosselard, développeur backend Python, API et données. ${resume.fr.objective}.`,
       eyebrow: "Parcours",
       title: "CV et expériences",
       intro:
-        "Un aperçu structuré de mon parcours, de mes compétences et des projets qui l’accompagnent.",
+        "Du C++ au backend Python, mes expériences en alternance, mes projets personnels et ma formation en IA.",
       download: "Télécharger le PDF",
       portfolio: "Portfolio",
       present: "Aujourd’hui",
@@ -154,13 +130,11 @@ export const copy = {
       details: "Exemples de réalisations",
     },
     contact: {
-      description:
-        "Contacter Ethan Brosselard pour un poste backend en équipe francophone. Télétravail intégral en priorité, puis hybride à Lille, puis à Paris. CDI privilégié ou CDD de plus de 6 mois.",
+      description: `Contacter Ethan Brosselard pour un poste backend en équipe francophone. ${resume.fr.objective}.`,
       eyebrow: "Contact",
       title: "Parlons de votre équipe.",
       intro:
         "Je recherche un poste backend dans une équipe francophone. Mon expérience principale est en Python et je reste ouvert à d’autres langages.",
-      searchLabel: "Recherche actuelle",
       emailLabel: "Email",
       copyEmail: "Copier l’adresse",
       copiedEmail: "Adresse copiée",
@@ -232,29 +206,33 @@ export const copy = {
     },
     visual: {
       infrastructure: {
-        heading: "ARCHITECTURE CIBLE",
+        heading: "Architecture cible",
         host: "Proxmox VE",
-        hostDetail: "Virtualisation · serveur unique",
+        hostDetail: "Serveur personnel",
+        instruction: "Choisir un rôle",
         nodes: [
-          { name: "Socle", detail: "DNS · identité · accès" },
-          { name: "Applications", detail: "Fichiers · médias · outils" },
-          { name: "Projets publics", detail: "Ludosaic · Palimia" },
-          { name: "Domotique", detail: "Home Assistant OS" },
-          { name: "Récupération", detail: "Proxmox Backup Server" },
+          {
+            name: "Accès",
+            detail: "Identités et droits",
+            description:
+              "Je limite les droits de chacun aux services dont il a besoin et je teste leur révocation.",
+          },
+          {
+            name: "Espace privé",
+            detail: "Fichiers et médias",
+            description:
+              "Mes proches doivent pouvoir regarder un film sans avoir accès à mes documents personnels.",
+          },
+          {
+            name: "Espace public",
+            detail: "Projets isolés",
+            description:
+              "Les applications accessibles depuis Internet doivent rester isolées de mes données privées.",
+          },
         ],
-        backup: "Restic · sauvegarde indépendante",
-        footer: "PRÉVU · AUCUN SERVICE DÉPLOYÉ",
-      },
-      library: {
-        profile: "UN SEUL PROFIL",
-        library: "BIBLIOTHÈQUE CULTURELLE",
-        worlds: "TOUS VOS UNIVERS",
-        media: ["FILM", "SÉRIES", "JEU"],
-        actions: ["SUIVRE", "NOTER", "ORGANISER"],
       },
     },
     project: {
-      authorship: "Projet personnel",
       next: "Poursuivre la découverte",
       contact: "Échanger sur ce projet",
       back: "Tous les projets",
@@ -268,8 +246,7 @@ export const copy = {
       },
       source: "Source",
       decision: "Choix technique",
-      flow: "Comment ça fonctionne",
-      contents: "Dans cette étude",
+      contents: "Sur cette page",
       enlargeCapture: "Agrandir la capture",
       captureDetail: "Voir un détail de l’interface",
     },
@@ -287,7 +264,6 @@ export const copy = {
     },
   },
   en: {
-    localeName: "English",
     alternateLocale: "FR",
     skipLink: "Skip to content",
     themeLabel: "Theme",
@@ -306,76 +282,51 @@ export const copy = {
     meta: {
       title: "Ethan Brosselard — Backend developer",
       description:
-        "Backend developer working with Python, APIs, data and applied AI. Fully remote first, then hybrid in Lille, then Paris. Permanent preferred or fixed-term over 6 months.",
-      socialImageAlt:
-        "Violet Field sharing card for Ethan Brosselard’s portfolio, featuring his ZayKo signature.",
+        "My work on Python APIs and data in healthcare and real estate, my homelab and my two apps, Palimia and Ludosaic.",
     },
     home: {
-      eyebrow: "Ethan Brosselard · ZayKo",
-      title: "Backend developer.",
-      titleEmphasis: "Backend developer.",
+      eyebrow: "Python · APIs · Data",
+      title: ["Backend", "developer"],
       intro:
-        "Since 2022, my apprenticeships have taken me from C++ to Python backends in healthcare and real estate. I have a master’s in AI engineering, build my own apps and am open to other backend languages.",
-      exploreLabel: "Explore my work",
-      exploreTitle: "From experience to projects.",
-      allProjectsCta: "Explore all projects",
-      homelabCta: "Homelab overview",
-      resumeOnlineCta: "Read my resume online",
-      educationLabel: "Education",
+        "At Studio Beyowi, I built most of the Python backend for Thésorimed, which processes medicine leaflets. I also worked with the CTO on estimating property values using comparable sales.",
+      allProjectsCta: "All projects",
       experienceCta: "View my experience",
-      resumePdfCta: "Download my resume (PDF)",
-      projectsCta: "Projects",
+      resumePdfCta: "Download resume (PDF)",
       quickLinksLabel: "Quick links",
-      experienceEyebrow: "Professional experience",
-      experienceTitle: "Hands-on experience with teams.",
-      experienceIntro:
-        "From APIs to data pipelines and applied AI, alongside experience with C++ algorithms and testing.",
+      experienceTitle: "My experience",
       experienceMore: "View full resume",
-      signalLabel: "Skills",
-      fieldsTitle: "Building reliable backend systems.",
-      fieldsIntro:
-        "Each area is backed by professional experience or a detailed project case study.",
+      fieldsTitle: "My skills in practice",
       fields: [
         {
-          index: "01",
-          title: "Backend & APIs",
-          text: "Most of an internal healthcare platform’s Python backend; a real-estate backend developed alongside the CTO at Studio Beyowi.",
-          linkLabel: "Backend experience",
-          href: "#experience-beyowi",
+          title: "Backend and APIs",
+          tools: "Python, FastAPI, PostgreSQL",
+          linkLabel: "Estimating property values",
+          example: "property-valuation",
         },
         {
-          index: "02",
+          title: "Data",
+          tools: "Flask, Pandas, AWS S3",
+          linkLabel: "Processing medicine leaflets",
+          example: "medicine-data",
+        },
+        {
           title: "Applied AI",
-          text: "RAG for questions over medicine leaflets and product information, and user-provided property data and documents, with OCR extraction.",
-          linkLabel: "AI integration",
-          href: "#experience-beyowi",
+          tools: "RAG, OCR, vector search",
+          linkLabel: "Asking questions about documents",
+          example: "retrieval-use-cases",
         },
         {
-          index: "03",
-          title: "Data & SQL",
-          text: "Cleaned DVF transactions in PostgreSQL for property valuation; medicine-data ETL with Pandas at Thésorimed.",
-          linkLabel: "Data workflows",
-          href: "#experience-beyowi",
-        },
-        {
-          index: "04",
-          title: "Cloud & automation",
-          text: "n8n workflows at Primotheus, document storage in AWS S3 at Thésorimed, and delivery with Docker and CI/CD.",
-          linkLabel: "Skills and experience",
-          href: "/en/resume/",
+          title: "Automation",
+          tools: "n8n, REST APIs, Docker",
+          linkLabel: "Syncing business tools",
+          example: "workflow-integration",
         },
       ],
-      selectedProjects: "Backend development in my projects.",
-      selectedProjectsIntro:
-        "Two applications I develop independently, with decisions around server-side logic, data models and validation.",
-      aboutEyebrow: "About",
-      aboutTitle: "Backend foundations, several languages.",
-      aboutText:
-        "APIs, business rules, data and testing shape my work. My Python and C++ experience and TypeScript projects support an approach to backend development that is open to different languages, complemented by a master’s in AI engineering.",
-      aboutCta: "Learn more",
-      contactTitle: "Let’s talk about your team or project.",
+      selectedProjects: "Personal projects",
+      aboutCta: "About me",
+      contactTitle: "What are you building?",
       contactText:
-        "I’m looking for a backend development role, with an interest in applied AI, data and cloud, and openness to different languages. You can email me directly.",
+        "I’m looking for a backend role on a French-speaking team, in Python or another language. Tell me about your project and where you see me fitting in.",
       contactCta: "Get in touch",
     },
     jobSearch: {
@@ -390,38 +341,39 @@ export const copy = {
     },
     projects: {
       eyebrow: "Projects",
-      title: "From ideas to technical decisions.",
+      title: "What I’m building.",
       intro:
-        "Two applications I develop independently and a homelab in preparation: server-side logic, data, testing and automation, with their current limitations.",
+        "My homelab is the personal project I spend the most time on. I’m also building Palimia to track movies, shows and games, and Ludosaic for quick games without installation.",
+      spotlight: "My main project",
       viewProject: "Read the case study",
       teaser: "Technical overview",
     },
     about: {
       description:
-        "Ethan Brosselard’s backend experience: Python APIs, data and RAG at Studio Beyowi, C++ at Intento Design, TypeScript projects and a master’s in AI.",
+        "My path from C++ to Python backends, my apprenticeships and AI degree, and why I’m building a homelab and my own applications.",
       eyebrow: "About",
-      title: "My background and how I work.",
-      lead: "I’m Ethan Brosselard, a backend developer based in Paris.",
+      title: "Why I build things.",
+      lead: "I’m Ethan Brosselard, a backend developer based in Paris. My projects often start with a problem I’ve run into myself.",
       paragraphs: [
-        "My apprenticeships since 2022 combine Python backend development at Studio Beyowi with earlier C++ experience at Intento Design. I developed most of the internal Thésorimed backend, including medicine documents and data processing. Alongside the CTO, I worked on the Primotheus backend and property valuation using cleaned DVF transactions. My RAG contributions support questions over medicine documents or user-provided real-estate information, with OCR extraction. I completed my master’s in AI engineering in 2026.",
-        "I’m looking for a backend role, with experience primarily in Python and openness to other languages and environments. I prefer understanding the need before choosing a technology, then progressing through steps I can verify. Whether I work with a team or independently, I care about communication, testing, accessibility, security and performance.",
-        "I build personal projects out of enthusiasm for technology and practical needs. Palimia brings cultural tracking into one tool; Ludosaic offers quick games without installation. Building these applications myself lets me work across their layers. My homelab is intended to provide useful services for people close to me and host my public projects, with a preference for free tools.",
+        "I want to share files and movies with family and friends while keeping control over who can access what. That’s why I’m building my homelab. It takes up most of my personal project time, from configuring services to testing recovery.",
+        "I used to track movies, TV shows and games across several tools. I started Palimia to bring them together. Ludosaic grew out of my love of quick games that don’t require an installation. I enjoy building these apps myself, from the business logic to the interface.",
+        "My first apprenticeship was at Intento Design in 2022, where I worked on algorithms in C++. At Studio Beyowi, I moved into Python backend development for healthcare and real estate. I completed my master’s in AI engineering in 2026.",
       ],
-      nowLabel: "Now",
+      nowLabel: "How I work",
       nowText:
-        "I prioritize Python backend and API roles, then applied AI / RAG and data / integration. I’m looking to join a French-speaking team, ideally in a permanent role or on a fixed-term contract of more than six months. I prefer fully remote roles, followed by hybrid roles in Lille, then Paris.",
-      resumeCta: "Explore my experience and resume",
-      projectsCta: "Explore the projects and their technical choices",
-      proofLabel: "What this portfolio shows",
+        "I start by understanding the problem with the team, then work in small steps we can test.",
+      resumeCta: "View my resume",
+      projectsCta: "Explore my projects",
+      proofLabel: "Personal projects",
       proofText:
-        "Projects, a professional path, and technical choices explained with their validation and known limitations.",
+        "I explain the decisions I made, the problems I ran into and the tests I ran locally.",
     },
     resume: {
-      description:
-        "Ethan Brosselard’s backend resume: Python, APIs and data. Fully remote first, then hybrid in Lille, then Paris. Permanent preferred or fixed-term over 6 months.",
+      description: `Ethan Brosselard’s resume for Python backend, API and data roles. ${resume.en.objective}.`,
       eyebrow: "Background",
       title: "Resume and experience",
-      intro: "A structured overview of my background, skills, and the projects that support them.",
+      intro:
+        "My path from C++ to Python backends, including my apprenticeships, personal projects and AI degree.",
       download: "Download PDF",
       portfolio: "Portfolio",
       present: "Present",
@@ -435,13 +387,11 @@ export const copy = {
       details: "Examples of contributions",
     },
     contact: {
-      description:
-        "Contact Ethan Brosselard for a backend role with a French-speaking team. Fully remote first, then hybrid in Lille, then Paris. Permanent preferred or fixed-term over 6 months.",
+      description: `Contact Ethan Brosselard for a backend role with a French-speaking team. ${resume.en.objective}.`,
       eyebrow: "Contact",
       title: "Let’s talk about your team.",
       intro:
         "I’m looking for a backend role with a French-speaking team. My experience is primarily in Python, and I’m open to other languages.",
-      searchLabel: "Current job search",
       emailLabel: "Email",
       copyEmail: "Copy address",
       copiedEmail: "Address copied",
@@ -511,29 +461,32 @@ export const copy = {
     },
     visual: {
       infrastructure: {
-        heading: "TARGET ARCHITECTURE",
+        heading: "Target architecture",
         host: "Proxmox VE",
-        hostDetail: "Virtualisation · single server",
+        hostDetail: "Home server",
+        instruction: "Select a role",
         nodes: [
-          { name: "Foundation", detail: "DNS · identity · access" },
-          { name: "Applications", detail: "Files · media · tools" },
-          { name: "Public projects", detail: "Ludosaic · Palimia" },
-          { name: "Home automation", detail: "Home Assistant OS" },
-          { name: "Recovery", detail: "Proxmox Backup Server" },
+          {
+            name: "Access",
+            detail: "Identity and roles",
+            description:
+              "I grant access only to the services each person needs and test that I can revoke it.",
+          },
+          {
+            name: "Private space",
+            detail: "Files and media",
+            description:
+              "Family and friends should be able to watch a movie without access to my personal files.",
+          },
+          {
+            name: "Public space",
+            detail: "Isolated projects",
+            description: "Internet-facing applications must stay separate from my private data.",
+          },
         ],
-        backup: "Restic · independent backup",
-        footer: "PLANNED · NO SERVICES DEPLOYED",
-      },
-      library: {
-        profile: "ONE PROFILE",
-        library: "CULTURAL LIBRARY",
-        worlds: "ALL YOUR WORLDS",
-        media: ["FILM", "SERIES", "GAME"],
-        actions: ["TRACK", "RATE", "ORGANIZE"],
       },
     },
     project: {
-      authorship: "Personal project",
       next: "Continue exploring",
       contact: "Discuss this project",
       back: "All projects",
@@ -547,8 +500,7 @@ export const copy = {
       },
       source: "Source",
       decision: "Technical decision",
-      flow: "How it works",
-      contents: "In this case study",
+      contents: "On this page",
       enlargeCapture: "Enlarge screenshot",
       captureDetail: "View an interface detail",
     },

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { profile, projectSocialCard } from "../src/data/profile.ts";
 import { loadProjects } from "./project-content.mjs";
 
 const contentRoot = process.env.PORTFOLIO_CONTENT_ROOT || process.cwd();
@@ -16,6 +17,7 @@ export function createRouteCatalog(projects) {
       path,
       locale,
       schemaType: types[key] ?? "WebPage",
+      socialImage: profile.socialCards[locale],
     })),
   );
   const languagePairs = Object.keys(routes.fr).map((key) => ({
@@ -27,7 +29,7 @@ export function createRouteCatalog(projects) {
       path: `${routes[data.locale].projects}${data.slug}/`,
       locale: data.locale,
       schemaType: "WebPage",
-      socialImage: data.socialImage,
+      socialImage: projectSocialCard(data.locale, data.socialImage),
     });
     if (data.locale === "fr")
       languagePairs.push({
@@ -38,9 +40,9 @@ export function createRouteCatalog(projects) {
   return {
     publicRoutes,
     languagePairs,
+    routeSocialImages: new Map(publicRoutes.map(({ path, socialImage }) => [path, socialImage])),
     expectedSchemaTypes: new Map(publicRoutes.map((entry) => [entry.path, entry.schemaType])),
   };
 }
-export const { publicRoutes, languagePairs, expectedSchemaTypes } = createRouteCatalog(
-  loadProjects(contentRoot),
-);
+export const { publicRoutes, languagePairs, expectedSchemaTypes, routeSocialImages } =
+  createRouteCatalog(loadProjects(contentRoot));

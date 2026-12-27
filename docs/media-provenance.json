@@ -10,51 +10,101 @@
       "path": "public/favicon.png",
       "kind": "generated-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and a letter-free geometric mark, without third-party media input.",
+      "provenance": "White and violet double slash on a rounded tile, generated locally from CSS without third-party media.",
       "width": 64,
       "height": 64,
       "maxBytes": 8192,
-      "sha256": "7a332ccea6a6759158627c50bdaf519dd3303457e7e3c7fbb1ca74ef884b41a0"
+      "sha256": "19aa072049045e99d72ed37b7f7426980897c569158d1e105da67be4451a8faa"
     },
     {
       "path": "public/apple-touch-icon.png",
       "kind": "generated-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and a letter-free geometric mark, without third-party media input.",
+      "provenance": "White and violet double slash on an opaque tile, generated locally from CSS without third-party media.",
       "width": 180,
       "height": 180,
       "maxBytes": 32768,
-      "sha256": "666927652d63f6aba6081dcce9fa7444292fd8376929a3dce26d92c74dcf09a4"
+      "sha256": "252418cc8afd10cd5654818a5abab47f88c679cd2541fba03d38910e4c318c04"
     },
     {
       "path": "public/social-card.png",
       "kind": "generated-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and the public ZayKo signature, without third-party media input.",
+      "provenance": "Generated locally from the Violet Field double slash, public name and French homepage heading and specialties.",
       "width": 1200,
       "height": 630,
       "maxBytes": 204800,
-      "sha256": "33b986a55db556975aa487b09e1c3642ec5070e7e9df1af32bcda80c1ad0de02"
+      "sha256": "b46eae8d5f924aacbeffeb18cb0fb9319aa0e362e90945b1be95b1619d55d9a4"
+    },
+    {
+      "path": "public/en-social-card.png",
+      "kind": "generated-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "Generated locally from the Violet Field double slash, public name and English homepage heading and specialties.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "2b4065675e2d66f5e78e380ab7186322bf2c0349cca156de11cdcb73a1d32fb2"
+    },
+    {
+      "path": "public/zaykohub-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "French Violet Field project card with the double slash, project metadata and a CSS server stack.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "5a3cb430338787166962fc4ebe782f9adcd0d0badebe5dcfe9353e5caded90d9"
+    },
+    {
+      "path": "public/en-zaykohub-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "English Violet Field project card with the double slash, project metadata and a CSS server stack.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "1fef1fb99201934213723bba036425ef2104fa069ce7d1f6c2c0a7634a028a52"
     },
     {
       "path": "public/palimia-social-card.png",
       "kind": "generated-project-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and the existing code-native Palimia project composition, without third-party media input.",
+      "provenance": "French Violet Field project card with the double slash, project metadata and CSS film cards and a rating star without third-party artwork.",
       "width": 1200,
       "height": 630,
-      "maxBytes": 307200,
-      "sha256": "d7dab7dcb6c85719325da60d1cd5db767e207c1c1a3e4f62be06ce3c47a9097e"
+      "maxBytes": 204800,
+      "sha256": "6a7039f04cec8f9b8ab99010ba68b32afaa9ff3eca2ec6300b6200b86938b02b"
+    },
+    {
+      "path": "public/en-palimia-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "English Violet Field project card with the double slash, project metadata and CSS film cards and a rating star without third-party artwork.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "af3d6f45ccd69c0630416256d5afe650a11f548d3dd47fbe721532dae964b0ae"
     },
     {
       "path": "public/ludosaic-social-card.png",
       "kind": "generated-project-brand",
       "generator": "scripts/generate-brand-assets.mjs",
-      "provenance": "Generated in this repository from Violet Field tokens and the existing code-native Ludosaic project composition, without third-party media input.",
+      "provenance": "French Violet Field project card with the double slash, project metadata and a crop of the Grid Duel board from the approved local demo capture.",
       "width": 1200,
       "height": 630,
-      "maxBytes": 307200,
-      "sha256": "2ad83b40cb8e508fe0c4e1743dd78225924b0f26af4b05a38b879271762e84b8"
+      "maxBytes": 204800,
+      "sha256": "7e9204161636308ded3ab5f6b6dd2b2bf9cc32cd6429c4eb98d1670d346ba650"
+    },
+    {
+      "path": "public/en-ludosaic-social-card.png",
+      "kind": "generated-project-brand",
+      "generator": "scripts/generate-brand-assets.mjs",
+      "provenance": "English Violet Field project card with the double slash, project metadata and a crop of the Grid Duel board from the approved local demo capture.",
+      "width": 1200,
+      "height": 630,
+      "maxBytes": 204800,
+      "sha256": "89c70f5664499f30c85db1cdd5e14f95b371b8961644de3f430bdc62b9874d7e"
     },
     {
       "path": "src/assets/projects/palimia/library.webp",

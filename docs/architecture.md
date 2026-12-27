@@ -8,7 +8,7 @@
 4. Hide incomplete fields and never invent personal information.
 5. Add client-side JavaScript only for useful progressive enhancement.
 
-The implemented visual system is documented in [`docs/design-system.md`](design-system.md). `src/styles/global.css` remains the executable source for its tokens.
+The implemented visual system is documented in [`docs/design-system.md`](design-system.md). `src/styles/global.css` defines the theme tokens and imports the shared foundation, navigation, page, project and print stylesheets in cascade order.
 
 ## Content flow
 
@@ -38,7 +38,11 @@ Supported publication states:
 - `teaser`: a short technical overview based only on validated facts;
 - `published`: a reviewed complete case study.
 
-Solo contribution is validated for the Palimia and Ludosaic case studies. Homelab (with the retained `zaykohub` route slug) is a personal infrastructure overview published as a `teaser`, with local preparation and tests and no deployed services. On October 14, Ethan approved a late-2026 target for hardware purchase and assembly and future hosting of his applications; this is a plan, not a deployment date. Other project dates and product metrics remain absent until explicitly validated. A `teaser` does not imply production readiness.
+The homepage and project index use `ProjectList.astro`. The homepage selects featured entries, and both views exclude drafts and sort by `order`. The first project spans the grid. The current order is Homelab, Palimia, Ludosaic. Each card uses its localized `shortSummary` as a question. The project page pairs that question with the answer in `cardDecision` and an expandable sequence of steps.
+
+Homelab retains the `zaykohub` slug and the `teaser` publication state. Its hardware is installed and private services are being configured. The diagram describes a target design, and the recovery tests are local. Palimia and Ludosaic are independently developed projects with reviewed case studies. Their deployment status is separate from editorial publication.
+
+`ProjectPreview.astro` renders the same media on cards and project pages. For infrastructure entries, `Infrastructure.astro` groups native radio controls by project slug and associates each control with a localized explanation from `copy.ts`. CSS reflects the selection locally. The diagram makes no network requests and reads no infrastructure state. Application previews use the local image registry with priority loading on detail pages and lazy loading on cards.
 
 `scripts/validate-content-parity.mjs` requires one French and one English entry for every slug. It checks publication state, order, featured state, stack, visual, metric values, and equivalent narrative depth. Titles, labels, summaries, and narratives remain naturally localizable.
 
@@ -53,7 +57,9 @@ The build never invents a domain.
 
 The `noindex` mode reduces accidental indexing risk but does not replace Cloudflare Access or another network restriction for previews.
 
-`scripts/generate-brand-assets.mjs` generates the 64 × 64 favicon, 180 × 180 Apple touch icon, general 1200 × 630 social card, and dedicated Palimia and Ludosaic social cards from deterministic HTML and CSS based on Violet Field tokens. Homelab uses the general portfolio social card. Generated PNG files are versioned under `public/`; production builds do not run Chromium.
+`scripts/generate-brand-assets.mjs` renders the 64 × 64 favicon, 180 × 180 Apple touch icon and 1200 × 630 sharing cards from HTML and CSS. The two portfolio cards use the name from `profile.ts` and the homepage title and specialties from `copy.ts`. Their versioned URLs live in `profile.socialCards`. When the design changes, update the version to distinguish the new images while retaining the original file paths. PNGs are checked into `public/`. Production builds do not run Chromium.
+
+Pages default to the portfolio card in their language. Homelab, Palimia and Ludosaic each have a dedicated pair of cards. Both MDX entries declare the same base filename in `socialImage` and their own `socialImageAlt`. The generator, site and validators share `projectSocialCard()` to resolve the English `en-` prefix and the image version. Only the approved local Grid Duel board is cropped into the Ludosaic card. The other project illustrations use CSS.
 
 `docs/media-provenance.json` records every publishable media file, its source, SHA-256 hash, dimensions when applicable, and byte budget. Validation rejects missing or unlisted media, modified hashes or dimensions, budget overruns, and bundled fonts. Approved application captures live under `src/assets/projects/<slug>/` and are imported by the paired MDX entries. `ProjectCapture.astro` uses Astro's image pipeline for responsive WebP sizes, explicit dimensions and lazy loading, and links to the full-size capture. Capturing applications is a separate local editorial operation; the portfolio build never reads or starts their repositories. The interface distributes no video, standalone third-party artwork or font files. Since Ethan’s October 3 request, reviewed Palimia captures may include real movie posters supplied by TMDB. Their source and credits are recorded in the media manifest and the paired case studies; this exception does not permit unrelated standalone artwork or external embeds.
 
@@ -104,7 +110,7 @@ Workers uses revalidation for HTML and long-lived immutable browser caching only
 
 The coverage gate targets deterministic library code for deployment artifacts, external links, media provenance, project parsing, resume fingerprints, and route generation. Build-time Astro components and browser scripts use behavior-level coverage instead: every public route is built and inspected, then exercised through the browser matrix. This avoids presenting a source-instrumentation percentage as proof that generated HTML, CSS, accessibility, or browser behavior is correct.
 
-`scripts/validate-build.mjs` checks routes, internal reachability, French/English pairs, titles, descriptions, Open Graph locales, sitemap, robots directives, CSP hashes, JSON-LD, document languages, heading hierarchy, main landmarks, current-page state, control names, external-resource restrictions, tracking restrictions, required Violet Field tokens, theme parity, primary contrast ratios, HTML/CSS/JavaScript budgets, placeholders, and common secret patterns.
+`scripts/validate-build.mjs` reads each output document once and coordinates the checks in `scripts/build-checks/`. These cover routes, internal reachability, French/English pairs, titles, descriptions, Open Graph locales, sitemap, robots directives, CSP hashes, JSON-LD, document languages, heading hierarchy, main landmarks, current-page state, control names, external-resource restrictions, tracking restrictions, required Violet Field tokens, theme parity, primary contrast ratios, HTML/CSS/JavaScript budgets, placeholders, and common secret patterns.
 
 ## Browser validation
 
@@ -124,15 +130,17 @@ Production mode checks canonical URLs, alternates, JSON-LD, social cards, and th
 
 ## Resume artifacts
 
-The HTML and PDF resumes share `src/data/resume.json`. Bilingual experience details also live in that source, with matching identifiers enforced by the schema. The homepage and HTML resume show them in native disclosure controls; print styles omit those longer descriptions to preserve the concise one-page PDF. The portfolio never reads employer repositories during its build. PDF generation uses Playwright's `tagged` and `outline` options to preserve language and navigation structure.
+The HTML and PDF resumes share `src/data/resume.json`. Each job has a short bilingual homepage overview. The detailed examples use matching identifiers in both languages so skill links can point to individual examples inside the disclosure. The homepage and HTML resume show them in native disclosure controls; print styles omit those longer descriptions to preserve the concise one-page PDF. The portfolio never reads employer repositories during its build. PDF generation uses Playwright's `tagged` and `outline` options to preserve language and navigation structure.
 
-`check:resume`, included in `verify`, compares each PDF with a conservative manifest covering relevant sources, Astro and TypeScript configuration, npm manifests, the lockfile, vendored dependency sources, and the generator. A source change may therefore require `npm run generate:resume-pdfs` even when the visible resume does not change. Freshness validation detects stale artifacts; it does not certify visual quality or PDF/UA compliance.
+`check:resume`, included in `verify`, compares each PDF with a conservative manifest covering relevant sources, Astro and TypeScript configuration, npm manifests, the lockfile, vendored dependency sources, and the generator. Known project views, case-study MDX and their WebP screenshots are excluded because resume project summaries come from `src/data/resume.json`. Shared styles, print code and unknown sources still trigger regeneration. Freshness validation detects stale artifacts; it does not certify visual quality or PDF/UA compliance.
 
 PDF semantic tests independently extract both documents, require one readable page, verify the declared language and title, check the role and employment objective, require intact section headings in reading order without removing spaces, check localized links, reject forms and placeholders, and require a structure tree. Print styles use normal letter spacing and a 10pt body with 9.5pt supporting text. These checks do not certify compatibility with every applicant tracking system, formal PDF/UA compliance, or a manual assistive-technology review.
 
 ## Application resume variants
 
 `candidatures/` contains the three approved application bases in FR/EN, their PDF/HTML outputs and a portable generator. `npm run generate:resume-variants` builds the current site, then derives all six variants from `src/data/resume.json`, applying only the titles, summaries and order declared in `candidatures/variantes.json`. The generator validates one page, document language, tagging and key resume content for every PDF. Generated HTML carries its own styles for offline use and is excluded from formatting; the source JSON and generator remain formatted. The local validation report is ignored.
+
+Both generators use `scripts/print-resume.mjs` to open the built pages on a local Astro preview and print tagged A4 PDFs. The web resumes link to pages on the current origin. Only the exported PDFs and standalone HTML resolve those links against `profile.siteUrl`.
 
 This folder is outside Astro's public artifact and adds no route or public download. The general resume remains the only website CV. The generator resolves all paths from its own location and uses the project's installed dependencies, without a dependency on the original Documents folder.
 
@@ -143,7 +151,7 @@ The content model can add future AI work, tools, articles, and projects from oth
 ## Audit remediation contracts — September 2026
 
 - `src/data/routes.json` holds the static FR/EN routes used by interface copy. `scripts/route-catalog.mjs` derives project routes, language pairs and metadata types from schema-validated paired content. Build, deployment and browser checks share that catalogue, while retaining independent assertions for public identity, privacy, reciprocal alternates and document metadata.
-- `visual` selects a presentation (`cultural-library`, `game-tiles`, `infrastructure`, or neutral `typographic`), not a project identity. Titles, short summaries and game labels come from each project. A third project requires paired content and any approved media; it does not require another manual route list.
+- `visual` selects the interactive `infrastructure` diagram or a `typographic` fallback for projects without a registered capture. Approved captures in `src/data/project-previews.ts` take priority over the text fallback. The two dynamic project routes use `src/lib/project-paths.ts` for publication filtering and equivalent URLs.
 - A `published` project requires a dated `review` with factual and translation approval by Ethan and an explicit media/evidence disposition (`included`, `not-applicable`, or `withheld`, each explained). This records a real review; it is never a replacement for obtaining that review. Metrics require unique IDs, their nature, measurement date, context, source and explicit approval; these facts must match across languages and are displayed with the value.
 - `src/data/resume.json` separates shared timeline facts from localized descriptions. `resume-schema.mjs` validates IDs, paired entries, dates, organizations and project links. `resume.ts` formats periods for each language; a null end means an explicitly confirmed ongoing position. Contact values and the canonical portfolio URL come from `profile.ts` and are shared by HTML and PDF.
 - Media provenance accepts generated brand assets, explicitly approved captures and portraits, and reviewed official attribution marks. Reviewed media requires dated publication approval, source version, rights and FR/EN alternatives, without claiming a generator. Capture safety is `demo-data-only`, portraits use `approved-public-identity` and attribution marks use `third-party-attribution`; all reject embedded metadata. PNG, JPEG and WebP dimensions and byte hashes are verified; other formats are rejected until a suitable validation path exists. Ethan explicitly authorized application captures with demonstration data on October 2, 2026.
@@ -153,12 +161,8 @@ The content model can add future AI work, tools, articles, and projects from oth
 
 ### Dependency baseline
 
-The September 2026 toolchain baseline uses Node.js 24 LTS, npm 11, Astro 7.3.3, TypeScript 6, Playwright 1.63 and Wrangler 4.135. TypeScript 6 is the latest major accepted by `@astrojs/check` 0.9.10; TypeScript 7 remains deferred until that peer range supports it. The dependency graph resolves patched devalue, smol-toml, Sharp and SVGO releases without npm overrides. `npm ci`, `npm audit --audit-level=high`, builds, PDF generation, browser tests, media tests and Wrangler's local dry run validate this baseline.
-
-Primary references: [Astro AVIF advisory](https://github.com/withastro/astro/security/advisories/GHSA-26w7-cxv4-gfx2), [Sharp advisory](https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c), [devalue advisory](https://github.com/advisories/GHSA-9rgm-9g3h-6x36), and [smol-toml advisory](https://github.com/advisories/GHSA-7w5x-hrqm-74c2). The direct `js-yaml` and Sharp development dependencies expose libraries already used by the build, so repository validators do not rely on undeclared transitive imports.
+Use Node.js 24 LTS and npm 11. The dependency versions are pinned in `package.json` and `package-lock.json`. TypeScript 6 remains the supported major until the Astro checker accepts TypeScript 7.
 
 The portrait URLs, dimensions and localized alternatives are shared in `profile.ts`. Two metadata-free WebP files are served locally; `Portrait.astro` selects the suitable resolution. `project-previews.ts` maps the two reviewed applications to their existing capture assets; no sibling repository or runtime service is needed. Build/deployment Person checks and PDF social links now read approved facts from `profile.ts`, while independently enforcing schema shape, privacy and PDF/document behavior. Node 24 runs this data-only TypeScript module with native type stripping.
 
-The October 2026 patch updates use Astro 7.3.5 and MDX 8.0.2. Merge validation on October 13 updates Wrangler to 4.150.0, Sharp to 0.35.5 and the resolved source-map-js dependency to 1.2.2. The historical baseline above is not a current audit clearance: see [the dependency security gate](dependency-security.md) for the applied fixes, remaining upstream advisory and release requirements.
-
-The temporary local `http-cache-semantics` security fork is installed through a root dependency and npm override. Its security regressions run before the unchanged CI audit and within `verify`; provenance and replacement instructions are in [dependency security](dependency-security.md).
+The [dependency security gate](dependency-security.md) covers the scoped SVGO dependency overrides and local cache policy adapter. CI runs its cache regression tests before the npm audit. The same tests are part of `verify`.

@@ -1,9 +1,12 @@
 {
   "name": "@portfolio/http-cache-semantics",
-  "version": "4.2.0-portfolio.1",
+  "version": "4.3.0-portfolio.1",
   "private": true,
-  "description": "Local security-patched fork of http-cache-semantics 4.2.0",
+  "description": "Portfolio cache reuse policy for Astro builds",
   "main": "index.js",
   "type": "commonjs",
-  "license": "BSD-2-Clause"
+  "license": "BSD-2-Clause",
+  "dependencies": {
+    "upstream-cache-policy": "npm:http-cache-semantics@4.3.0"
+  }
 }

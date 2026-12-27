@@ -1,4 +1,6 @@
 import { languagePairs, publicRoutes as routeCatalog } from "../../scripts/route-catalog.mjs";
+import resume from "../../src/data/resume.json" with { type: "json" };
+import routes from "../../src/data/routes.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -131,15 +133,47 @@ test("every language switch opens the exact equivalent route", async ({ page }, 
   }
 });
 
+test("the homepage, resume and contact page share the same employment objective", async ({
+  page,
+}) => {
+  for (const locale of ["fr", "en"] as const) {
+    const { home, resume: cv, contact } = routes[locale];
+    const { objective } = resume[locale];
+    await page.goto(home);
+    await expect(page.locator(".hero-objective")).toHaveText(objective);
+    for (const [route, selector] of [
+      [cv, ".resume-objective"],
+      [contact, ".job-search dd"],
+    ] as const) {
+      await page.goto(route);
+      await expect(page.locator(selector).filter({ hasText: objective })).toHaveText(objective);
+      expect(await page.locator('meta[name="description"]').getAttribute("content")).toContain(
+        objective,
+      );
+    }
+  }
+});
+
+test("resume links stay on the current site and in the selected language", async ({ page }) => {
+  for (const locale of ["fr", "en"] as const) {
+    const { home, resume: cv, projects } = routes[locale];
+    await page.goto(cv);
+    await expect(page.locator(`.resume-contact-list a[href="${home}"]`)).toHaveCount(1);
+    const links = await page
+      .locator(".resume-project-list a")
+      .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
+    expect(links).toEqual(
+      resume[locale].projectGroups.flatMap(({ items }) =>
+        items.filter(({ slug }) => slug).map(({ slug }) => `${projects}${slug}/`),
+      ),
+    );
+  }
+});
+
 test("primary links expose the expected destinations", async ({ page }) => {
   for (const route of ["/", "/en/"]) {
     await page.goto(route);
     const hero = page.locator(".hero-copy");
-    await expect(hero.locator(".hero-objective")).toContainText(
-      route === "/"
-        ? "Télétravail intégral, puis hybride à Lille, puis à Paris · CDI privilégié ou CDD > 6 mois"
-        : "Fully remote, then hybrid in Lille, then Paris · Permanent preferred or fixed-term > 6 months",
-    );
     await expect(hero.getByRole("link", { name: /PDF/ })).toHaveAttribute(
       "href",
       route === "/" ? "/cv/ethan-brosselard-cv-fr.pdf" : "/cv/ethan-brosselard-resume-en.pdf",
@@ -249,7 +283,8 @@ test("keyboard focus follows DOM order and stays visible in both themes", async 
   const focusableSelector = [
     "a[href]",
     "button:not([disabled])",
-    "input:not([disabled]):not([type='hidden'])",
+    // A native radio group has one Tab stop. Arrow keys move between its options.
+    "input:not([disabled], [type=hidden], [type=radio]:not(:checked))",
     "select:not([disabled])",
     "textarea:not([disabled])",
     "details > summary:first-of-type",
@@ -377,10 +412,7 @@ test("navigation and contact remain useful without JavaScript", async ({ browser
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  await page
-    .getByRole("navigation", { name: "Liens directs" })
-    .getByRole("link", { name: "Projets" })
-    .click();
+  await page.getByRole("link", { name: "Tous les projets" }).click();
   await expect(page).toHaveURL(/\/projets\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
@@ -409,7 +441,13 @@ test("representative pages stay within CLS and transfer budgets", async ({ page 
     }).observe({ type: "layout-shift", buffered: true });
   });
 
-  for (const route of ["/", "/projets/", "/projets/palimia/", "/projets/ludosaic/"] as const) {
+  for (const route of [
+    "/",
+    "/projets/",
+    "/projets/zaykohub/",
+    "/projets/palimia/",
+    "/projets/ludosaic/",
+  ] as const) {
     await page.goto(route);
     await page.waitForTimeout(250);
     const metrics = await page.evaluate(() => {

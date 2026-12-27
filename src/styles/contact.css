@@ -1,0 +1,312 @@
+.contact-band {
+  --contact-band-accent: var(--accent-on-primary);
+  --contact-band-bg: var(--primary);
+  --contact-band-text: var(--primary-contrast);
+
+  color: var(--contact-band-text);
+  background:
+    radial-gradient(
+      ellipse at right bottom,
+      color-mix(in srgb, var(--contact-band-accent) 15%, transparent),
+      transparent 60%
+    ),
+    var(--contact-band-bg);
+  padding-block: 0;
+}
+
+.contact-band-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--section-space);
+  border-block: 1px solid color-mix(in srgb, var(--contact-band-text) 16%, transparent);
+}
+
+.contact-band-inner::before {
+  position: absolute;
+  top: var(--space-5);
+  bottom: var(--space-5);
+  left: 0;
+  width: 0.22rem;
+  background: var(--contact-band-accent);
+  content: "";
+}
+
+.contact-band-copy {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.28fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: var(--space-4);
+  padding-left: var(--space-4);
+}
+
+.contact-band-copy .eyebrow {
+  grid-row: 1 / span 2;
+  align-self: start;
+  margin-bottom: 0;
+}
+
+.contact-band h2 {
+  margin-bottom: var(--space-3);
+  font-size: clamp(2.4rem, 4vw, 3.85rem);
+  line-height: 1.06;
+}
+
+.contact-band p:not(.eyebrow) {
+  max-width: 42rem;
+  margin-bottom: 0;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--contact-band-text) 72%, transparent);
+}
+
+.contact-band .eyebrow {
+  color: var(--contact-band-accent);
+}
+
+.contact-band .button--primary {
+  min-width: 9rem;
+  border-color: color-mix(in srgb, var(--contact-band-text) 24%, transparent);
+  color: var(--contact-band-bg);
+  background: var(--contact-band-text);
+}
+
+.contact-band .button--primary:hover {
+  color: var(--accent-contrast);
+  background: var(--accent);
+}
+
+:root[data-theme="dark"] .contact-band {
+  --contact-band-accent: var(--accent);
+  --contact-band-bg: var(--surface-subtle);
+  --contact-band-text: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .contact-band {
+    --contact-band-accent: var(--accent);
+    --contact-band-bg: var(--surface-subtle);
+    --contact-band-text: var(--text);
+  }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.contact-methods {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.contact-page {
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr);
+}
+
+.contact-panel {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+.contact-card {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.contact-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.contact-card strong {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.45rem);
+}
+
+.contact-card--email {
+  color: var(--primary-contrast);
+  background: var(--primary);
+}
+
+.contact-card--email .contact-label {
+  color: var(--primary-contrast);
+}
+
+.contact-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.contact-email-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: var(--space-1);
+  color: inherit;
+  font-weight: 700;
+}
+
+.contact-email-actions button[hidden] {
+  display: none;
+}
+
+.contact-email-actions button {
+  padding-inline: var(--space-2);
+  border: 1px solid color-mix(in srgb, currentcolor 32%, transparent);
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.contact-email-actions button:hover {
+  border-color: var(--accent-on-primary);
+  color: var(--accent-on-primary);
+}
+
+.contact-email-actions a {
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+}
+
+.contact-email-actions a:hover {
+  color: var(--accent-on-primary);
+}
+
+.contact-card--email [role="status"] {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.contact-card--email [role="status"]:empty {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.contact-email-note {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, currentcolor 24%, transparent);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.contact-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.contact-socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-socials a:hover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.job-search dl {
+  display: grid;
+  gap: var(--space-3);
+}
+.job-search dt {
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+.job-search dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-card--search .job-search h2 {
+  margin-bottom: var(--space-4);
+}
+
+.contact-card--search .job-search dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.contact-card--search .job-search dl > div {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.contact-card--search .job-search dl > div:first-child,
+.contact-card--search .job-search dl > div:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.contact-card--search .job-search dt {
+  margin-bottom: var(--space-1);
+}
+
+@media (max-width: 48rem) {
+  .contact-hero {
+    padding-bottom: var(--space-5);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-band-inner {
+    align-items: flex-start;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding-inline-start: var(--space-4);
+  }
+
+  .contact-band-copy {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding-left: 0;
+  }
+
+  .contact-band-copy .eyebrow {
+    grid-row: auto;
+    margin-bottom: var(--space-1);
+  }
+}
+
+@media (max-width: 30rem) {
+  .contact-card {
+    padding: var(--space-4);
+  }
+
+  .contact-card--search .job-search dl,
+  .contact-socials {
+    grid-template-columns: 1fr;
+  }
+}

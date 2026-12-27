@@ -1,6 +1,5 @@
 ---
-import { getCollection } from "astro:content";
-import ProjectCard from "@/components/projects/ProjectCard.astro";
+import ProjectList from "@/components/projects/ProjectList.astro";
 import ContactBand from "@/components/layout/ContactBand.astro";
 import PageHero from "@/components/layout/PageHero.astro";
 import { getCopy, routes, type Locale } from "@/i18n/copy";
@@ -13,12 +12,6 @@ interface Props {
 
 const { locale, alternatePath } = Astro.props;
 const t = getCopy(locale);
-const projects = (
-  await getCollection(
-    "projects",
-    ({ data }) => data.locale === locale && data.publication !== "draft",
-  )
-).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
@@ -33,11 +26,7 @@ const projects = (
     <p class="page-lead">{t.projects.intro}</p>
   </PageHero>
   <section class="section page-projects">
-    <div class="container project-list">
-      {projects.map((entry) => (
-        <ProjectCard {entry} {locale} headingLevel={2} />
-      ))}
-    </div>
+    <ProjectList {locale} />
   </section>
   <ContactBand {locale} />
 </BaseLayout>

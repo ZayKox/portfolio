@@ -2,7 +2,7 @@
 title: Ludosaic
 slug: ludosaic
 locale: en
-order: 2
+order: 3
 featured: true
 publication: published
 review:
@@ -18,28 +18,24 @@ review:
     note: Technical case study reviewed and approved by Ethan, without a public demo, public repository or published metrics.
 eyebrow: Backend & real time
 kind: Modular web application
-summary: A mini-game platform under development with replayable rules, server-verified results and recovery after interruption.
-shortSummary: Mini-games with replayable rules, server-verified results and recovery after interruption.
-cardDecision: Rules are separate from rendering; the server replays runs to verify connected results.
-currentStatus: MVP under development, with no external deployment.
+summary: Three browser games you can play without installing anything or creating an account.
+shortSummary: How can I resend a score after a connection drops without counting it twice?
+cardDecision: When the connection returns, the browser resends pending results. The server replays the games and filters out duplicates.
+currentStatus: In development, no external deployment yet.
 flow:
-  - Player actions
-  - Replayable game rules
-  - Server-side reconstruction
-  - Verified connected result
+  - Pending result saved on the device
+  - Retry after reconnection
+  - Server replays the game
+  - Result counted once
 stack:
   - Next.js
   - TypeScript
   - React
   - PostgreSQL
   - Colyseus
-visual: game-tiles
-visualItems:
-  - Reflex Rush
-  - Merge Forge
-  - Grid Duel
+visual: typographic
 socialImage: /ludosaic-social-card.png
-socialImageAlt: Violet Field sharing card for Ludosaic, with three tiles representing Reflex Rush, Merge Forge, and Grid Duel.
+socialImageAlt: Ludosaic, browser games by Ethan Brosselard, with a preview of the Grid Duel board.
 ---
 
 import ProjectCapture from "../../../components/projects/ProjectCapture.astro";
@@ -48,18 +44,13 @@ import gridDuelCapture from "../../../assets/projects/ludosaic/grid-duel.webp";
 
 ## My contribution
 
-I develop Ludosaic independently, from the web application to the mini-game rules. My work includes:
+I like quick games that don’t require an installation. With Ludosaic, I wanted to pick a game on my phone, choose a mode, and start playing without creating an account.
 
-- separating games, their interfaces, and the server within a monorepo;
-- rules that can be replayed from a seed and action sequence to verify results on the server;
-- storing pending results locally and resending them after reconnection, with duplicate prevention;
-- a foundation for private rooms with Colyseus, tested locally with two browsers for Grid Duel.
-
-The technical choices and limitations below describe the work in progress.
+I’m building all three games, their interfaces, and the server on my own. One challenge comes at the end of a game. If the connection drops while I’m submitting a score, how do I know whether the server has already saved it?
 
 ## Inside the application
 
-These screenshots show the catalog and a demonstration game running locally, with the French interface. The illustrated game uses the two-player mode on one device.
+These screenshots show the French interface running locally, with the game catalog and a demo of two people playing Grid Duel on the same device.
 
 <ProjectCapture
   src={catalogCapture}
@@ -79,40 +70,30 @@ These screenshots show the catalog and a demonstration game running locally, wit
   locale="en"
 />
 
-## Start playing without creating an account
+## Three games, three challenges
 
-I started Ludosaic because I enjoy quick games that can be played without installation. Building the platform and its games myself lets me work on rules, interfaces, and the server.
+- **Reflex Rush** tests reaction times in solo games and daily challenges. I load the Phaser engine when the game opens so the catalog can load without it.
+- **Merge Forge** is a merge puzzle that players can save and resume. In the daily challenge, the date sets the same starting conditions for everyone.
+- **Grid Duel** lets two people play on one device or a single player take on a bot. I’m also working on private online rooms where the server controls whose turn it is.
 
-Ludosaic brings several mini-games into one web experience designed to be accessible, installable, and mobile-first. Its intended journey stays direct: choose a game, select a mode, and start playing without requiring account creation.
+The device stores a guest profile with the player’s display name, preferences, progress, and achievements. When online services are available, an anonymous session can sync selected settings and verified results.
 
-A guest profile is generated locally to preserve the display name, preferences, progression, and achievements. When connected services are available, an anonymous session can also synchronize selected settings and verified results while compatible modes remain usable offline.
+## Verifying a score by replaying the game
 
-## Three games for building the platform
+I separated each game’s rules from its visuals. That lets the browser and the server start from the same conditions, determined by a value called a seed. With that seed and the sequence of player actions, the server can reconstruct the game and calculate the score itself.
 
-**Reflex Rush** offers solo reaction runs and deterministic daily challenges. **Merge Forge** is a merging puzzle that can be saved and resumed, with a shared date-based challenge. **Grid Duel** explores strategy play for two people on one device, bots, and private online rooms.
+I keep the games, the Next.js app, and the server separate within one repository. The interfaces use React and Phaser. The server stores results in PostgreSQL through Drizzle. For Grid Duel’s private rooms, I use Colyseus and Redis to coordinate play.
 
-These three games do more than fill a catalog. Each tests a different constraint: the lifecycle of a Phaser engine, replayable puzzle logic, and then a multiplayer authority able to control turns and persist results.
+## When the connection drops
 
-## Choices that shape the platform
+Imagine I finish a Merge Forge challenge. The server saves my result, but I lose my connection before the browser gets confirmation. Sending the result again could count the same game twice.
 
-### Separate games from their interfaces
+I built a queue on the device where the browser keeps pending results until it can retry the upload. The server recognizes duplicates, so the browser can safely resend a result after reconnecting.
 
-The monorepo separates the Next.js application, game server, each game, and their shared contracts. React and Phaser power the interfaces, PostgreSQL and Drizzle store durable data, Redis handles temporary coordination, and Colyseus provides authority for private rooms.
-
-### Verify results against the rules
-
-Rules remain independent from rendering and can be replayed from a seed and action sequence. For a connected result, the server reconstructs the run instead of directly trusting a score reported by the browser. Games load only when opened, and the service worker can reopen selected previously loaded modes without a connection.
-
-### Resume after an interruption
-
-For example, a connection lost after a game should neither discard its result nor count it twice when sending is retried. The local queue and duplicate prevention address this requirement.
-
-Pending results are stored locally and resent after reconnection. Server-side verification and duplicate prevention allow submission retries without counting the same run more than once.
-
-Grid Duel private rooms also include a recovery mechanism. These features support continuity of play, with validation in the target environment still to be completed.
+A service worker also lets players reopen certain modes offline if they’ve loaded them before. Grid Duel’s private rooms have a separate mechanism for resuming interrupted games.
 
 ## Validation and current limitations
 
-Ludosaic is still under active development. The repository contains a locally validated foundation and playable local or connected beta journeys, but the complete MVP has not been delivered. Grid Duel private rooms, for example, have a foundation tested with two browsers without yet representing a production-ready multiplayer experience.
+I test the rules, how the server saves results in PostgreSQL, and how the games work in a browser. For Grid Duel’s private rooms, I’ve tested a game locally using two browsers.
 
-No external deployment has been performed. I plan to host it on my future homelab once the hardware and target environment are ready. Before a public release, the project still needs to complete its MVP criteria, harden multiplayer operations, obtain a legal review of its notices, and validate backups, restoration, TLS/WSS, monitoring, and critical journeys in the target environment. Its rule, PostgreSQL, and browser tests therefore describe engineering progress, not results from a production service.
+Several modes are playable in local or connected betas. I’m still working on the first release, and I haven’t deployed Ludosaic externally. Before a public launch, I need to improve multiplayer reliability, get the legal notices reviewed, and verify secure connections, monitoring, backups, and restoration in the target environment.

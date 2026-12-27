@@ -11,6 +11,15 @@ import { createRouteCatalog } from "./route-catalog.mjs";
 
 const projects = loadProjects();
 const seed = projects.find(({ data }) => data.locale === "fr").data;
+test("custom sharing cards require both the asset and its localized alternative", () => {
+  const project = { ...seed, socialImage: undefined, socialImageAlt: undefined };
+  const image = { socialImage: "/project.png" };
+  const alt = { socialImageAlt: "Aperçu du projet" };
+  assert(projectSchema.safeParse(project).success);
+  assert(!projectSchema.safeParse({ ...project, ...image }).success);
+  assert(!projectSchema.safeParse({ ...project, ...alt }).success);
+  assert(projectSchema.safeParse({ ...project, ...image, ...alt }).success);
+});
 const review = {
   reviewedOn: "2026-09-09",
   approvedBy: "Ethan Brosselard",
