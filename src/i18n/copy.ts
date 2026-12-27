@@ -1,3 +1,5 @@
+import resume from "../data/resume.json";
+
 export type Locale = "fr" | "en";
 
 export { default as routes } from "../data/routes.json";
@@ -113,8 +115,7 @@ export const copy = {
         "J’explique mes choix, les problèmes rencontrés et les tests que j’ai réalisés en local.",
     },
     resume: {
-      description:
-        "CV d’Ethan Brosselard, développeur backend Python, API et données. Télétravail intégral en priorité, puis hybride à Lille, puis à Paris. CDI privilégié ou CDD de plus de 6 mois.",
+      description: `CV d’Ethan Brosselard, développeur backend Python, API et données. ${resume.fr.objective}.`,
       eyebrow: "Parcours",
       title: "CV et expériences",
       intro:
@@ -132,8 +133,7 @@ export const copy = {
       details: "Exemples de réalisations",
     },
     contact: {
-      description:
-        "Contacter Ethan Brosselard pour un poste backend en équipe francophone. Télétravail intégral en priorité, puis hybride à Lille, puis à Paris. CDI privilégié ou CDD de plus de 6 mois.",
+      description: `Contacter Ethan Brosselard pour un poste backend en équipe francophone. ${resume.fr.objective}.`,
       eyebrow: "Contact",
       title: "Parlons de votre équipe.",
       intro:
@@ -368,8 +368,7 @@ export const copy = {
         "I explain the decisions I made, the problems I ran into and the tests I ran locally.",
     },
     resume: {
-      description:
-        "Ethan Brosselard’s backend resume: Python, APIs and data. Fully remote first, then hybrid in Lille, then Paris. Permanent preferred or fixed-term over 6 months.",
+      description: `Ethan Brosselard’s resume for Python backend, API and data roles. ${resume.en.objective}.`,
       eyebrow: "Background",
       title: "Resume and experience",
       intro:
@@ -387,8 +386,7 @@ export const copy = {
       details: "Examples of contributions",
     },
     contact: {
-      description:
-        "Contact Ethan Brosselard for a backend role with a French-speaking team. Fully remote first, then hybrid in Lille, then Paris. Permanent preferred or fixed-term over 6 months.",
+      description: `Contact Ethan Brosselard for a backend role with a French-speaking team. ${resume.en.objective}.`,
       eyebrow: "Contact",
       title: "Let’s talk about your team.",
       intro:

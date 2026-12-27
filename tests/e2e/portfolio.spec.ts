@@ -1,4 +1,6 @@
 import { languagePairs, publicRoutes as routeCatalog } from "../../scripts/route-catalog.mjs";
+import resume from "../../src/data/resume.json" with { type: "json" };
+import routes from "../../src/data/routes.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -131,15 +133,31 @@ test("every language switch opens the exact equivalent route", async ({ page }, 
   }
 });
 
+test("the homepage, resume and contact page share the same employment objective", async ({
+  page,
+}) => {
+  for (const locale of ["fr", "en"] as const) {
+    const { home, resume: cv, contact } = routes[locale];
+    const { objective } = resume[locale];
+    await page.goto(home);
+    await expect(page.locator(".hero-objective")).toHaveText(objective);
+    for (const [route, selector] of [
+      [cv, ".resume-objective"],
+      [contact, ".job-search dd"],
+    ] as const) {
+      await page.goto(route);
+      await expect(page.locator(selector).filter({ hasText: objective })).toHaveText(objective);
+      expect(await page.locator('meta[name="description"]').getAttribute("content")).toContain(
+        objective,
+      );
+    }
+  }
+});
+
 test("primary links expose the expected destinations", async ({ page }) => {
   for (const route of ["/", "/en/"]) {
     await page.goto(route);
     const hero = page.locator(".hero-copy");
-    await expect(hero.locator(".hero-objective")).toContainText(
-      route === "/"
-        ? "Télétravail intégral, puis hybride à Lille, puis à Paris · CDI privilégié ou CDD > 6 mois"
-        : "Fully remote, then hybrid in Lille, then Paris · Permanent preferred or fixed-term > 6 months",
-    );
     await expect(hero.getByRole("link", { name: /PDF/ })).toHaveAttribute(
       "href",
       route === "/" ? "/cv/ethan-brosselard-cv-fr.pdf" : "/cv/ethan-brosselard-resume-en.pdf",

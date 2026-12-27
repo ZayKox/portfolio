@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "sourceSha256": "88369f10d5fa0ae3f91cb1bed54a32e1726c2104e3cb0d7e0c2d2a6ed2bbb391",
+  "sourceSha256": "dc14d822aa76075fcf1018b69bc01de3ad7d46a42a5e112cf29d9f72dda7a09d",
   "outputs": {
-    "ethan-brosselard-cv-fr.pdf": "a2c53ab6cc114334fc2ea236415b64f8f3c826fba77985fe47aca886ea083964",
-    "ethan-brosselard-resume-en.pdf": "961c633b57efd61a4768c18db67eb91d4ac3a628ab91675446b05cba5278b5c4"
+    "ethan-brosselard-cv-fr.pdf": "bf0873459d9b4afd12a3629ea9b5de4a3ff1ed52252f500a6dcfeee72f71271c",
+    "ethan-brosselard-resume-en.pdf": "fe1afb7ea61afbb2e38458f8085bfd8967ce08e588a7b04537e55f5f4cc9a00f"
   }
 }
