@@ -8,10 +8,13 @@ interface Props {
   alt: string;
   caption: string;
   locale: Locale;
-  detail?: { view: "library-entry" | "game-board"; alt: string };
+  detail?: { alt: string } & (
+    { view: "library-entry"; src: ImageMetadata } | { view: "game-board"; src?: never }
+  );
 }
 
 const { src, alt, caption, locale, detail } = Astro.props;
+const detailImage = detail?.src ?? src;
 const t = getCopy(locale);
 ---
 
@@ -31,9 +34,9 @@ const t = getCopy(locale);
       <summary>{t.project.captureDetail}</summary>
       <div class:list={["capture-detail-frame", `capture-detail-frame--${detail.view}`]}>
         <img
-          src={src.src}
-          width={src.width}
-          height={src.height}
+          src={detailImage.src}
+          width={detailImage.width}
+          height={detailImage.height}
           alt={detail.alt}
           loading="lazy"
           decoding="async"

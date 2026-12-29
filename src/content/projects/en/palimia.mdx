@@ -12,21 +12,21 @@ review:
   translationApproved: true
   media:
     status: included
-    note: Dark-mode screenshots of the local application with real movies and their TMDB posters, requested by Ethan on October 3, 2026.
+    note: Local screenshots of the redesigned interface in dark and light modes, with previously approved TMDB posters and fictional tracking data.
   evidence:
     status: included
     note: Technical case study reviewed and approved by Ethan, without a public demo, public repository or published metrics.
 eyebrow: Backend & data
 kind: Full-stack web application
 summary: A private library for tracking movies, TV shows, and video games, with an explanation for every recommendation.
-shortSummary: How can I import a movie again without overwriting my rating?
-cardDecision: I store ratings and progress separately so catalog updates leave them intact.
+shortSummary: How can I update a movie’s details without overwriting my rating?
+cardDecision: I keep the shared movie entry separate from each person’s rating and progress.
 currentStatus: In development, not yet publicly available.
 flow:
-  - Provider data
-  - Server-side validation
-  - Shared catalog entry updated
-  - Ratings and progress preserved
+  - Receive data from the provider
+  - Check and convert the data
+  - Update the entry for Interstellar
+  - Keep the 9/10 rating in my library
 stack:
   - Next.js
   - TypeScript
@@ -41,53 +41,55 @@ socialImageAlt: Palimia, Ethan Brosselard’s private library, illustrated by th
 import TmdbCredit from "../../../components/projects/TmdbCredit.astro";
 import ProjectCapture from "../../../components/projects/ProjectCapture.astro";
 import libraryCapture from "../../../assets/projects/palimia/library.webp";
+import entryCapture from "../../../assets/projects/palimia/library-entry.webp";
 import recommendationsCapture from "../../../assets/projects/palimia/recommendations.webp";
 
-## My contribution
+## My movies, shows and games in one place
 
-I used to track movies, TV shows, and video games across several apps. I started Palimia because I wanted one place to see what I’d finished, where I’d left off, and what I thought of each title.
+I used to track movies, TV shows, and video games across several apps. I started Palimia because I wanted one place to see what I’d finished, where I’d left off, and what I thought of each title. I’m building the app on my own, from importing titles to displaying recommendations.
 
-I’m building the app on my own, from importing titles to displaying recommendations. Designing the library meant working out which details belong to a movie and which belong to the person who watched it.
-
-## Inside the application
-
-These screenshots show the French interface running locally in dark mode. The demo library contains 12 movies, and Palimia generated 9 recommendations. The titles and posters come from TMDB. The ratings, favorites, and progress are fictional.
+In my demo library, I’ve finished _Interstellar_, stopped 45 minutes into _Dune_, and added the sequel to my watchlist. The screenshots show the French interface running locally. The titles and posters come from TMDB. Ratings, favorites, and progress are fictional.
 
 <ProjectCapture
   src={libraryCapture}
   detail={{
     view: "library-entry",
-    alt: "Interstellar detail: completed status, a demonstration rating of 9/10, and favorite status in the Palimia library.",
+    src: entryCapture,
+    alt: "The mobile view shows Interstellar marked as watched, rated 9/10, and saved as a favorite.",
   }}
-  alt="Palimia library in dark mode: 12 tracked movies and six visible entries with their posters, statuses, ratings, and progress."
-  caption="Interstellar, Inception, Dune, and other tracked movies with their posters, ratings, favorites, and progress."
+  alt="Palimia’s dark theme showing library filters and six of the twelve movies being tracked, including Interstellar and Dune."
+  caption="Interstellar is one of my favorites. For Dune, I can see exactly where I stopped watching."
   locale="en"
 />
 
+## One movie, two libraries
+
+The 9/10 rating for _Interstellar_ belongs to the demo account. Someone else might have added the same movie to their library without having seen it yet. Both libraries share the title, release year, and poster. Each keeps its own rating and progress.
+
+I modeled that distinction in PostgreSQL using Prisma. The catalog stores information about each title and where it came from. People can also write personal notes, view their statistics, export their data, or delete their account.
+
+## Updating a title without losing progress
+
+When I import _Interstellar_ again, the server needs to find the shared entry and leave the 9/10 rating intact. Even if two imports start at the same time, there should still be just one entry.
+
+Providers describe titles in different formats. The server checks the data and converts it to a common format that preserves details specific to each type of media. I keep imports, the library, and recommendations in separate modules within one Next.js application written in strict TypeScript. Better Auth handles authentication.
+
+## Why suggest Back to the Future?
+
+Palimia excludes titles already in the person’s library. For each suggestion, it explains how the title fits their tastes.
+
+In the demo, Palimia suggests _Back to the Future_ because adventure and science fiction are common among the favorites. For _Blade Runner 2049_, the matching genres are science fiction and drama. Both suggestions also mention that movies are one of the person’s preferred formats.
+
 <ProjectCapture
   src={recommendationsCapture}
-  alt="Six Palimia movie recommendations in dark mode, with their posters and selection reasons."
-  caption="A selection of the nine recommendations: each suggestion displays the reasons why it was selected."
+  alt="Six movie recommendations in light mode, each with a poster and the genres that led to the suggestion."
+  caption="The “Pour vous” (For You) section explains why each movie was chosen alongside its poster."
   locale="en"
 />
 
 <TmdbCredit locale="en" />
 
-## One movie, two libraries
-
-In the first screenshot, _Interstellar_ is marked as watched, rated 9/10, and saved as a favorite. Someone else might have the same movie in their library without having seen it yet. Both libraries point to the same catalog entry, but each tracks progress separately.
-
-I modeled that distinction in PostgreSQL using Prisma. The catalog stores information about each title and where that information came from. In their private library, people can track progress, rate titles out of ten, write personal notes, and view their statistics. They can also export their data or delete their account.
-
-## Updating the catalog
-
-When I import _Interstellar_ again, the server needs to find the existing entry and preserve the demo account’s 9/10 rating. I designed the import process to prevent duplicates even when two imports of the same title overlap.
-
-Providers describe titles in different formats. The server checks the data and converts it to a common format that preserves details specific to each type of media. I keep imports, the library, and recommendations in separate modules within one Next.js application written in strict TypeScript. Better Auth handles authentication.
-
-## What I plan to include in the first beta
-
-I want people to understand why Palimia suggests a particular title. The second screenshot shows the reasons that already accompany each recommendation.
+## Scope of the first beta
 
 I’m focusing the first beta on movies, TV shows, and video games. The data model leaves room for anime, manga, and books later. The social features I’ve built, including public profiles, reviews, lists, and connections, remain disabled.
 

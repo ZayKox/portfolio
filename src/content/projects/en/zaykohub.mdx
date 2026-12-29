@@ -7,15 +7,15 @@ featured: true
 publication: teaser
 eyebrow: Personal infrastructure
 kind: Infrastructure and automation
-summary: I’m setting up a home server to share files and media with family and friends. I automate service configuration and test data recovery.
-shortSummary: How can I share services with family and friends while keeping my data private?
-cardDecision: I separate private applications from public projects and give people access only to the services they need.
+summary: I automate service configuration on my home server and run local tests to check access permissions and data recovery.
+shortSummary: How can I share movies with family and friends while keeping my personal files private?
+cardDecision: I deny access by default and grant each person only the permissions they need.
 currentStatus: Hardware installed · Private service setup in progress
 flow:
-  - Define who needs access
-  - Isolate services
-  - Automate configuration
-  - Test access and recovery
+  - Check that anonymous access is denied
+  - Allow movie playback
+  - Check that documents stay private
+  - Revoke access and try again
 stack:
   - Proxmox VE
   - Docker Compose
@@ -27,11 +27,11 @@ socialImage: /zaykohub-social-card.png
 socialImageAlt: Homelab, Ethan Brosselard’s home server, illustrated by a stack of three server units.
 ---
 
-## A home server for family and friends
+## Sharing a movie library
 
-This is the personal project I spend the most time on. The hardware is installed and I’m setting up the private services. I want family and friends to be able to exchange files or watch a movie without having to manage a server.
+My homelab is the personal project I spend the most time on. The hardware is installed and I’m setting up the private services. I want family and friends to be able to exchange files or watch a movie without having to manage a server.
 
-For example, if I give a friend access to a movie library, they should be able to pick a title and watch it. My personal documents and administration tools should stay out of reach. And if I revoke that access, I want to be able to verify that the change took effect.
+I’m planning a private home page where family and friends can find their apps in one place. A shortcut helps someone find a service without granting any extra permissions. Once I revoke access, even a direct link should stop working for that person.
 
 ## Keeping services separate on one server
 
@@ -41,21 +41,21 @@ I designed the architecture around Proxmox VE. My plan separates three roles acr
 - **Private applications** — group file sharing and media playback tools together.
 - **Public projects** — isolate internet-facing applications so they have no access to private files or credentials for other services.
 
-The default is to deny access. I then grant the permissions needed for each use. This separation limits the impact of an incident, but all three environments still depend on the same physical server.
+This separation limits the impact of an incident in one application. All three environments still depend on the same physical server. If it fails, I need to be able to restore them.
 
 ## Automating configuration and testing access
 
 I keep configurations and architecture decisions under version control. I describe services and their dependencies in Docker Compose and use Ansible roles to reproduce their configuration.
 
-My Python tools check settings and startup requirements. I also run isolated local tests to see how each service behaves once it starts. I test that it rejects anonymous access, handles authentication and enforces permission changes when access is revoked.
+Before a service starts, my Python tools check its settings and prerequisites. Once it’s running, I test what a person can actually do in a local environment. I compare three attempts to access the service, first anonymously, then with the right permissions, and finally after I’ve revoked them.
 
-## Recovering data after a failure
+## Recovering a deleted file
 
 A ZFS mirror stores the same data on two drives. If I accidentally delete a file, the deletion affects both drives. To recover the file, I need an earlier copy.
 
 My backup plan calls for Proxmox Backup Server to restore virtual machines locally and Restic to keep independent, encrypted copies of important data. If the entire server fails, I also need to be able to retrieve the recovery keys and instructions elsewhere.
 
-For an application that links files to database records, my recovery procedure has three steps.
+An application might store a file on disk and a reference to it in a database. Restoring just the file could leave it invisible to the application. My recovery procedure has three steps.
 
 1. Choose a backup where the files and database export reflect the same application state.
 2. Check the integrity of the backup, then restore the files and database together.

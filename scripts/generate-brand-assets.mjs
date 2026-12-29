@@ -229,9 +229,9 @@ const socialStyles = `
 
 async function projectSocialCards() {
   const { loadProjects } = await import("./project-content.mjs");
-  // Only the playing surface from the reviewed local demo. The surrounding UI is French.
+  // The playing surface is identical in both languages.
   const board = await sharp("src/assets/projects/ludosaic/grid-duel.webp")
-    .extract({ left: 432, top: 494, width: 576, height: 497 })
+    .extract({ left: 129, top: 244, width: 549, height: 474 })
     .png()
     .toBuffer();
 
@@ -254,7 +254,7 @@ async function projectSocialCards() {
     ludosaic: {
       subtitle: { fr: "Jeux sur navigateur", en: "Browser games" },
       stackIndexes: [0, 2, 4],
-      artwork: `<div class="board"><img src="data:image/png;base64,${board.toString("base64")}" width="576" height="497" alt=""></div>`,
+      artwork: `<div class="board"><img src="data:image/png;base64,${board.toString("base64")}" width="549" height="474" alt=""></div>`,
     },
   };
 
@@ -375,9 +375,7 @@ const projectSocialStyles = `
     display: grid;
     place-items: center;
     top: 0.035em;
-    background:
-      linear-gradient(152deg, #eddcff22 39%, transparent 39.4%),
-      linear-gradient(135deg, #716199 0, #463764 33%, #28203f 72%, #49396e);
+    background: linear-gradient(152deg, #fffdfa 39%, #f9f8f3 39.4%, #e1dcd5);
   }
   .library i:last-child::before, .library i:last-child::after {
     content: "";
@@ -385,7 +383,7 @@ const projectSocialStyles = `
     left: 7%;
     width: 86%;
     height: 0.046em;
-    background: repeating-linear-gradient(90deg, #d9c9ff 0 6%, transparent 6% 13.43%);
+    background: repeating-linear-gradient(90deg, #27252a 0 6%, transparent 6% 13.43%);
   }
   .library i:last-child::before { top: 6%; }
   .library i:last-child::after { bottom: 6%; }
@@ -396,8 +394,8 @@ const projectSocialStyles = `
     height: 0.32em;
     border: 0.007em solid #d7ceff;
     border-radius: 50%;
-    background: linear-gradient(145deg, #cfbaff, #7850e5 70%, #a690ef);
-    box-shadow: 0 0.014em 0.008em #3d2c68, inset 0 0 0.03em #fff7, 0 0 0.15em #9565ff9c;
+    background: linear-gradient(145deg, #ff7451, #e13918);
+    box-shadow: 0 0.014em 0.008em #9b2813, inset 0 0 0.03em #fff6;
   }
   .library b::before {
     content: "";

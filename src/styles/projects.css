@@ -148,8 +148,7 @@
     box-shadow: 0 0.8rem 2rem var(--shadow);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .project-card:is(:hover, :focus-within) .project-preview,
-    .project-card:is(:hover, :focus-within) .project-window::before {
+    .project-card:is(:hover, :focus-within) .project-preview {
       transform: translateY(-0.4rem);
     }
   }
@@ -208,51 +207,32 @@
 }
 
 .project-window {
-  --frame-bg: #20192d;
-  --frame-light: #7354a5;
+  --frame-bg: #a298b1;
+  --frame-light: #eee8f6;
   position: relative;
-  padding: 7% 7% 0;
+  padding: 5%;
   background:
     linear-gradient(110deg, transparent 30%, #ffffff12, transparent 65%),
     radial-gradient(ellipse at 70% 0, var(--frame-light), transparent 80%), var(--frame-bg);
   overflow: hidden;
 }
 .project-window[data-focus="games"] {
-  --frame-bg: #121b2c;
-  --frame-light: #415e99;
-}
-.project-window::before {
-  display: block;
-  content: "";
-  height: 1.5rem;
-  border-radius: 0.65rem 0.65rem 0 0;
-  border: 1px solid #ffffff47;
-  border-bottom: 0;
-  background:
-    radial-gradient(circle at 0.94rem 50%, #ededf6 2px, transparent 2.5px),
-    radial-gradient(circle at 1.55rem 50%, #bbbacc 2px, transparent 2.5px),
-    radial-gradient(circle at 2.16rem 50%, #91909f 2px, transparent 2.5px),
-    linear-gradient(#33343e, #25262e);
+  --frame-bg: #17142e;
+  --frame-light: #65539f;
 }
 .project-preview {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  /* Keep both mastheads, four suggestions and the full game selection visible. */
+  aspect-ratio: 10 / 7;
   object-fit: cover;
-  border-inline: 1px solid #ffffff47;
+  object-position: top;
+  border-radius: var(--radius-control);
   background: #14151a;
-}
-.project-window::before,
-.project-preview {
   transition: transform var(--duration-reveal) var(--ease-out);
-  box-shadow: 0 0.3rem 1.8rem #0005;
-}
-/* Frame the library entries and playable tiles, leaving the full captures in each study. */
-[data-focus="library"] .project-preview {
-  object-position: bottom;
-}
-[data-focus="games"] .project-preview {
-  object-position: center 70%;
+  box-shadow:
+    0 0 0 1px #ffffff38,
+    0 0.5rem 1.5rem #14112538;
 }
 .case-hero-visual .project-window {
   border-radius: var(--radius-card);
@@ -269,10 +249,6 @@
   .project-card--lead .project-card-visual {
     grid-area: 2 / 1;
     border-radius: 0 0 var(--radius-card) var(--radius-card);
-  }
-
-  .case-hero-visual .project-preview {
-    max-height: 18rem;
   }
 }
 

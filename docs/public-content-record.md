@@ -83,6 +83,13 @@ This file records approved publication decisions that are not already fully repr
 - Ethan confirmed for the site and CV that the hardware is installed and private services are being set up. This supersedes the hardware purchase target and the previous statement about the absence of deployed services. Homelab remains a technical overview. The public diagram shows design principles only. No live topology, private identifiers, service inventory or public deployment claim is authorized.
 - The application case studies retain their existing development status. They omit the earlier hosting assumption while the deployment target remains unconfirmed for publication. The existing public portrait stays unretouched.
 
+## Validated project update — December 29, 2026
+
+- Ethan requested refreshed project images and approved three additional examples for the French and English pages. Publication and deployment statuses remain unchanged.
+- Homelab may describe a planned private home page for family and friends. A shortcut grants no additional application permissions. The interactive diagram still illustrates logical roles only.
+- Palimia excludes tracked titles from recommendations and explains matches by genre and media type. The French interface appears in both languages with localized captions. The new local captures use demonstration data and reuse only the movie artwork already reviewed on October 3, with the same TMDB attribution.
+- Ludosaic keeps favorites on the device, can reopen some previously loaded modes offline and admits only verified scores to the leaderboard. The new localized captures show the home screen and a same-device demonstration of Grid Duel.
+
 ## Publication rules
 
 - Only facts already present in a canonical tracked source or explicitly approved by Ethan as public may be published.
