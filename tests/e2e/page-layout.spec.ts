@@ -163,7 +163,14 @@ test("capture details provide readable excerpts without JavaScript on mobile", a
       const imageBounds = await image.boundingBox();
       expect(bounds!.width).toBeLessThanOrEqual(280);
       expect(bounds!.height).toBeGreaterThan(100);
-      expect(imageBounds!.width / bounds!.width).toBeGreaterThan(2);
+      if (route.includes("palimia")) {
+        // The mobile layout puts the title, rating and favorite in one column.
+        await expect(image).toHaveAttribute("width", "740");
+        expect(imageBounds!.width).toBeLessThanOrEqual(bounds!.width);
+        expect(imageBounds!.height).toBeLessThanOrEqual(bounds!.height);
+      } else {
+        expect(imageBounds!.width / bounds!.width).toBeGreaterThan(2);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );

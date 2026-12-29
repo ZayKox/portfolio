@@ -12,21 +12,21 @@ review:
   translationApproved: true
   media:
     status: included
-    note: Captures de l’application locale en mode sombre avec de vrais films et leurs affiches TMDB, demandées par Ethan le 3 octobre 2026.
+    note: Captures locales de la nouvelle interface en modes sombre et clair, avec les affiches TMDB déjà autorisées et des données de suivi fictives.
   evidence:
     status: included
     note: Étude technique relue et validée par Ethan, sans démonstration publique, dépôt public ni métriques publiées.
 eyebrow: Backend & données
 kind: Application web full-stack
 summary: Une bibliothèque privée pour suivre ses films, séries et jeux vidéo, avec une explication pour chaque recommandation.
-shortSummary: Comment réimporter un film sans écraser ma note ?
-cardDecision: Je stocke les notes et la progression à part pour les préserver quand le catalogue est mis à jour.
+shortSummary: Comment mettre à jour la fiche d’un film sans écraser ma note ?
+cardDecision: Je sépare la fiche commune du film des notes et de la progression de chacun.
 currentStatus: En développement, sans lancement public.
 flow:
-  - Données du fournisseur
-  - Vérification côté serveur
-  - Mise à jour de la fiche commune
-  - Notes et progression préservées
+  - Recevoir les données du fournisseur
+  - Vérifier et convertir les données
+  - Mettre à jour la fiche d’Interstellar
+  - Conserver le 9/10 dans ma bibliothèque
 stack:
   - Next.js
   - TypeScript
@@ -41,53 +41,55 @@ socialImageAlt: Palimia, bibliothèque privée d’Ethan Brosselard. Trois fiche
 import TmdbCredit from "../../../components/projects/TmdbCredit.astro";
 import ProjectCapture from "../../../components/projects/ProjectCapture.astro";
 import libraryCapture from "../../../assets/projects/palimia/library.webp";
+import entryCapture from "../../../assets/projects/palimia/library-entry.webp";
 import recommendationsCapture from "../../../assets/projects/palimia/recommendations.webp";
 
-## Ma contribution
+## Mes films, séries et jeux au même endroit
 
-J’utilisais plusieurs outils pour suivre mes films, mes séries et mes jeux vidéo. J’ai commencé Palimia pour pouvoir retrouver au même endroit ce que j’ai terminé, où j’en suis et ce que j’en ai pensé.
+J’utilisais plusieurs outils pour suivre mes films, mes séries et mes jeux vidéo. J’ai commencé Palimia pour pouvoir retrouver au même endroit ce que j’ai terminé, où j’en suis et ce que j’en ai pensé. Je développe seul l’application, de l’import des œuvres jusqu’aux recommandations.
 
-Je développe seul l’application, de l’import des œuvres jusqu’à l’affichage des recommandations. Pour concevoir la bibliothèque, j’ai dû distinguer ce qui appartient à la fiche d’un film de ce qui appartient à la personne qui l’a vu.
-
-## L’application en images
-
-Ces captures montrent l’application en local, en mode sombre. La bibliothèque de démonstration compte 12 films et Palimia a calculé 9 recommandations. Les titres et les affiches proviennent de TMDB. Les notes, les favoris et les progressions sont fictifs.
+Dans ma bibliothèque de démonstration, j’ai terminé _Interstellar_, je me suis arrêté à la 45ᵉ minute de _Dune_ et j’ai prévu de voir la suite. Les captures proviennent de l’application en local. Les titres et les affiches viennent de TMDB. Les notes, les favoris et les progressions sont fictifs.
 
 <ProjectCapture
   src={libraryCapture}
   detail={{
     view: "library-entry",
-    alt: "Détail d’Interstellar : statut terminé, note de démonstration de 9/10 et favori dans la bibliothèque Palimia.",
+    src: entryCapture,
+    alt: "Sur mobile, Interstellar apparaît comme terminé, noté 9/10 et ajouté aux favoris.",
   }}
-  alt="Bibliothèque Palimia en mode sombre : 12 films suivis et six entrées visibles avec leurs affiches, statuts, notes et progressions."
-  caption="Interstellar, Inception, Dune et d’autres films suivis avec leurs affiches, notes, favoris et progressions."
+  alt="Bibliothèque Palimia en mode sombre avec les filtres et six des douze films suivis, dont Interstellar et Dune."
+  caption="Interstellar est dans mes favoris. Pour Dune, je retrouve la minute où je me suis arrêté."
   locale="fr"
 />
 
+## Un film, deux bibliothèques
+
+Le 9/10 d’_Interstellar_ appartient au compte de démonstration. Une autre personne peut avoir ajouté le même film à sa bibliothèque sans l’avoir vu. Les deux bibliothèques partagent le titre, l’année et l’affiche. Chacune garde sa propre note et sa progression.
+
+J’ai modélisé cette distinction dans PostgreSQL avec Prisma. Le catalogue conserve les informations sur l’œuvre et leur provenance. Dans sa bibliothèque privée, chaque personne peut aussi écrire un commentaire personnel, consulter ses statistiques, exporter ses données ou supprimer son compte.
+
+## Réimporter une œuvre sans perdre le suivi
+
+Si je relance l’import d’_Interstellar_, le serveur doit retrouver la fiche commune et laisser intact le 9/10. Deux imports lancés en même temps doivent eux aussi aboutir à une seule fiche.
+
+Les fournisseurs décrivent les œuvres dans des formats différents. Le serveur vérifie les données et les convertit dans un format commun qui conserve les particularités de chaque média. J’ai séparé l’import, la bibliothèque et les recommandations en modules dans une application Next.js en TypeScript strict. Better Auth gère l’authentification.
+
+## Pourquoi proposer Retour vers le futur ?
+
+Palimia écarte les œuvres déjà suivies. Parmi les autres titres, l’application explique ce qui rapproche chaque suggestion des goûts de la personne.
+
+Dans la démonstration, Palimia propose _Retour vers le futur_ parce que l’aventure et la science-fiction reviennent parmi les favoris. Pour _Blade Runner 2049_, l’application retient la science-fiction et le drame. Les deux suggestions précisent aussi que les films font partie des formats appréciés.
+
 <ProjectCapture
   src={recommendationsCapture}
-  alt="Six recommandations de films Palimia en mode sombre, avec leurs affiches et les raisons de leur sélection."
-  caption="Extrait des neuf recommandations : chaque suggestion affiche les raisons de sa sélection."
+  alt="Six recommandations en mode clair, avec les affiches et les genres qui ont motivé chaque suggestion."
+  caption="La rubrique « Pour vous » explique la sélection de chaque film à côté de son affiche."
   locale="fr"
 />
 
 <TmdbCredit locale="fr" />
 
-## Un film, deux bibliothèques
-
-Dans la première capture, _Interstellar_ est marqué comme terminé, noté 9/10 et ajouté aux favoris. Une autre personne peut avoir le même film dans sa bibliothèque sans l’avoir encore vu. Les deux bibliothèques renvoient à une seule fiche du catalogue, chacune avec ses propres données de suivi.
-
-J’ai modélisé cette distinction dans PostgreSQL avec Prisma. Le catalogue conserve les informations sur l’œuvre et leur provenance. Dans sa bibliothèque privée, chaque personne peut indiquer sa progression, donner une note sur dix, ajouter un commentaire personnel et consulter ses statistiques. Elle peut aussi exporter ses données ou supprimer son compte.
-
-## Mettre à jour le catalogue
-
-Quand je relance l’import d’_Interstellar_, le serveur doit retrouver la fiche existante et conserver le 9/10 du compte de démonstration. J’ai conçu les imports pour éviter de créer un doublon, même si deux imports de la même œuvre se chevauchent.
-
-Les fournisseurs décrivent les œuvres dans des formats différents. Le serveur vérifie les données et les convertit dans un format commun qui conserve les particularités de chaque média. Je regroupe l’import, la bibliothèque et les recommandations dans des modules d’une même application Next.js en TypeScript strict. Better Auth gère l’authentification.
-
-## Ce que je prévois pour la première bêta
-
-Je veux que chacun puisse comprendre pourquoi Palimia lui suggère une œuvre. La deuxième capture montre les raisons qui accompagnent déjà chaque recommandation.
+## Périmètre de la première bêta
 
 Je concentre la première bêta sur les films, les séries et les jeux vidéo. Le modèle de données prévoit aussi les animés, les mangas et les livres pour plus tard. Les fonctions sociales déjà développées, dont les profils publics, les avis, les listes et les relations, restent désactivées.
 

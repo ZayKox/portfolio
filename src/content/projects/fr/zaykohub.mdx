@@ -7,15 +7,15 @@ featured: true
 publication: teaser
 eyebrow: Infrastructure personnelle
 kind: Infrastructure et automatisation
-summary: Je configure mon serveur personnel pour partager des fichiers et des médias avec mes proches. J’automatise la mise en place des services et je teste la restauration des données.
-shortSummary: Comment partager des services avec mes proches tout en protégeant mes données ?
-cardDecision: Je sépare les applications privées des projets publics et je limite les accès à chaque usage.
+summary: Sur mon serveur personnel, j’automatise la configuration des services et je teste en local les droits d’accès et la restauration des données.
+shortSummary: Comment partager mes films avec mes proches sans leur ouvrir mes dossiers personnels ?
+cardDecision: Je refuse les accès par défaut, puis j’accorde à chaque personne les droits dont elle a besoin.
 currentStatus: Matériel installé · Services privés en cours de configuration
 flow:
-  - Définir les accès nécessaires
-  - Isoler les services
-  - Automatiser la configuration
-  - Tester les accès et la restauration
+  - Vérifier le refus de l’accès anonyme
+  - Autoriser la lecture des films
+  - Vérifier que les documents restent privés
+  - Retirer le droit et retester l’accès
 stack:
   - Proxmox VE
   - Docker Compose
@@ -27,11 +27,11 @@ socialImage: /zaykohub-social-card.png
 socialImageAlt: Homelab, serveur personnel d’Ethan Brosselard. Trois unités de serveur illustrent le projet.
 ---
 
-## Un serveur pour mes proches
+## Partager une bibliothèque de films
 
-C’est le projet personnel auquel je consacre le plus de temps. Le matériel est installé et je mets en place les services privés. Je veux que ma famille et mes amis puissent échanger des fichiers ou regarder un film sans avoir à s’occuper du serveur.
+Le Homelab est le projet personnel auquel je consacre le plus de temps. Le matériel est installé et je configure les services privés. Je veux que ma famille et mes amis puissent échanger des fichiers ou regarder un film sans avoir à administrer le serveur.
 
-Prenons un exemple. Si je donne à un proche l’accès à une bibliothèque de films, il doit pouvoir choisir un titre et le regarder. Mes documents personnels et les outils d’administration doivent rester hors de sa portée. Et si je lui retire cet accès, je veux pouvoir vérifier qu’il a bien été révoqué.
+Je prévois une page d’accueil privée où mes proches retrouveront les applications au même endroit. Un raccourci permet de trouver un service, mais ne donne aucun droit supplémentaire. Même avec le lien direct, une personne à qui j’ai retiré un accès doit se voir refuser l’entrée.
 
 ## Séparer les usages sur un seul serveur
 
@@ -41,21 +41,21 @@ J’ai conçu l’architecture autour de Proxmox VE. Je prévois de séparer tro
 - **Applications privées** — regrouper les outils de partage de fichiers et de lecture de médias.
 - **Projets publics** — isoler les applications destinées à Internet pour qu’elles n’aient accès ni aux fichiers privés ni aux identifiants des autres services.
 
-Par défaut, l’accès est refusé. J’accorde ensuite les permissions nécessaires à chaque usage. Cette séparation limite les conséquences d’un incident, mais les trois environnements dépendent toujours du même serveur physique.
+Cette séparation limite les conséquences d’un incident dans une application. Les trois environnements dépendent toutefois du même serveur physique. S’il tombe en panne, je dois pouvoir les restaurer.
 
 ## Automatiser la configuration et tester les accès
 
 Je garde l’historique des configurations et des décisions d’architecture. Je décris les services et leurs dépendances avec Docker Compose, puis j’utilise des rôles Ansible pour reproduire leur configuration.
 
-Mes outils Python vérifient les paramètres et les conditions nécessaires au démarrage. Dans des tests locaux isolés, je vérifie aussi le comportement du service une fois lancé. Je teste le refus d’une connexion anonyme, l’authentification et la révocation d’une permission.
+Avant le démarrage, mes outils Python vérifient les paramètres et les prérequis du service. Une fois le service lancé, je teste en local ce qu’une personne peut réellement faire. Je compare le résultat d’une tentative anonyme, d’une connexion avec les droits nécessaires et d’un nouvel essai après révocation.
 
-## Retrouver les données après une panne
+## Récupérer un fichier supprimé
 
 Un miroir ZFS conserve les mêmes données sur deux disques. Si je supprime un fichier par erreur, la suppression se répercute sur les deux. Pour retrouver ce fichier, il me faut une copie antérieure.
 
 Mon plan de sauvegarde prévoit une récupération locale des machines virtuelles avec Proxmox Backup Server et des copies chiffrées indépendantes avec Restic. Si le serveur entier tombe en panne, je dois aussi pouvoir retrouver les clés et les instructions de récupération ailleurs.
 
-Pour une application qui associe des fichiers à une base de données, ma procédure de restauration suit trois étapes.
+Une application peut conserver un fichier sur disque et sa référence dans une base de données. Restaurer le fichier seul risque de le laisser invisible dans l’application. Je procède donc en trois étapes.
 
 1. Choisir une sauvegarde où les fichiers et l’export de la base correspondent au même état de l’application.
 2. Vérifier l’intégrité de la sauvegarde, puis restaurer les fichiers et la base ensemble.

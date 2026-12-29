@@ -298,33 +298,27 @@
 }
 .capture-detail-frame {
   position: relative;
-  width: min(100%, 34rem);
+  width: min(100%, 25rem);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: #14151a;
-}
-.capture-detail-frame--library-entry {
-  aspect-ratio: 652 / 260;
-  --detail-width: 220.8589%;
-  --detail-left: -10.42945%;
-  --detail-top: -267.3077%;
+  background: #181816;
 }
 .capture-detail-frame--game-board {
-  aspect-ratio: 600 / 645;
-  --detail-width: 240%;
-  --detail-left: -70%;
-  --detail-top: -67.13178%;
+  width: min(100%, 34rem);
+  aspect-ratio: 580 / 570;
 }
 .project-capture .capture-detail-frame img {
-  position: absolute;
-  top: var(--detail-top);
-  left: var(--detail-left);
-  width: var(--detail-width);
-  max-width: none;
-  height: auto;
   border: 0;
   border-radius: 0;
+}
+.project-capture .capture-detail-frame--game-board img {
+  /* The board and column controls begin at (114, 168) in both 1280px captures. */
+  position: absolute;
+  top: calc(-168 / 570 * 100%);
+  left: calc(-114 / 580 * 100%);
+  width: calc(1280 / 580 * 100%);
+  max-width: none;
 }
 .tmdb-credit {
   padding: var(--space-3);

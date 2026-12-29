@@ -215,19 +215,19 @@ export const copy = {
             name: "Accès",
             detail: "Identités et droits",
             description:
-              "Je limite les droits de chacun aux services dont il a besoin et je teste leur révocation.",
+              "Quand je retire un accès, je vérifie en local que la même personne ne peut plus ouvrir le service.",
           },
           {
             name: "Espace privé",
             detail: "Fichiers et médias",
             description:
-              "Mes proches doivent pouvoir regarder un film sans avoir accès à mes documents personnels.",
+              "Un proche doit pouvoir choisir un film et le regarder sans pouvoir ouvrir mes documents ni administrer le serveur.",
           },
           {
             name: "Espace public",
             detail: "Projets isolés",
             description:
-              "Les applications accessibles depuis Internet doivent rester isolées de mes données privées.",
+              "Je prévois d’isoler les projets destinés à Internet pour qu’ils ne puissent pas lire mes fichiers privés.",
           },
         ],
       },
@@ -470,18 +470,19 @@ export const copy = {
             name: "Access",
             detail: "Identity and roles",
             description:
-              "I grant access only to the services each person needs and test that I can revoke it.",
+              "When I revoke access, I run a local check to make sure the same person can no longer open the service.",
           },
           {
             name: "Private space",
             detail: "Files and media",
             description:
-              "Family and friends should be able to watch a movie without access to my personal files.",
+              "A friend should be able to pick a movie and play it without being able to open my documents or manage the server.",
           },
           {
             name: "Public space",
             detail: "Isolated projects",
-            description: "Internet-facing applications must stay separate from my private data.",
+            description:
+              "I plan to isolate internet-facing projects so they can’t read my private files.",
           },
         ],
       },

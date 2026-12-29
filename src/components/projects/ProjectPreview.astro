@@ -21,13 +21,13 @@ const preview = projectPreviews.get(data.slug);
   <div class="project-window" data-focus={preview.focus}>
     <Image
       class="project-preview"
-      src={preview.image}
+      src={preview.image[locale]}
       alt={preview.alt[locale]}
       widths={[320, 640, 960]}
       sizes={
         eager
-          ? "(max-width: 64rem) 80vw, (max-width: 80rem) 45vw, 582px"
-          : "(max-width: 48rem) calc(86vw - 2.15rem), (max-width: 80rem) 39vw, 512px"
+          ? "(max-width: 64rem) 83vw, (max-width: 80rem) 45vw, 609px"
+          : "(max-width: 48rem) 83vw, (max-width: 80rem) 41vw, 536px"
       }
       format="webp"
       quality={82}

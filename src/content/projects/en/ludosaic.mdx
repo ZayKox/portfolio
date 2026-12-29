@@ -12,15 +12,15 @@ review:
   translationApproved: true
   media:
     status: included
-    note: Screenshots of the local application and a demonstration game, authorized by Ethan on October 2, 2026.
+    note: Local screenshots of the home screen and a demo game on one device, in the language of the case study.
   evidence:
     status: included
     note: Technical case study reviewed and approved by Ethan, without a public demo, public repository or published metrics.
 eyebrow: Backend & real time
 kind: Modular web application
 summary: Three browser games you can play without installing anything or creating an account.
-shortSummary: How can I resend a score after a connection drops without counting it twice?
-cardDecision: When the connection returns, the browser resends pending results. The server replays the games and filters out duplicates.
+shortSummary: How do I avoid counting a score twice after a disconnect?
+cardDecision: The browser resends pending results. The server recognizes duplicates and replays new games to verify the scores.
 currentStatus: In development, no external deployment yet.
 flow:
   - Pending result saved on the device
@@ -39,36 +39,21 @@ socialImageAlt: Ludosaic, browser games by Ethan Brosselard, with a preview of t
 ---
 
 import ProjectCapture from "../../../components/projects/ProjectCapture.astro";
-import catalogCapture from "../../../assets/projects/ludosaic/catalog.webp";
-import gridDuelCapture from "../../../assets/projects/ludosaic/grid-duel.webp";
+import homeCapture from "../../../assets/projects/ludosaic/en-home.webp";
+import gridDuelCapture from "../../../assets/projects/ludosaic/en-grid-duel.webp";
 
-## My contribution
+## From picking a game to playing it
 
-I like quick games that don’t require an installation. With Ludosaic, I wanted to pick a game on my phone, choose a mode, and start playing without creating an account.
-
-I’m building all three games, their interfaces, and the server on my own. One challenge comes at the end of a game. If the connection drops while I’m submitting a score, how do I know whether the server has already saved it?
-
-## Inside the application
-
-These screenshots show the French interface running locally, with the game catalog and a demo of two people playing Grid Duel on the same device.
+I like being able to start a quick game on my phone without installing anything. With Ludosaic, I also wanted two people to be able to play on one device without creating an account. I’m building all three games, their interfaces, and the server on my own.
 
 <ProjectCapture
-  src={catalogCapture}
-  alt="Ludosaic catalog showing Grid Duel, Merge Forge, and Reflex Rush, with category and game-mode filters."
-  caption="The catalog brings together the three mini-games and their game modes."
+  src={homeCapture}
+  alt="Ludosaic’s pixel art home screen with “Surprise me” and “Play together” buttons above the three games."
+  caption="From the home screen I can pick a game, start one at random, or play with a friend."
   locale="en"
 />
 
-<ProjectCapture
-  src={gridDuelCapture}
-  detail={{
-    view: "game-board",
-    alt: "Detail of the Grid Duel board and column selection during the local demonstration game.",
-  }}
-  alt="Local Grid Duel game showing the board, played pieces, and the active player indicator."
-  caption="Grid Duel during a local two-player demonstration game."
-  locale="en"
-/>
+Favorites stay on the device. The browser also stores a guest profile with the player’s display name, preferences, progress, and achievements. When online services are available, an anonymous session can sync selected settings and verified results.
 
 ## Three games, three challenges
 
@@ -76,21 +61,31 @@ These screenshots show the French interface running locally, with the game catal
 - **Merge Forge** is a merge puzzle that players can save and resume. In the daily challenge, the date sets the same starting conditions for everyone.
 - **Grid Duel** lets two people play on one device or a single player take on a bot. I’m also working on private online rooms where the server controls whose turn it is.
 
-The device stores a guest profile with the player’s display name, preferences, progress, and achievements. When online services are available, an anonymous session can sync selected settings and verified results.
+<ProjectCapture
+  src={gridDuelCapture}
+  detail={{
+    view: "game-board",
+    alt: "Grid Duel board with seven numbered columns and both players’ pieces.",
+  }}
+  alt="A two-player Grid Duel demo on one device. It’s Player 1’s turn to choose a column."
+  caption="The “Unverified local result” label distinguishes this two-player game from games eligible for the leaderboard."
+  locale="en"
+/>
 
-## Verifying a score by replaying the game
+## How a score reaches the leaderboard
 
-I separated each game’s rules from its visuals. That lets the browser and the server start from the same conditions, determined by a value called a seed. With that seed and the sequence of player actions, the server can reconstruct the game and calculate the score itself.
+Only scores verified by the server make it onto the leaderboard. To let the server calculate each score independently, I separated the rules of each game from its visuals. The browser and the server start from the same conditions, determined by a value called a seed. With that seed and the sequence of player actions, the server can reconstruct the game and calculate the score.
 
-I keep the games, the Next.js app, and the server separate within one repository. The interfaces use React and Phaser. The server stores results in PostgreSQL through Drizzle. For Grid Duel’s private rooms, I use Colyseus and Redis to coordinate play.
+I keep the games, the Next.js app, and the server in one repository. The interfaces use React and Phaser. The server stores results in PostgreSQL through Drizzle. For Grid Duel’s private rooms, I use Colyseus and Redis to coordinate play.
 
-## When the connection drops
+## One dropped connection, two possible outcomes
 
-Imagine I finish a Merge Forge challenge. The server saves my result, but I lose my connection before the browser gets confirmation. Sending the result again could count the same game twice.
+I finish a Merge Forge challenge and lose the connection before I get confirmation. The browser keeps the result in a queue on the device and resends it when the connection returns. What happens on the server?
 
-I built a queue on the device where the browser keeps pending results until it can retry the upload. The server recognizes duplicates, so the browser can safely resend a result after reconnecting.
+- **The first submission never arrived.** The server can now replay the game, verify the score, and save it.
+- **Only the confirmation was lost.** The server recognizes that it already saved the game. Sending the result again won’t count it twice.
 
-A service worker also lets players reopen certain modes offline if they’ve loaded them before. Grid Duel’s private rooms have a separate mechanism for resuming interrupted games.
+Reopening a game offline is a separate problem. A service worker lets players reopen certain modes if they’ve loaded them before. Grid Duel’s private rooms have a separate mechanism for resuming interrupted games.
 
 ## Validation and current limitations
 

@@ -74,7 +74,7 @@
       "width": 1200,
       "height": 630,
       "maxBytes": 204800,
-      "sha256": "6a7039f04cec8f9b8ab99010ba68b32afaa9ff3eca2ec6300b6200b86938b02b"
+      "sha256": "f21fdd97bebea6eadcfa821b6b2ea1ccf62e838e305f733c93cc0e7d26333682"
     },
     {
       "path": "public/en-palimia-social-card.png",
@@ -84,7 +84,7 @@
       "width": 1200,
       "height": 630,
       "maxBytes": 204800,
-      "sha256": "af3d6f45ccd69c0630416256d5afe650a11f548d3dd47fbe721532dae964b0ae"
+      "sha256": "61528a374aa985187caca171b3cca896577943b64373bc640831e1522f315dc6"
     },
     {
       "path": "public/ludosaic-social-card.png",
@@ -94,7 +94,7 @@
       "width": 1200,
       "height": 630,
       "maxBytes": 204800,
-      "sha256": "7e9204161636308ded3ab5f6b6dd2b2bf9cc32cd6429c4eb98d1670d346ba650"
+      "sha256": "6cc645c3b635a5a09a795b04c6787e6563d23ec65618c25f1676678743c85614"
     },
     {
       "path": "public/en-ludosaic-social-card.png",
@@ -104,27 +104,27 @@
       "width": 1200,
       "height": 630,
       "maxBytes": 204800,
-      "sha256": "89c70f5664499f30c85db1cdd5e14f95b371b8961644de3f430bdc62b9874d7e"
+      "sha256": "f479cef30f3b640322e32ac00dff8c5361e73c830a9e15b227a187aefcd1faf4"
     },
     {
       "path": "src/assets/projects/palimia/library.webp",
       "kind": "approved-capture",
-      "provenance": "Captured from the unmodified local Palimia interface in dark mode in an isolated development copy on 2026-10-03. A disposable account uses 21 real movie records fetched through the configured TMDB developer API, including original poster CDN URLs, with 12 tracked movies and nine recommendation candidates. The frame shows the summary, filters and first six of 12 library entries. Ratings, favorites and progress are synthetic demonstration data. No real personal data. Palimia retains its existing TMDB credits on /sources. Only framework development tooling is excluded from the frame.",
-      "sourceVersion": "palimia at 34a5d2498ab2f7105221668264df7196d434bf46",
-      "rights": "Ethan Brosselard explicitly requested real movies and their posters in these application screenshots on 2026-10-03. Posters are sourced through the TMDB developer API for the local demonstration; copyright remains with the respective rights holders. This request authorizes the application capture and does not transfer poster copyright. TMDB is credited in both portfolio case studies; official developer FAQ reviewed on 2026-10-03: https://developer.themoviedb.org/docs/faq. No standalone poster assets are published.",
+      "provenance": "French dark-mode library with six visible entries. Captured offline in Chromium on 2026-12-29 using Palimia’s own components, fonts and styles with a simulated session and in-memory database responses. The demo uses 12 tracked entries and nine candidates. Ratings, favorites and progress are fictional. The visible titles and poster thumbnails come from the approved 2026-10-03 captures. No real account or external requests.",
+      "sourceVersion": "palimia at c84d33096305c64f5af1e6cd63ee41b4460bf43d",
+      "rights": "Application captures requested by Ethan Brosselard. The original TMDB titles and poster thumbnails were approved on 2026-10-03 for use inside these screenshots only. Poster copyright remains with the respective rights holders. Both case studies credit TMDB. No standalone posters are published.",
       "approval": {
         "by": "Ethan Brosselard",
-        "date": "2026-10-03"
+        "date": "2026-12-29"
       },
       "contentSafety": "demo-data-only",
       "alt": {
-        "fr": "Bibliothèque Palimia en mode sombre : 12 films suivis et six entrées visibles avec leurs affiches, statuts, notes et progressions.",
-        "en": "Palimia library in dark mode: 12 tracked movies and six visible entries with their posters, statuses, ratings, and progress."
+        "fr": "Bibliothèque Palimia en mode sombre avec les filtres et six des douze films suivis, dont Interstellar et Dune.",
+        "en": "Palimia’s dark theme showing library filters and six of the twelve movies being tracked, including Interstellar and Dune."
       },
-      "width": 1440,
-      "height": 1483,
+      "width": 1360,
+      "height": 1235,
       "maxBytes": 204800,
-      "sha256": "d695c2d198fb8bfa7f575aeef7e2fd83038e6222fc320e2f434425e53265e023",
+      "sha256": "4912b31763ea66c53e4cd9a34c9f11fe61fd783d8d906144e437a8966d38c413",
       "artworkSources": {
         "provider": "TMDB",
         "obtainedOn": "2026-10-03",
@@ -178,24 +178,60 @@
       }
     },
     {
-      "path": "src/assets/projects/palimia/recommendations.webp",
+      "path": "src/assets/projects/palimia/library-entry.webp",
       "kind": "approved-capture",
-      "provenance": "Captured from the unmodified local Palimia interface in dark mode in an isolated development copy on 2026-10-03. A disposable account uses 21 real movie records fetched through the configured TMDB developer API, including original poster CDN URLs, with 12 tracked movies and nine recommendation candidates. The frame shows the first six of nine calculated recommendations. Ratings, favorites and progress are synthetic demonstration data. No real personal data. Palimia retains its existing TMDB credits on /sources. Only framework development tooling is excluded from the frame.",
-      "sourceVersion": "palimia at 34a5d2498ab2f7105221668264df7196d434bf46",
-      "rights": "Ethan Brosselard explicitly requested real movies and their posters in these application screenshots on 2026-10-03. Posters are sourced through the TMDB developer API for the local demonstration; copyright remains with the respective rights holders. This request authorizes the application capture and does not transfer poster copyright. TMDB is credited in both portfolio case studies; official developer FAQ reviewed on 2026-10-03: https://developer.themoviedb.org/docs/faq. No standalone poster assets are published.",
+      "provenance": "Interstellar entry from the mobile library in dark mode. Captured offline in Chromium on 2026-12-29 using Palimia’s own components, fonts and styles with a simulated session and in-memory database responses. The demo uses 12 tracked entries and nine candidates. Ratings, favorites and progress are fictional. The visible titles and poster thumbnails come from the approved 2026-10-03 captures. No real account or external requests.",
+      "sourceVersion": "palimia at c84d33096305c64f5af1e6cd63ee41b4460bf43d",
+      "rights": "Application captures requested by Ethan Brosselard. The original TMDB titles and poster thumbnails were approved on 2026-10-03 for use inside these screenshots only. Poster copyright remains with the respective rights holders. Both case studies credit TMDB. No standalone posters are published.",
       "approval": {
         "by": "Ethan Brosselard",
-        "date": "2026-10-03"
+        "date": "2026-12-29"
       },
       "contentSafety": "demo-data-only",
       "alt": {
-        "fr": "Six recommandations de films Palimia en mode sombre, avec leurs affiches et les raisons de leur sélection.",
-        "en": "Six Palimia movie recommendations in dark mode, with their posters and selection reasons."
+        "fr": "Sur mobile, Interstellar apparaît comme terminé, noté 9/10 et ajouté aux favoris.",
+        "en": "The mobile view shows Interstellar marked as watched, rated 9/10, and saved as a favorite."
       },
-      "width": 1352,
-      "height": 1131,
+      "width": 740,
+      "height": 398,
+      "maxBytes": 32768,
+      "sha256": "f185267aa058e8e73ed902e2bcf3796901f4288911d89057c4bfa618015f8e73",
+      "artworkSources": {
+        "provider": "TMDB",
+        "obtainedOn": "2026-10-03",
+        "reviewBy": "2027-04-03",
+        "creditsUrl": "https://www.themoviedb.org",
+        "termsReference": "https://developer.themoviedb.org/docs/faq",
+        "films": [
+          {
+            "tmdbId": 157336,
+            "title": "Interstellar",
+            "posterUrl": "https://image.tmdb.org/t/p/w500/1pnigkWWy8W032o9TKDneBa3eVK.jpg",
+            "sourceUrl": "https://www.themoviedb.org/movie/157336",
+            "obtainedOn": "2026-10-03"
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/assets/projects/palimia/recommendations.webp",
+      "kind": "approved-capture",
+      "provenance": "French light-mode recommendation list with six results from the application’s ranking logic. Captured offline in Chromium on 2026-12-29 using Palimia’s own components, fonts and styles with a simulated session and in-memory database responses. The demo uses 12 tracked entries and nine candidates. Ratings, favorites and progress are fictional. The visible titles and poster thumbnails come from the approved 2026-10-03 captures. No real account or external requests.",
+      "sourceVersion": "palimia at c84d33096305c64f5af1e6cd63ee41b4460bf43d",
+      "rights": "Application captures requested by Ethan Brosselard. The original TMDB titles and poster thumbnails were approved on 2026-10-03 for use inside these screenshots only. Poster copyright remains with the respective rights holders. Both case studies credit TMDB. No standalone posters are published.",
+      "approval": {
+        "by": "Ethan Brosselard",
+        "date": "2026-12-29"
+      },
+      "contentSafety": "demo-data-only",
+      "alt": {
+        "fr": "Six recommandations en mode clair, avec les affiches et les genres qui ont motivé chaque suggestion.",
+        "en": "Six movie recommendations in light mode, each with a poster and the genres that led to the suggestion."
+      },
+      "width": 1360,
+      "height": 1227,
       "maxBytes": 204800,
-      "sha256": "9452f92e9c426b3b06b2be32d98cfe8a837548bea6bd9e14e6e403e115233344",
+      "sha256": "591fa5d6c31c3c123f7b4ce394f0b6beb33524f952d7fc58556ef9d87d7d72fb",
       "artworkSources": {
         "provider": "TMDB",
         "obtainedOn": "2026-10-03",
@@ -249,44 +285,84 @@
       }
     },
     {
-      "path": "src/assets/projects/ludosaic/catalog.webp",
+      "path": "src/assets/projects/ludosaic/home.webp",
       "kind": "approved-capture",
-      "provenance": "Captured from the unmodified local Ludosaic interface in an isolated development copy on 2026-10-02. Original application artwork and a local two-player demonstration game only. No real player account, production data or private room information. Only framework development tooling is excluded from the frame.",
-      "sourceVersion": "ludosaic at 236f6a87608fddc94cca2acd41ec621624ed3a1f",
-      "rights": "Application screenshots authorized by Ethan Brosselard on 2026-10-02. Original application UI; no third-party artwork or personal data. Ludosaic game artwork is documented as original in its ASSET_PROVENANCE record.",
+      "provenance": "Home screen with the game selection. Captured in dark mode in Chromium from an isolated local copy of Ludosaic on 2026-12-29, with the development indicator disabled. Only local application assets and demonstration data. No player account, private room or production service.",
+      "sourceVersion": "ludosaic at d7406a28ffe726bc10c233f6b651be1ac1c83022",
+      "rights": "Application captures requested by Ethan Brosselard. Original project UI and pixel art documented in Ludosaic’s ASSET_PROVENANCE record. The application’s fonts appear in the rendered screenshots only.",
       "approval": {
         "by": "Ethan Brosselard",
-        "date": "2026-10-02"
+        "date": "2026-12-29"
       },
       "contentSafety": "demo-data-only",
       "alt": {
-        "fr": "Catalogue Ludosaic présentant Grid Duel, Merge Forge et Reflex Rush, avec les filtres de catégorie et de mode.",
-        "en": "Ludosaic catalog showing Grid Duel, Merge Forge, and Reflex Rush, with category and game-mode filters."
+        "fr": "Accueil de Ludosaic en pixel art avec les boutons « Jouer au hasard » et « Jouer à deux » au-dessus des trois jeux.",
+        "en": "French Ludosaic home screen with buttons to play at random or with a friend above the three games."
       },
-      "width": 1440,
-      "height": 1289,
+      "width": 1280,
+      "height": 876,
       "maxBytes": 204800,
-      "sha256": "87cc241731551f9b2278900288cb08a28344177bcf0d5d5892aefd107dc5bf6b"
+      "sha256": "0262813be3dd31e985823ea0493f8b838578a43de7ae233d561c4393c91113ca"
+    },
+    {
+      "path": "src/assets/projects/ludosaic/en-home.webp",
+      "kind": "approved-capture",
+      "provenance": "Home screen with the game selection. Captured in dark mode in Chromium from an isolated local copy of Ludosaic on 2026-12-29, with the development indicator disabled. Only local application assets and demonstration data. No player account, private room or production service.",
+      "sourceVersion": "ludosaic at d7406a28ffe726bc10c233f6b651be1ac1c83022",
+      "rights": "Application captures requested by Ethan Brosselard. Original project UI and pixel art documented in Ludosaic’s ASSET_PROVENANCE record. The application’s fonts appear in the rendered screenshots only.",
+      "approval": {
+        "by": "Ethan Brosselard",
+        "date": "2026-12-29"
+      },
+      "contentSafety": "demo-data-only",
+      "alt": {
+        "fr": "Accueil anglais de Ludosaic en pixel art avec les boutons « Surprise me » et « Play together » au-dessus des trois jeux.",
+        "en": "Ludosaic’s pixel art home screen with “Surprise me” and “Play together” buttons above the three games."
+      },
+      "width": 1280,
+      "height": 876,
+      "maxBytes": 204800,
+      "sha256": "412a952296a98bcd6cb90fdd8cea7b060c4e670dd1cd45c19776a642707e0ff8"
     },
     {
       "path": "src/assets/projects/ludosaic/grid-duel.webp",
       "kind": "approved-capture",
-      "provenance": "Captured from the unmodified local Ludosaic interface in an isolated development copy on 2026-10-02. Original application artwork and a local two-player demonstration game only. No real player account, production data or private room information. Only framework development tooling is excluded from the frame.",
-      "sourceVersion": "ludosaic at 236f6a87608fddc94cca2acd41ec621624ed3a1f",
-      "rights": "Application screenshots authorized by Ethan Brosselard on 2026-10-02. Original application UI; no third-party artwork or personal data. Ludosaic game artwork is documented as original in its ASSET_PROVENANCE record.",
+      "provenance": "Two-player Grid Duel demonstration on one device. Captured in dark mode in Chromium from an isolated local copy of Ludosaic on 2026-12-29, with the development indicator disabled. Only local application assets and demonstration data. No player account, private room or production service.",
+      "sourceVersion": "ludosaic at d7406a28ffe726bc10c233f6b651be1ac1c83022",
+      "rights": "Application captures requested by Ethan Brosselard. Original project UI and pixel art documented in Ludosaic’s ASSET_PROVENANCE record. The application’s fonts appear in the rendered screenshots only.",
       "approval": {
         "by": "Ethan Brosselard",
-        "date": "2026-10-02"
+        "date": "2026-12-29"
       },
       "contentSafety": "demo-data-only",
       "alt": {
-        "fr": "Partie locale de Grid Duel montrant le plateau, les jetons joués et l’indication du joueur actif.",
-        "en": "Local Grid Duel game showing the board, played pieces, and the active player indicator."
+        "fr": "Partie de démonstration de Grid Duel à deux sur le même appareil. C’est au joueur 1 de choisir une colonne.",
+        "en": "A two-player Grid Duel demo on one device. It’s Player 1’s turn to choose a column."
       },
-      "width": 1440,
-      "height": 1242,
+      "width": 1280,
+      "height": 887,
       "maxBytes": 204800,
-      "sha256": "ffefdb918e8d5f055aa47914df164088d38356b5e15c9ca96a551ce78c6386ca"
+      "sha256": "c11ec5252fd92e1ac77ae6be0f11166853635810e8a024043335a60624322589"
+    },
+    {
+      "path": "src/assets/projects/ludosaic/en-grid-duel.webp",
+      "kind": "approved-capture",
+      "provenance": "Two-player Grid Duel demonstration on one device. Captured in dark mode in Chromium from an isolated local copy of Ludosaic on 2026-12-29, with the development indicator disabled. Only local application assets and demonstration data. No player account, private room or production service.",
+      "sourceVersion": "ludosaic at d7406a28ffe726bc10c233f6b651be1ac1c83022",
+      "rights": "Application captures requested by Ethan Brosselard. Original project UI and pixel art documented in Ludosaic’s ASSET_PROVENANCE record. The application’s fonts appear in the rendered screenshots only.",
+      "approval": {
+        "by": "Ethan Brosselard",
+        "date": "2026-12-29"
+      },
+      "contentSafety": "demo-data-only",
+      "alt": {
+        "fr": "Partie de démonstration de Grid Duel à deux sur le même appareil. C’est au joueur 1 de choisir une colonne.",
+        "en": "A two-player Grid Duel demo on one device. It’s Player 1’s turn to choose a column."
+      },
+      "width": 1280,
+      "height": 887,
+      "maxBytes": 204800,
+      "sha256": "d143e3ee5b64e354f02fddb89019d9550eb0acf1170173817cb1adc9e346f5dd"
     },
     {
       "path": "public/images/ethan-brosselard-320.webp",

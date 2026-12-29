@@ -27,7 +27,7 @@ const action = data.publication === "teaser" ? t.projects.teaser : t.projects.vi
     <p class="eyebrow">{lead ? t.projects.spotlight : data.eyebrow}</p>
     <Heading>{data.title}</Heading>
     <p class="project-summary">{data.shortSummary}</p>
-    {(!compact || lead) && <p class="project-description">{data.summary}</p>}
+    <p class="project-description">{data.summary}</p>
     {!compact && (
       <ul class="tag-list" aria-label={t.project.stack}>
         {data.stack.slice(0, 5).map((technology) => (

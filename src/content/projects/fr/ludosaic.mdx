@@ -12,15 +12,15 @@ review:
   translationApproved: true
   media:
     status: included
-    note: Captures de l’application locale et d’une partie de démonstration, autorisées par Ethan le 2 octobre 2026.
+    note: Captures locales de l’accueil et d’une partie de démonstration sur le même appareil, dans la langue de la fiche.
   evidence:
     status: included
     note: Étude technique relue et validée par Ethan, sans démonstration publique, dépôt public ni métriques publiées.
 eyebrow: Backend & temps réel
 kind: Application web modulaire
 summary: Trois mini-jeux à lancer dans son navigateur, sans installation ni création de compte.
-shortSummary: Comment renvoyer un score après une coupure sans le compter deux fois ?
-cardDecision: À la reconnexion, le navigateur renvoie les résultats en attente. Le serveur rejoue les parties et écarte les doublons.
+shortSummary: Comment éviter les scores en double après une coupure ?
+cardDecision: Le navigateur renvoie les résultats en attente. Le serveur reconnaît les doublons et rejoue les nouvelles parties pour vérifier les scores.
 currentStatus: En développement, sans déploiement externe.
 flow:
   - Résultat en attente sur l’appareil
@@ -39,36 +39,21 @@ socialImageAlt: Ludosaic, jeux sur navigateur d’Ethan Brosselard. Aperçu du p
 ---
 
 import ProjectCapture from "../../../components/projects/ProjectCapture.astro";
-import catalogCapture from "../../../assets/projects/ludosaic/catalog.webp";
+import homeCapture from "../../../assets/projects/ludosaic/home.webp";
 import gridDuelCapture from "../../../assets/projects/ludosaic/grid-duel.webp";
 
-## Ma contribution
+## Du choix du jeu à la première partie
 
-J’aime les jeux rapides qu’on peut lancer sans rien installer. Avec Ludosaic, je voulais pouvoir choisir un jeu sur mon téléphone, sélectionner un mode et commencer à jouer sans créer de compte.
-
-Je développe seul les trois jeux, leurs interfaces et le serveur. L’une des difficultés se présente à la fin d’une partie. Si la connexion s’interrompt pendant l’envoi du résultat, comment savoir si le serveur l’a déjà enregistré ?
-
-## L’application en images
-
-Ces captures montrent le catalogue en local et une partie de démonstration de Grid Duel à deux sur le même appareil.
+J’aime pouvoir lancer une partie sur mon téléphone sans rien installer. Avec Ludosaic, je voulais aussi pouvoir jouer à deux sur le même appareil, sans créer de compte. Je développe seul les trois jeux, leurs interfaces et le serveur.
 
 <ProjectCapture
-  src={catalogCapture}
-  alt="Catalogue Ludosaic présentant Grid Duel, Merge Forge et Reflex Rush, avec les filtres de catégorie et de mode."
-  caption="Le catalogue rassemble les trois mini-jeux et leurs modes de jeu."
+  src={homeCapture}
+  alt="Accueil de Ludosaic en pixel art avec les boutons « Jouer au hasard » et « Jouer à deux » au-dessus des trois jeux."
+  caption="Sur l’accueil, je peux choisir un jeu, en lancer un au hasard ou démarrer une partie à deux."
   locale="fr"
 />
 
-<ProjectCapture
-  src={gridDuelCapture}
-  detail={{
-    view: "game-board",
-    alt: "Détail du plateau de Grid Duel et du choix de colonne pendant la partie locale de démonstration.",
-  }}
-  alt="Partie locale de Grid Duel montrant le plateau, les jetons joués et l’indication du joueur actif."
-  caption="Grid Duel pendant une partie locale de démonstration à deux joueurs."
-  locale="fr"
-/>
+Les favoris restent sur l’appareil. Le navigateur y conserve aussi un profil invité avec le nom du joueur, ses préférences, sa progression et ses succès. Une session anonyme permet de synchroniser certains réglages et les résultats vérifiés quand les services en ligne sont disponibles.
 
 ## Trois jeux, trois contraintes
 
@@ -76,21 +61,31 @@ Ces captures montrent le catalogue en local et une partie de démonstration de G
 - **Merge Forge** est un puzzle de fusion qu’on peut sauvegarder et reprendre. Pour le défi du jour, la date détermine les conditions de départ communes à tous les joueurs.
 - **Grid Duel** se joue à deux sur le même appareil ou contre un adversaire informatique. Je travaille aussi sur des salons privés en ligne où le serveur contrôle les tours de jeu.
 
-L’appareil conserve un profil invité avec le nom du joueur, ses préférences, sa progression et ses succès. Une session anonyme permet de synchroniser certains réglages et les résultats vérifiés quand les services en ligne sont disponibles.
+<ProjectCapture
+  src={gridDuelCapture}
+  detail={{
+    view: "game-board",
+    alt: "Plateau de Grid Duel avec les sept colonnes numérotées et les jetons des deux joueurs.",
+  }}
+  alt="Partie de démonstration de Grid Duel à deux sur le même appareil. C’est au joueur 1 de choisir une colonne."
+  caption="La mention « Résultat local non vérifié » distingue cette partie à deux des parties qui peuvent entrer au classement."
+  locale="fr"
+/>
 
-## Vérifier un score en rejouant la partie
+## Comment un score entre au classement
 
-J’ai séparé les règles de chaque jeu de son affichage. Le navigateur et le serveur peuvent ainsi repartir des mêmes conditions initiales, déterminées par une valeur appelée graine. Avec cette graine et la suite des actions du joueur, le serveur reconstitue la partie et calcule lui-même le score.
+Seuls les scores vérifiés par le serveur entrent au classement. Pour que le serveur puisse refaire le calcul, j’ai séparé les règles de chaque jeu de son affichage. Le navigateur et le serveur partent des mêmes conditions initiales, déterminées par une valeur appelée graine. Avec cette graine et la suite des actions du joueur, le serveur reconstitue la partie et calcule le score.
 
-Dans le même dépôt, je maintiens séparément les jeux, l’application Next.js et le serveur. Les interfaces utilisent React et Phaser. Le serveur enregistre les résultats dans PostgreSQL avec Drizzle. Pour les salons privés de Grid Duel, j’utilise Colyseus et Redis pour coordonner les parties.
+Je maintiens les jeux, l’application Next.js et le serveur dans le même dépôt. Les interfaces utilisent React et Phaser. Le serveur enregistre les résultats dans PostgreSQL avec Drizzle. Pour les salons privés de Grid Duel, j’utilise Colyseus et Redis pour coordonner les parties.
 
-## En cas de coupure
+## Une coupure, deux scénarios
 
-Imaginons que je termine un défi de Merge Forge. Le serveur enregistre mon résultat, mais je perds la connexion avant que mon navigateur reçoive la confirmation. Si je renvoie le résultat, cette partie risque de compter deux fois.
+Je termine un défi de Merge Forge et la connexion s’interrompt avant la confirmation. Le navigateur conserve le résultat dans une file d’attente sur l’appareil et le renvoie à la reconnexion. Que se passe-t-il côté serveur ?
 
-J’ai donc prévu une file d’attente sur l’appareil. Le navigateur y conserve le résultat et retente l’envoi à la reconnexion. Le serveur reconnaît les doublons, ce qui permet de répéter l’envoi sans ajouter une deuxième partie.
+- **Le premier envoi n’est jamais arrivé.** Le serveur peut alors rejouer la partie, vérifier le score et l’enregistrer.
+- **Seule la confirmation s’est perdue.** Le serveur reconnaît une partie déjà enregistrée. Le nouvel envoi ne la fait pas compter deux fois.
 
-Certains modes déjà chargés peuvent aussi redémarrer hors ligne grâce au service worker du navigateur. Dans les salons privés de Grid Duel, un mécanisme distinct permet de reprendre une partie interrompue.
+Relancer un jeu hors ligne est un autre problème. Le service worker du navigateur permet de rouvrir certains modes déjà chargés. Dans les salons privés de Grid Duel, un mécanisme distinct permet de reprendre une partie interrompue.
 
 ## Validation et limites actuelles
 

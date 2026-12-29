@@ -32,7 +32,7 @@ test("each homepage and project shares a card and alternative text in its own la
     for (const slug of ["zaykohub", "palimia", "ludosaic"]) {
       const { data } = entries.find(({ data }) => data.locale === locale && data.slug === slug);
       const filename = `${locale === "en" ? "en-" : ""}${slug}-social-card.png`;
-      checkCard(`${projects}${slug}/`, locale, `/${filename}?v=2`, data.socialImageAlt);
+      checkCard(`${projects}${slug}/`, locale, `/${filename}?v=3`, data.socialImageAlt);
     }
   }
 });
